@@ -1,0 +1,20 @@
+{
+  "Series": "DGORDER",
+  "Title": "Manufacturers' New Orders: Durable Goods (DGORDER)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=DGORDER",
+  "Source": "U.S. Census Bureau",
+  "Units": "Millions of Dollars",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "ArchiveFirstObservation": "1958-02-01",
+  "ArchiveLastObservation": "2026-10-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 675,
+  "ArchiveRows": 6386,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "ba7874621199f65fb9ed4aca19de00b59a0e3dbea23a51cd3485ff2e7655079b"
+    }
+  ]
+}

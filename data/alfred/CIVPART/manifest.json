@@ -1,0 +1,20 @@
+{
+  "Series": "CIVPART",
+  "Title": "Labor Force Participation Rate (CIVPART)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=CIVPART",
+  "Source": "U.S. Bureau of Labor Statistics",
+  "Units": "Percent",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "ArchiveFirstObservation": "1948-01-01",
+  "ArchiveLastObservation": "2026-11-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 359,
+  "ArchiveRows": 824,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "9d75afb217ab44b60020e6403ba8ef25ea0398d94836be9e0c309f9b6059ba2c"
+    }
+  ]
+}

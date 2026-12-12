@@ -1,0 +1,14 @@
+{
+  "Series": "DRCCLACBS",
+  "Title": "Delinquency Rate on Credit Card Loans, All Commercial Banks (DRCCLACBS)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=DRCCLACBS",
+  "Source": "Board of Governors of the Federal Reserve System (US)",
+  "Units": "Percent",
+  "Frequency": "Quarterly, End of Period",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 63,
+  "Files": [
+    "vintages_00.zip"
+  ]
+}

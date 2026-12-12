@@ -1,0 +1,24 @@
+{
+  "Series": "M2SL",
+  "Title": "M2 (M2SL)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=M2SL",
+  "Source": "Board of Governors of the Federal Reserve System (US)",
+  "Units": "Billions of Dollars",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "ArchiveFirstObservation": "1959-01-01",
+  "ArchiveLastObservation": "2026-10-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 1478,
+  "ArchiveRows": 21784,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "b977cfb1c1fa9de04ec06e77d8449b5652c6d34ddd2e5f71629011c6563c011d"
+    },
+    {
+      "file": "vintages_01.zip",
+      "sha256": "d8f4c86fe5079e8caf447a3b0509968e4c62c77f395144def0a18624db5c2c32"
+    }
+  ]
+}

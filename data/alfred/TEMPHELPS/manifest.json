@@ -1,0 +1,20 @@
+{
+  "Series": "TEMPHELPS",
+  "Title": "All Employees, Temporary Help Services (TEMPHELPS)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=TEMPHELPS",
+  "Source": "U.S. Bureau of Labor Statistics",
+  "Units": "Thousands of Persons",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "ArchiveFirstObservation": "1990-01-01",
+  "ArchiveLastObservation": "2026-11-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 191,
+  "ArchiveRows": 2020,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "425560f403b2a5a299deda000feac6ea9865c8d7cd26781ac726564334253e8d"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "Series": "DFF",
+  "Title": "Federal Funds Effective Rate (DFF)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=DFF",
+  "Source": "Board of Governors of the Federal Reserve System (US)",
+  "Units": "Percent",
+  "Frequency": "Daily, 7-Day",
+  "SeasonalAdjustment": "Not Seasonally Adjusted",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 5184,
+  "Files": [
+    "vintages_00.zip",
+    "vintages_01.zip",
+    "vintages_02.zip",
+    "vintages_03.zip",
+    "vintages_04.zip",
+    "vintages_05.zip",
+    "vintages_06.zip",
+    "vintages_07.zip",
+    "vintages_08.zip",
+    "vintages_09.zip",
+    "vintages_10.zip",
+    "vintages_11.zip",
+    "vintages_12.zip"
+  ]
+}

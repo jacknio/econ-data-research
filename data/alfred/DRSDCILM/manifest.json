@@ -1,0 +1,20 @@
+{
+  "Series": "DRSDCILM",
+  "Title": "Net Percentage of Domestic Banks Reporting Stronger Demand for Commercial and Industrial Loans From Large and Middle-Market Firms (DRSDCILM)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=DRSDCILM",
+  "Source": "Board of Governors of the Federal Reserve System (US)",
+  "Units": "Percent",
+  "Frequency": "Quarterly",
+  "SeasonalAdjustment": "Not Seasonally Adjusted",
+  "ArchiveFirstObservation": "1991-10-01",
+  "ArchiveLastObservation": "2026-10-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 67,
+  "ArchiveRows": 176,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "e0249c60f8ca733bfdc2fe9c4a3c3573e4460e343e15d7ee28d144e078571b5d"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "Series": "BUSLOANS",
+  "Title": "Commercial and Industrial Loans, All Commercial Banks (BUSLOANS)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=BUSLOANS",
+  "Source": "Board of Governors of the Federal Reserve System (US)",
+  "Units": "Billions of U.S. Dollars",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "ArchiveFirstObservation": "1947-01-01",
+  "ArchiveLastObservation": "2026-10-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 1505,
+  "ArchiveRows": 32257,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "268c05c850946599c39c2d086344ac9cb8b916c4d5affe2e9799472b074468e4"
+    },
+    {
+      "file": "vintages_01.zip",
+      "sha256": "84d8da49f898b560287026b736f3829b6a794efd4799e5383b1bd3dcb3b804f7"
+    }
+  ]
+}

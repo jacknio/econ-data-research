@@ -1,0 +1,14 @@
+{
+  "Series": "GACDFSA066MSFRBPHI",
+  "Title": "Current General Activity; Diffusion Index for Federal Reserve District 3: Philadelphia (GACDFSA066MSFRBPHI)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=GACDFSA066MSFRBPHI",
+  "Source": "Federal Reserve Bank of Philadelphia",
+  "Units": "Index",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 148,
+  "Files": [
+    "vintages_00.zip"
+  ]
+}

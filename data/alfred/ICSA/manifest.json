@@ -1,0 +1,24 @@
+{
+  "Series": "ICSA",
+  "Title": "Initial Claims (ICSA)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=ICSA",
+  "Source": "U.S. Employment and Training Administration",
+  "Units": "Number",
+  "Frequency": "Weekly, Ending Saturday",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "ArchiveFirstObservation": "1967-01-07",
+  "ArchiveLastObservation": "2026-12-05",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 910,
+  "ArchiveRows": 6616,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "cce02f9111784fa903803b52fb47c157f7e5770b4d304facbe9922b08a6d75fd"
+    },
+    {
+      "file": "vintages_01.zip",
+      "sha256": "2109b331c52885c385428895d57a1bf640ab7424f6802aaaf81f929c02b63910"
+    }
+  ]
+}

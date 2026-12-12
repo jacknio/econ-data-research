@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US macro factor research · {{ as_of.strftime('%Y-%m-%d') }}</title>
+<style>
+  :root { --ink:#203c46; --muted:#5d6e75; --line:#dce3e3; --accent:#257de0; --bg:#f6f7f5; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; }
+  main { max-width:1100px; margin:auto; padding:44px 40px 70px; }
+  h1 { font-size:32px; line-height:1.2; font-weight:600; margin:8px 0; }
+  h2 { font-size:23px; font-weight:600; margin:46px 0 8px; padding-top:18px; border-top:2px solid var(--ink); }
+  h3 { font-size:17px; margin:26px 0 6px; }
+  h4 { font-size:15px; margin:18px 0 4px; }
+  p, li { max-width:940px; }
+  a { color:var(--accent); text-decoration:none; }
+  .eyebrow { text-transform:uppercase; letter-spacing:1.5px; font-size:12px; font-weight:700; color:var(--muted); }
+  .note { color:var(--muted); font-size:13px; }
+  .badge { display:inline-block; font-size:12px; padding:3px 9px; border:1px solid var(--line); border-radius:12px; background:white; margin:4px 6px 0 0; }
+  .tag { display:inline-block; font-size:11px; font-weight:600; padding:1px 7px; border-radius:9px; margin-right:6px; vertical-align:1px; }
+  .v { background:#e3f4ec; color:#00663f; } .x { background:#eef1fb; color:#2d4fa3; } .n { background:#fbecec; color:#a33a2d; } .i { background:#f3f0e6; color:#6b5a1e; }
+  .box { background:white; border:1px solid var(--line); border-radius:6px; padding:14px 22px; margin:18px 0; }
+  .box li { margin:7px 0; }
+  .toc { columns:2; font-size:14px; }
+  table { border-collapse:collapse; width:100%; font-size:12.3px; font-variant-numeric:tabular-nums; margin:10px 0 6px; background:white; }
+  th { text-align:left; color:var(--muted); font-weight:600; font-size:11.3px; padding:6px 7px; border-bottom:1px solid var(--ink); white-space:nowrap; }
+  td { padding:5px 7px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td.r, th.r { text-align:right; white-space:nowrap; }
+  td.hit { background:#e3f4ec; } td.miss { background:#fbecec; }
+  .scroll { overflow-x:auto; max-height:560px; overflow-y:auto; }
+  .scroll td:first-child, .scroll td:nth-child(2) { white-space:nowrap; }
+  img { max-width:100%; display:block; margin:12px 0; }
+  code { font-family:Menlo,Consolas,monospace; font-size:12.3px; background:#eef1f1; padding:1px 4px; border-radius:3px; }
+  pre { background:#eef1f1; padding:12px 14px; border-radius:5px; font-size:12.3px; overflow-x:auto; line-height:1.5; }
+  .calc { background:white; border-left:3px solid var(--accent); padding:10px 16px; margin:10px 0; font-size:13.5px; }
+  footer { margin-top:50px; border-top:1px solid var(--line); padding-top:14px; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body><main>
+{% set V = '<span class="tag v">Validated</span>'|safe %}{% set X = '<span class="tag x">Exploratory</span>'|safe %}{% set N = '<span class="tag n">Negative or inconclusive</span>'|safe %}{% set I = '<span class="tag i">Illustrative</span>'|safe %}
+{% set f1 = per_factor.set_index('Factor') %}{% set fe = full_eval %}{% set ce = core_eval %}
+{% set m = methods.set_index('Method') %}{% set cv = count_validation %}
+{% set best_cfnai = methods.loc[methods.R2_CFNAI.idxmax(), 'Method'] %}{% set best_rec = methods.loc[methods.RecessionAUC.idxmax(), 'Method'] %}
+{% macro kind(k) %}{{ kinds.get(k, k) }}{% endmacro %}
+<div class="eyebrow">US Equity Strategy · Macro research · data as of {{ as_of.strftime('%d %B %Y') }}</div>
+<h1>Release-driven US macro factors: which indicators matter, how to transform them, and how many factors the data support</h1>
+<span class="badge">{{ final|length }} indicators in {{ economic|length }} blocks</span>
+<span class="badge">{{ "{:,}".format(events|length) }} published values with actual release dates</span>
+<span class="badge">{{ definitions|length }} candidate features</span>
+<span class="badge">{{ selected|length }} selected features</span>
+<span class="badge">{{ chosen }} global factors + {{ block_factors|length }} block factors</span>
+<p class="note">Evidence labels: {{ V }}tested out of sample or on the untouched holdout; {{ X }}full-sample descriptive; {{ N }}a test that did not support the hypothesis; {{ I }}a worked example. Development sample for all selection decisions: month ends up to {{ dev_end.strftime('%B %Y') }}; holdout: everything after.</p>
+
+<h2 id="s1">1. Executive summary and actionable findings</h2>
+<div class="box"><ul>
+{% if failed %}<li><strong>Data refresh:</strong> {{ failed|join(', ') }} failed; saved copies were used.</li>{% endif %}
+<li>{{ V }}<strong>The composite receives new information on most trading days, but moves materially far less often.</strong> Since 2000, {{ pct(flow.ShareWithNewRelease) }} of trading sessions carried at least one new release among the {{ final|length }} indicators (about {{ num(flow.NewReleasesPerWeek, 0) }} new releases a week). The first global factor moved by at least 0.02 s.d. because of releases or revisions on {{ pct(f1.at[pcs[0], 'ShareMeaningful']) }} of sessions, on average every {{ num(f1.at[pcs[0], 'MeanGapSessions'], 1) }} sessions, and {{ pct(f1.at[pcs[0], 'MoveShare_M']) }} of its release-driven movement comes from monthly data. Daily alignment adds timeliness, not independent observations: the factor's day-to-day autocorrelation is {{ num(f1.at[pcs[0], 'Autocorr1'], 3) }}.</li>
+<li>{{ V }}<strong>Changes beat levels; smoothing trades noise for lag.</strong> Across all indicators, momentum, trend and percentile transformations carry more information about activity and recessions on the holdout than raw levels (section 5).{% if claims %} For initial jobless claims, the level is a weak recession signal (AUC {{ num(claims[0].set_index('Transform').at['MA4', 'AUC']) }} for the 4-week average) while the distance from the 52-week low and the 26-week slope score {{ num(claims[0].set_index('Transform').at['Dist52', 'AUC']) }} and {{ num(claims[0].set_index('Transform').at['Slope', 'AUC']) }}. A 17-week (about four-month) average halves false alarms relative to the 4-week average ({{ claims[0].set_index('Transform').at['MA17', 'FalseAlarms']|int }} versus {{ claims[0].set_index('Transform').at['MA4', 'FalseAlarms']|int }}) at the cost of later warnings; the two are not interchangeable.{% endif %}</li>
+<li>{{ V }}<strong>Systematic within-indicator selection is {{ 'modestly better than' if holdout['Selected'] > holdout['Original State + Momentum'] else 'not better than' }} the original fixed features on untouched data.</strong> Selected features have a mean holdout association of {{ num(holdout['Selected']) }} versus {{ num(holdout['Original State + Momentum']) }} for the original State and Momentum. {{ (scorecard.Default)|sum }} indicators with less than five years of development history keep the original features.</li>
+<li>{{ V }}<strong>More indicators are not better beyond roughly thirty.</strong> {% set mid = (universe|length) // 2 %}In random indicator subsets, out-of-sample GDP R2 rises from {{ num(universe.iloc[0][('R2_GDP','mean')]) }} with {{ universe.index[0] }} indicators to {{ num(universe.iloc[mid][('R2_GDP','mean')]) }} with {{ universe.index[mid] }} and {{ num(universe.iloc[-1][('R2_GDP','mean')]) }} with all {{ universe.index[-1] }}. A seven-indicator core (one long-history indicator per block) reaches a recession AUC of {{ num(ce.RecessionAUC) }} versus {{ num(fe.RecessionAUC) }} for the full set. Removing any single indicator changes the factors little (section 7); redundancy in content is high, while redundancy in release timing is not.</li>
+<li>{{ V }}<strong>No single construction wins on every criterion.</strong> {{ best_cfnai }} track contemporaneous activity best (CFNAI R2 {{ num(m.R2_CFNAI.max()) }}); {{ best_rec }} gives the best recession ranking (AUC {{ num(m.RecessionAUC.max()) }}); the selected-feature PCA is the only global PCA with a positive out-of-sample R2 for the six-month change in unemployment ({{ num(m.at['Selected', 'R2_Unemp6']) }}). Estimating PCA on weekly, daily or release-day snapshots gives loadings {{ num(frequency.SimilarityToMonthEnd.iloc[1:].min()) }}-{{ num(frequency.SimilarityToMonthEnd.iloc[1:].max()) }} similar to month-end estimation and no better results: month-end estimation is sufficient.</li>
+{% set neg = cv.index[cv.R2_Unemp6 < 0] %}<li>{{ V }}<strong>{{ chosen }} global factors</strong>: parallel analysis with joint indicator shifts finds {{ k_parallel }} components stronger than random; out-of-sample reconstruction keeps improving up to {{ k_error }}{% if k_error >= 8 %}+{% endif %}; out-of-sample recession ranking is best with {{ cv.RecessionAUC.idxmax() }} factors (AUC {{ num(cv.RecessionAUC.max()) }}, versus {{ num(cv.loc[chosen, 'RecessionAUC']) }} with {{ chosen }}){% if neg|length %}, and the forward unemployment R2 turns negative from {{ neg.min() }} factors, a sign that later components fit noise{% endif %}.</li>
+{% if 'Activity' in block_factors and 'Labor' in block_factors %}<li>{{ V }}<strong>Block factors are easier to interpret than global components.</strong> The activity factor correlates {{ num(vcorr('Activity', 'GDP')) }} with real GDP growth and the labor factor {{ num(vcorr('Labor', 'CFNAI3')) }} with CFNAI{% if flips(pcs[0], 'CFNAI3') %}; the global first component's correlation with activity changes sign across decades, so global components should not carry fixed economic labels{% endif %}.</li>{% endif %}
+{% if equity_results %}<li>{{ N }}<strong>Macro factors alone do not improve one-month S&amp;P 500 ±5% probabilities.</strong> Walk-forward three-class models with purged training windows score {{ 'worse than' if equity_results.models.Brier.iloc[0] > equity_results.models.BrierBase.iloc[0] else 'no better than' }} base rates (Brier {{ num(equity_results.models.Brier.iloc[0], 3) }} versus {{ num(equity_results.models.BrierBase.iloc[0], 3) }} for global factors), and after Benjamini-Hochberg correction no individual indicator is significantly related to ±5% moves (lowest q-value {{ num(equity_results.variables[['Down_Q','Up_Q']].min().min()) }}). Their potential value is as conditioning inputs inside the existing early-warning model, which must be tested there.</li>{% endif %}
+<li><strong>Recommendation.</strong> A compact set: the activity and labor block factors (state and momentum versions), the inflation block factor, global PC1-PC{{ chosen }} as a summary, and a few direct stress signals with strong out-of-sample recession evidence (claims distance from the 52-week low, unemployment slope and Sahm-type drawdown, payroll trend). Use month-end-estimated loadings applied daily. Section 16 lists integration steps and open validation items.</li>
+<li><strong>Latest readings ({{ current_date.strftime('%Y-%m-%d') }}):</strong> {% for c in block_factors %}{{ labels[c] }} {{ signed(current.get(c)) }}{{ '; ' if not loop.last }}{% endfor %} (s.d. of the trailing ten years).</li>
+</ul></div>
+<div class="box toc"><strong>Contents</strong><br>
+<a href="#s1">1. Executive summary</a><br><a href="#s2">2. Indicator universe</a><br><a href="#s3">3. Release dates and information flow</a><br><a href="#s4">4. Feature engineering</a><br><a href="#s5">5. Levels, averages, growth, momentum, trend</a><br><a href="#s6">6. Within-indicator selection</a><br><a href="#s7">7. Redundancy and incremental information</a><br><a href="#s8">8. Inclusion and exclusion scorecard</a><br><a href="#s9">9. Factor construction methods</a><br><a href="#s10">10. Estimation frequency</a><br><a href="#s11">11. Number of factors</a><br><a href="#s12">12. Loadings and interpretation</a><br><a href="#s13">13. Stability and economic validation</a><br><a href="#s14">14. Equity relevance (supplementary)</a><br><a href="#s15">15. Latest readings and attribution</a><br><a href="#s16">16. Limitations and integration</a>
+</div>
+
+<h2 id="s2">2. Expanded indicator universe and economic justification</h2>
+<p><strong>Why these indicators?</strong> The universe covers growth and business activity, labor markets, inflation and wages, consumer demand, manufacturing and inventories, housing, credit, monetary policy and liquidity, and transportation and energy use. Candidates were added where they bring timeliness (regional Fed surveys published within the reference month, weekly claims, the daily policy rate), a distinct economic channel (freight, vehicle miles, utilities output, credit-card delinquency) or a cleaner measure (median, sticky and trimmed-mean inflation). Every input must have an actual release history: an ALFRED vintage archive. Equity prices, volatility, credit spreads and other market-derived signals are excluded from the macro factors by economic meaning, not by frequency; the daily federal funds rate is a policy variable and is included.</p>
+<p class="note">Bloomberg tickers are listed for convenience and are <strong>not verified on a terminal</strong>. "Point-in-time from" is the first ALFRED vintage: the series is missing before it, never back-filled.</p>
+<div class="scroll"><table><tr><th>Block</th><th>Indicator</th><th>Source ID</th><th>Bloomberg (unverified)</th><th>Freq.</th><th>Units</th><th>SA</th><th>Point-in-time from</th><th>Release schedule</th><th class="r">Lag (days)</th><th class="r">Periods revised</th><th class="r">Missing</th><th class="r">Releases/yr</th><th>Interpretation</th><th>Decision</th></tr>
+{% for r in dictionary.itertuples() %}{% if r.Role != 'not used' %}<tr><td>{{ blocks.get(r.Block, r.Block) if r.Block == r.Block else '' }}</td><td><strong>{{ r.Name }}</strong></td><td>{{ r.Series if r.Series == r.Series else '' }}</td><td class="note">{{ r.Bloomberg if r.Bloomberg == r.Bloomberg else '' }}</td><td>{{ r.Frequency if r.Frequency == r.Frequency else '' }}</td><td class="note">{{ r.Unit if r.Unit == r.Unit else '' }}</td><td class="note">{{ r.SeasonalAdjustment if r.SeasonalAdjustment == r.SeasonalAdjustment else '' }}</td><td>{{ r.FirstAvailable.strftime('%Y-%m') if r.FirstAvailable == r.FirstAvailable else '' }}</td><td class="note">{{ r.ReleaseSchedule if r.ReleaseSchedule == r.ReleaseSchedule else '' }}</td><td class="r">{{ num(r.MedianReleaseLagDays, 0) }}</td><td class="r">{{ pct(r.RevisedShare) }}</td><td class="r">{{ pct(r.MissingShare) }}</td><td class="r">{{ num(r.ReleasesPerYear, 0) }}</td><td class="note">{{ r.Interpretation if r.Interpretation == r.Interpretation else '' }}</td><td class="note">{{ r.Decision if r.Decision == r.Decision else r.Role }}</td></tr>{% endif %}{% endfor %}
+</table></div>
+<p><strong>Why were others excluded?</strong></p>
+<table><tr><th>Candidate</th><th>Source</th><th>Reason</th></tr>
+{% for r in dictionary.itertuples() %}{% if r.Role == 'not used' %}<tr><td>{{ r.Name }}</td><td class="note">{{ r.Bloomberg }}</td><td>{{ r.Decision }}</td></tr>{% endif %}{% endfor %}
+{% for a, b in excluded.items() %}<tr><td>{{ names.get(a, a) }}</td><td class="note">{{ a }}</td><td>Layer C: same economic content and release timing as {{ names.get(b, b) }} (section 7)</td></tr>{% endfor %}
+</table>
+<p class="note">CFNAI (an 85-indicator composite) is used only as an independent validation benchmark, together with real GDP, the Weekly Economic Index and NBER recession dates. Covered employment is used only as the denominator of the initial claims rate.</p>
+
+<h2 id="s3">3. Actual release-date methodology and information-flow calendar</h2>
+<p>For every indicator the study keeps five things apart: the <strong>reference period</strong> (what the number measures), the <strong>release date</strong> (when it was published), the <strong>release timestamp</strong> (time of day), the <strong>value as first released</strong> and every later <strong>revision vintage</strong> with its own date. ALFRED supplies reference periods, values and vintage dates; it does not supply times of day. Each value therefore becomes usable on the <strong>next trading session after its release date</strong> (NYSE calendar, verified against all {{ "{:,}".format(sessions|length) }} trading days since 1990), and a revision becomes usable the session after its own publication. Example: November 2026 CPI, released on 10 December 2026, first affects the panel on 11 December. A same-session convention (8:30 ET releases used at that day's close) would be valid for many releases but needs verified timestamps; it was not evaluated.</p>
+<ul>
+<li><strong>Not the same as removing revision bias.</strong> Each historical day uses the vintage published by then, including the revised history known at that moment; later revisions never leak backwards.</li>
+<li><strong>Native frequency first.</strong> Features are computed on each indicator's own monthly, weekly, quarterly or daily periods, then carried forward to trading days only until the next release or until they are stale (older than about one missed release), when they become missing.</li>
+<li><strong>Unchanged and missing releases.</strong> ALFRED records every release explicitly, including values equal to the previous one; periods never published (October 2025 CPI, unemployment and participation during the federal shutdown) stay missing and affect only comparisons that need them.</li>
+<li><strong>Daily rows are not independent observations.</strong> The panel has a row every trading day, but the information changes only when something is released.</li>
+</ul>
+<table><tr><th>Information flow since 2000</th><th class="r">Value</th></tr>
+<tr><td>Trading sessions with at least one new release</td><td class="r">{{ pct(flow.ShareWithNewRelease) }}</td></tr>
+<tr><td>Sessions with only revisions to earlier periods</td><td class="r">{{ pct(flow.ShareWithRevisionOnly) }}</td></tr>
+<tr><td>New releases per week / per month</td><td class="r">{{ num(flow.NewReleasesPerWeek, 1) }} / {{ num(flow.NewReleasesPerMonth, 0) }}</td></tr>
+{% for f, r in by_frequency.iterrows() %}<tr><td>Share of new releases from {{ {'D': 'daily', 'W': 'weekly', 'M': 'monthly', 'Q': 'quarterly'}[f] }} indicators</td><td class="r">{{ pct(r.Share) }}</td></tr>{% endfor %}
+</table>
+<table><tr><th>Daily factor</th><th class="r">Sessions with a meaningful update (≥0.02 s.d.)</th><th class="r">Mean gap (sessions)</th><th class="r">Autocorrelation 1 day</th><th class="r">21 days</th><th class="r">Share of moves: monthly</th><th class="r">weekly</th><th class="r">daily</th><th class="r">quarterly</th></tr>
+{% for r in per_factor.itertuples() %}<tr><td>{{ labels.get(r.Factor, r.Factor) }}</td><td class="r">{{ pct(r.ShareMeaningful) }}</td><td class="r">{{ num(r.MeanGapSessions, 1) }}</td><td class="r">{{ num(r.Autocorr1, 3) }}</td><td class="r">{{ num(r.Autocorr21, 2) }}</td><td class="r">{{ pct(r.MoveShare_M) }}</td><td class="r">{{ pct(r.MoveShare_W) }}</td><td class="r">{{ pct(r.MoveShare_D) }}</td><td class="r">{{ pct(r.MoveShare_Q) }}</td></tr>{% endfor %}
+</table>
+<h3>Release calendar</h3>
+<p>Share of each indicator's releases by day of the month (last five years). Regional surveys and weekly series arrive early; national accounts, JOLTS, trade-related and transport data arrive late. The staggering is what lets a composite update through the month.</p>
+<img src="data:image/png;base64,{{ charts.calendar }}" alt="Release calendar">
+<h3>How staggered releases build the daily composite</h3>
+<p>{{ labels[pcs[0]] }} over the last three months (top) and the contribution of each block's releases and revisions on every session (bottom); the contributions are exact (section 15).</p>
+<img src="data:image/png;base64,{{ charts.staggered }}" alt="Staggered releases">
+
+<h2 id="s4">4. Feature engineering</h2>
+<p>The six original features (level, momentum, trend, drawdown, 10-year percentile, jump) are retained with unchanged definitions as a baseline. The candidate library adds alternatives that are defensible for each measurement type; a growth transformation is never applied to a series that is already a growth rate (median CPI, sticky CPI, trimmed-mean PCE are treated as levels). All candidates are recomputed at every release from the history known then.</p>
+<table><tr><th>Type</th><th>Candidates (S = 3 months / 13 weeks / 1 quarter; H = half year; Y = year)</th><th>Economic information</th></tr>
+<tr><td>Trending levels (prices, output, sales, credit)</td><td>YoY growth (level); its S-average (smoothed level); 1-period, S and H annualized growth; momentum (S growth − YoY); change in YoY growth over S and H; OLS slope of YoY over H; 10-year z-score and percentile; drawdown; jump</td><td>Level of growth, acceleration, persistence of the trend, historical extremity, deterioration from the recent best</td></tr>
+<tr><td>Rates, ratios, diffusion indices</td><td>level; S-average; 1, S, H and 12-period changes; S-average minus 12-period average; OLS slope over H; z-score; percentile; drawdown of the level and of the S-average (the Sahm rule for unemployment); jump</td><td>Distance from normal, direction, turning points, stress</td></tr>
+<tr><td>Payrolls</td><td>monthly gain; 3-month and 6-month average gains; YoY growth; change of the 3-month average over 3 and 6 months</td><td>Hiring pace with noise and revision effects reduced</td></tr>
+<tr><td>Weekly claims (and claims per covered worker)</td><td>raw weekly; 4, 8, 13 and 17-week averages; YoY growth; 13-week change; 4/13-week gap; 26-week log slope; distance from the 52-week low</td><td>Layoff pressure at different speeds; see the comparison in section 5</td></tr>
+</table>
+<h3>Worked examples {{ I }}</h3>
+<p>Computed by the same functions as the daily panel with the data known on {{ current_date.strftime('%Y-%m-%d') }}.</p>
+{% for tr in trails %}{% set r = tr.row %}{% set f = tr.features %}{% set d = 0 if r.Transform == 'claims' else 3 %}
+<h4>{{ names.get(r.Series, r.Series) }} ({{ r.Series }}, transform <code>{{ r.Transform }}</code>, direction {{ '%+d'|format(r.Direction) }})</h4>
+<div class="calc">
+{% if r.Transform == 'growth' %}<div>Level (YoY) = 100 × (x[{{ plabel(tr.t) }}] / x[{{ plabel(tr.ty) }}] − 1) = 100 × ({{ num(tr.x0, 3) }} / {{ num(tr.xy, 3) }} − 1) = <strong>{{ num(f.State, 3) }}%</strong></div>
+<div>Momentum = annualized 3-month growth {{ num(tr.pace, 3) }}% − YoY {{ num(f.State, 3) }}% = <strong>{{ signed(f.Momentum, 3) }}</strong>; 6-month annualized growth = {{ num(f.Growth6, 3) }}%; smoothed level = {{ num(f.StateAvg, 3) }}%</div>
+{% elif r.Transform == 'claims' %}<div>Raw week = {{ num(f.Raw, 0) }}; 4-week average = <strong>{{ num(f.State, 0) }}</strong>; 8-week {{ num(f.MA8, 0) }}; 13-week {{ num(f.MA13, 0) }}; 17-week {{ num(f.MA17, 0) }}</div>
+<div>Momentum (4/13-week gap) = <strong>{{ signed(f.Momentum, 2) }}%</strong>; YoY = {{ signed(f.Growth12, 1) }}%; 26-week slope = {{ signed(f.Slope, 1) }}%; distance from the 52-week low = {{ num(f.Dist52, 1) }}%</div>
+{% else %}<div>Level = <strong>{{ num(f.State, 2) }}</strong>; 3-month average = {{ num(f.StateAvg, 2) }}; 1-month change {{ signed(f.Change1, 2) }}; 3-month change (momentum) {{ signed(f.Momentum, 2) }}; 12-month change {{ signed(f.Change12, 2) }}; 6-month slope {{ signed(f.Slope, 2) }}</div>
+<div>Drawdown of the 3-month average = <strong>{{ num(f.DrawdownAvg, 2) }}</strong>{% if r.Series == 'UNRATE' %} (the Sahm rule signals at 0.50){% endif %}</div>{% endif %}
+<div>Trend (change of the level over half a year) = <strong>{{ signed(f.Trend, d) }}</strong>; 10-year percentile = {{ num(f.Percentile, 0) }}; z-score = {{ signed(f.Z10, 2) }}; drawdown = {{ num(f.Drawdown, d) }}; jump at the latest release = {{ signed(tr.jump) }}</div>
+</div>
+{% endfor %}
+
+<h2 id="s5">5. Raw levels, averages, growth rates, momentum and trends compared</h2>
+<p>For every candidate: association with independent targets (CFNAI and recessions within six months for real-activity blocks; core PCE inflation and its six-month change for inflation), stability across the two halves of the development sample, roughness (s.d. of monthly changes ÷ s.d. of the level) and the lead with the largest correlation. Medians by transformation type: {{ X }}for the full table; {{ V }}for the holdout column.</p>
+<img src="data:image/png;base64,{{ charts.families }}" alt="Association by transformation">
+<table><tr><th>Transformation</th><th class="r">Features</th><th class="r">Development association</th><th class="r">Holdout association</th><th class="r">Roughness</th><th class="r">Stability</th></tr>
+{% for k, r in family.sort_values('AssocHoldout', ascending=False).iterrows() %}<tr><td>{{ kind(k) }}</td><td class="r">{{ r.Features|int }}</td><td class="r">{{ num(r.AssocDev) }}</td><td class="r">{{ num(r.AssocHoldout) }}</td><td class="r">{{ num(r.Roughness) }}</td><td class="r">{{ num(r.Stability) }}</td></tr>{% endfor %}
+</table>
+<p><strong>Why an average rather than a raw value?</strong> Averages reduce sampling noise roughly in proportion to the square root of the window but delay turning points by about half the window. For weekly data with large week-to-week noise (claims), a short average is worth its lag; for monthly survey and rate data the gain is smaller, and averages mainly help where a series is volatile (housing starts, PCE prices).</p>
+{% if claims %}{% set ct = claims[0].set_index('Transform') %}
+<h3>Initial jobless claims: 4-week versus four-month averages and alternatives {{ X }}</h3>
+<p>Latest-vintage weekly history since 1967 (claims are revised little, but this is descriptive, not point-in-time). Recession target: a recession within the next 26 weeks. Warning rule for level transformations: the series 20% above its 52-week low.</p>
+<img src="data:image/png;base64,{{ charts.claims }}" alt="Claims averages">
+<table><tr><th>Transformation</th><th class="r">Roughness</th><th class="r">Implied lag (weeks)</th><th class="r">Recession AUC</th><th class="r">excluding 2020-21</th><th class="r">first half</th><th class="r">second half</th><th class="r">Largest |z|</th><th class="r">Recessions warned</th><th class="r">Median lead (weeks)</th><th class="r">False alarms</th></tr>
+{% for t, r in ct.iterrows() %}<tr><td>{{ {'Raw': 'Raw weekly', 'MA4': '4-week average', 'MA8': '8-week average', 'MA13': '13-week average', 'MA17': '17-week (≈4-month) average', 'Growth12': 'YoY growth', 'Change13': '13-week change', 'Slope': '26-week slope', 'Dist52': 'Distance from 52-week low'}[t] }}</td><td class="r">{{ num(r.Roughness) }}</td><td class="r">{{ num(r.ImpliedLagWeeks, 1) }}</td><td class="r">{{ num(r.AUC) }}</td><td class="r">{{ num(r.AUCExCovid) }}</td><td class="r">{{ num(r.AUCFirstHalf) }}</td><td class="r">{{ num(r.AUCSecondHalf) }}</td><td class="r">{{ num(r.MaxZ, 1) }}</td><td class="r">{{ num(r.RecessionsWarned, 0) }}</td><td class="r">{{ num(r.MedianLeadWeeks, 1) }}</td><td class="r">{{ num(r.FalseAlarms, 0) }}</td></tr>{% endfor %}
+</table>
+<p><strong>Answer.</strong> The four-week average is the right <em>level</em> measure: it removes most weekly noise (roughness {{ num(ct.at['MA4','Roughness']) }} versus {{ num(ct.at['Raw','Roughness']) }}) with a 1.5-week lag and warned before {{ ct.at['MA4','RecessionsWarned']|int }} of the {{ claims[1]|length }} recessions, with {{ ct.at['MA4','FalseAlarms']|int }} false alarms. The 17-week average is smoother (roughness {{ num(ct.at['MA17','Roughness']) }}) and has fewer false alarms ({{ ct.at['MA17','FalseAlarms']|int }}), but its median warning comes {{ num(ct.at['MA4','MedianLeadWeeks'] - ct.at['MA17','MedianLeadWeeks'], 1) }} weeks later and it warned before {{ ct.at['MA17','RecessionsWarned']|int }} recessions. For recession information, <em>changes relative to recent history</em> dominate any average of the level: distance from the 52-week low (AUC {{ num(ct.at['Dist52','AUC']) }}) and the 26-week slope ({{ num(ct.at['Slope','AUC']) }}), stable across both halves of the sample. In the point-in-time panel (available from 2009), the claims rate per covered worker carries the same information as raw claims while staying comparable across decades.</p>{% endif %}
+<h3>Monthly windows: 1, 3, 6 and 12 months {{ X }}</h3>
+<table><tr><th>Indicator</th><th>Candidate</th><th class="r">Dev. association</th><th class="r">Holdout</th><th class="r">Roughness</th><th class="r">Lead (months)</th><th>Decision</th></tr>
+{% for r in decisions[decisions.Series.isin(['PAYEMS', 'UNRATE', 'INDPRO'])].itertuples() %}{% if r.Kind in ('State', 'StateAvg', 'Change1', 'Avg6', 'Momentum', 'Trend', 'Change12', 'Growth3', 'Growth6', 'Slope', 'DrawdownAvg', 'Growth12') %}<tr><td>{{ names.get(r.Series, r.Series) }}</td><td>{{ kind(r.Kind) }}</td><td class="r">{{ num(r.AssocDev) }}</td><td class="r">{{ num(r.AssocHoldout) }}</td><td class="r">{{ num(r.Roughness) }}</td><td class="r">{{ r.LeadMonths }}</td><td class="note">{{ r.Reason }}</td></tr>{% endif %}{% endfor %}
+</table>
+<p><strong>Why momentum or trend?</strong> A year-on-year rate takes twelve months to reflect a change in direction; three- and six-month measures see it earlier. For unemployment the six-month regression slope and the Sahm-type drawdown of the three-month average are far more informative than the level; for payrolls the three-month average gain beats the noisy monthly gain, and its six-month trend adds the direction.</p>
+
+<h2 id="s6">6. Within-indicator feature selection</h2>
+<p>Rule (fixed before looking at the holdout): for each indicator, the state candidate with the highest development score (association × stability) and the best dynamics candidate correlated below 0.8 with it; a stress feature only if it beats both by 25% without redundancy. Indicators with less than 60 development months keep the original level and momentum. Every candidate's decision and reason is in <code>feature_selection_results.csv</code>.</p>
+<p>{{ V }}Holdout check: mean holdout association of the selected features {{ num(holdout['Selected']) }}; original level and momentum {{ num(holdout['Original State + Momentum']) }}; all candidates {{ num(holdout['All candidates']) }}.</p>
+<div class="scroll"><table><tr><th>Block</th><th>Indicator</th><th>State feature</th><th>Dynamics feature</th><th>Stress feature</th><th>Basis</th></tr>
+{% for r in scorecard.itertuples() %}<tr><td>{{ blocks.get(r.Block, r.Block) }}</td><td>{{ names.get(r.Series, r.Series) }}</td><td>{{ kind(r.State) }}</td><td>{{ kind(r.Dynamics) }}</td><td>{{ kind(r.Stress) if r.Stress else '' }}</td><td class="note">{{ 'default: too little development history' if r.Default else 'selected on the development sample' }}</td></tr>{% endfor %}
+</table></div>
+
+<h2 id="s7">7. Cross-indicator redundancy and incremental information</h2>
+<p><strong>Content versus timing.</strong> Two indicators are near-duplicates when their levels correlate above 0.95 and their six-month changes above 0.8 on the development sample. A pair released at the same moment adds nothing: the weaker member is excluded. A pair released at different times keeps both, because the earlier one is real-time information the later one cannot supply; inside each PCA window such members form a family that shares one indicator's weight.</p>
+<table><tr><th>Pair</th><th class="r">Level corr.</th><th class="r">Trend corr.</th><th class="r">Release gap (days)</th><th>Decision</th></tr>
+{% for r in pairs.itertuples() %}<tr><td>{{ names.get(r.A, r.A) }} – {{ names.get(r.B, r.B) }}</td><td class="r">{{ num(r.StateCorr) }}</td><td class="r">{{ num(r.TrendCorr) }}</td><td class="r">{{ num(r.LagGapDays, 0) }}</td><td>{{ r.Decision }}</td></tr>{% else %}<tr><td colspan="5">No near-duplicate pairs on the development sample.</td></tr>{% endfor %}
+</table>
+<img src="data:image/png;base64,{{ charts.heatmap }}" alt="Correlation of levels">
+<h3>Ablation: leave one indicator out, add one indicator in {{ V }}</h3>
+<p>Each indicator was removed from the selected set (and, separately, added to a {{ core|length }}-indicator core: {% for s in core %}{{ names.get(s, s) }}{{ ', ' if not loop.last }}{% endfor %}), and the factors refitted out of sample. Effects are small: the largest drop in CFNAI R2 from removing one indicator is {{ num(ablation.LOO_R2_CFNAI.max(), 3) }}. "Share lost" is the part of the full factors that cannot be reproduced without the indicator; "alone in block" is the share of its releases on days when no other indicator of its block released anything new (timing value).</p>
+<img src="data:image/png;base64,{{ charts.ablation }}" alt="Ablation">
+<h3>Does adding more variables improve factor quality? {{ V }}</h3>
+<img src="data:image/png;base64,{{ charts.universe }}" alt="Universe size">
+<table><tr><th class="r">Indicators</th><th class="r">CFNAI R2</th><th class="r">GDP R2</th><th class="r">Unemployment R2</th><th class="r">Recession AUC</th><th class="r">Stability</th><th class="r">Reconstruction</th></tr>
+{% for size, r in universe.iterrows() %}<tr><td class="r">{{ size }}</td><td class="r">{{ num(r[('R2_CFNAI','mean')]) }}</td><td class="r">{{ num(r[('R2_GDP','mean')]) }}</td><td class="r">{{ num(r[('R2_Unemp6','mean')]) }}</td><td class="r">{{ num(r[('RecessionAUC','mean')]) }}</td><td class="r">{{ num(r[('Stability','mean')]) }}</td><td class="r">{{ num(r[('Reconstruction','mean')]) }}</td></tr>{% endfor %}
+<tr><td class="r">core {{ core|length }}</td><td class="r">{{ num(ce.R2_CFNAI) }}</td><td class="r">{{ num(ce.R2_GDP) }}</td><td class="r">{{ num(ce.R2_Unemp6) }}</td><td class="r">{{ num(ce.RecessionAUC) }}</td><td class="r">{{ num(ce.Stability) }}</td><td class="r">{{ num(ce.Reconstruction) }}</td></tr>
+</table>
+<p><strong>Answer.</strong> Gains flatten at about thirty indicators; beyond that, extra indicators mostly add correlated content and noise. A small, well-chosen core matches or beats the full set on several criteria, consistent with Boivin and Ng (2006). The expanded universe is still useful for timeliness and coverage of new channels, but it does not by itself make better factors.</p>
+
+<h2 id="s8">8. Indicator inclusion and exclusion scorecard</h2>
+<div class="scroll"><table><tr><th>Indicator</th><th>Layer A (data quality)</th><th>Selected features</th><th>Family</th><th class="r">Share lost if removed</th><th class="r">ΔCFNAI R2 if removed</th><th class="r">Alone in block</th><th class="r">Lead over block (days)</th>{% if equity_results %}<th class="r">Recession q</th><th class="r">Equity q</th>{% endif %}<th>Decision</th></tr>
+{% for r in scorecard.itertuples() %}<tr><td>{{ names.get(r.Series, r.Series) }}</td><td class="note">{{ r.LayerA }}</td><td>{{ kind(r.State) }}{% if r.Dynamics %} + {{ kind(r.Dynamics) }}{% endif %}{% if r.Stress %} + {{ kind(r.Stress) }}{% endif %}</td><td class="note">{{ r.Family }}</td><td class="r">{{ pct(r.UniqueShare) }}</td><td class="r">{{ signed(r.LOO_R2_CFNAI, 3) }}</td><td class="r">{{ pct(r.AloneInBlock) }}</td><td class="r">{{ num(r.LeadOverBlockDays, 0) }}</td>{% if equity_results %}<td class="r {{ 'hit' if r.RecessionQ < 0.1 else '' }}">{{ num(r.RecessionQ) }}</td><td class="r {{ 'hit' if r.EquityQ < 0.1 else '' }}">{{ num(r.EquityQ) }}</td>{% endif %}<td class="note">{{ r.Decision }}</td></tr>{% endfor %}
+</table></div>
+<p class="note">q = Benjamini-Hochberg adjusted p-value of the joint placebo test (all features of an indicator shifted together); recession q only where the indicator's history covers at least two recessions.</p>
+
+<h2 id="s9">9. Factor construction methods compared {{ V }}</h2>
+<p>Same indicators, refit dates (every January, ten-year windows of month-end snapshots), number of factors ({{ chosen }} for global PCAs) and out-of-sample evaluation from 2000. Each year's mapping from factors to a benchmark is estimated on that year's fit applied to its own training data with labels known at the refit date (recession labels a year late), so rotations between refits cannot help or hurt.</p>
+<img src="data:image/png;base64,{{ charts.methods }}" alt="Method comparison">
+<div class="scroll"><table><tr><th>Method</th><th class="r">Features</th><th class="r">Factors</th><th class="r">CFNAI R2</th><th class="r">GDP R2</th><th class="r">Unemp. 6m R2</th><th class="r">Core PCE R2</th><th class="r">Recession AUC</th><th class="r">Brier</th><th class="r">Brier (base)</th><th class="r">Stability</th><th class="r">Reconstruction</th></tr>
+{% for r in methods.itertuples() %}<tr><td>{{ r.Method }}</td><td class="r">{{ r.Features }}</td><td class="r">{{ r.Factors }}</td><td class="r">{{ num(r.R2_CFNAI) }}</td><td class="r">{{ num(r.R2_GDP) }}</td><td class="r">{{ num(r.R2_Unemp6) }}</td><td class="r">{{ num(r.R2_Core) }}</td><td class="r">{{ num(r.RecessionAUC) }}</td><td class="r">{{ num(r.RecessionBrier, 3) }}</td><td class="r">{{ num(r.RecessionBrierBase, 3) }}</td><td class="r">{{ num(r.Stability) }}</td><td class="r">{{ num(r.Reconstruction) }}</td></tr>{% endfor %}
+</table></div>
+<p><strong>Reading.</strong> Levels alone: core PCE R2 {{ num(m.at['Level or growth only (State)', 'R2_Core']) }}, recession AUC {{ num(m.at['Level or growth only (State)', 'RecessionAUC']) }}; momentum and trend alone: {{ num(m.at['Momentum and trend only', 'R2_Core']) }} and {{ num(m.at['Momentum and trend only', 'RecessionAUC']) }}. State and dynamics carry different information and are needed together. Equal-weight block composites, with no estimation of loadings, track contemporaneous activity best, a reminder that PCA weights add little when inputs are already well chosen and standardized. {{ methods.loc[methods.Stability.idxmax(), 'Method'] }} is the most stable. A mixed-frequency dynamic factor model was not estimated: re-estimating it at every refit on a ragged point-in-time panel is computationally heavy and is left as a challenger for the next iteration.</p>
+
+<h2 id="s10">10. Monthly, weekly, daily and release-event estimation {{ V }}</h2>
+<p>The selected-feature PCA estimated on four kinds of training snapshot, with the same refit dates and the same month-end evaluation rows. Daily snapshots contain 20 times more rows but almost no additional independent information.</p>
+<table><tr><th>Training snapshots</th><th class="r">Rows per window</th><th class="r">Effective rows (AR(1) of PC1)</th><th class="r">Loading similarity to month-end</th><th class="r">CFNAI R2</th><th class="r">GDP R2</th><th class="r">Recession AUC</th><th class="r">Stability</th></tr>
+{% for r in frequency.itertuples() %}<tr><td>{{ r.Estimation }}</td><td class="r">{{ num(r.TrainingRows, 0) }}</td><td class="r">{{ num(r.EffectiveRows, 1) }}</td><td class="r">{{ num(r.SimilarityToMonthEnd, 3) }}</td><td class="r">{{ num(r.R2_CFNAI) }}</td><td class="r">{{ num(r.R2_GDP) }}</td><td class="r">{{ num(r.RecessionAUC) }}</td><td class="r">{{ num(r.Stability) }}</td></tr>{% endfor %}
+</table>
+<p><strong>Answer.</strong> Month-end estimation is sufficient. Daily and weekly snapshots overweight long stretches of repeated values; release-day snapshots overweight periods with many releases. None improves the factors. The intra-month information is used anyway, because month-end loadings are applied to the daily panel.</p>
+
+<h2 id="s11">11. How many factors</h2>
+<table><tr><th>Criterion</th><th>Question</th><th class="r">Answer</th></tr>
+<tr><td>Parallel analysis (latest ten years, from {{ scree_start.strftime('%Y-%m') }})</td><td>Which components beat data in which every indicator's features are shifted in time together (keeping persistence and within-indicator dependence, destroying co-movement)?</td><td class="r">{{ k_parallel }}</td></tr>
+<tr><td>Out-of-sample reconstruction (rolling two-year tests)</td><td>Does each extra factor explain at least 3% more of unseen data?</td><td class="r">{{ k_error }}{% if k_error >= 8 %}+{% endif %}</td></tr>
+<tr><td>Bai-Ng ICp1 / ICp2 / ICp3</td><td>Fit versus penalty; tends to pick many factors in short panels (upper bound)</td><td class="r">{{ k_ic.ICp1 }} / {{ k_ic.ICp2 }} / {{ k_ic.ICp3 }}</td></tr>
+<tr><td>Economic validation by K</td><td>Out-of-sample recession AUC and unemployment R2</td><td class="r">{{ cv.RecessionAUC.idxmax() }} (best recession AUC)</td></tr>
+</table>
+<img src="data:image/png;base64,{{ charts.scree }}" alt="Scree and parallel analysis">
+<img src="data:image/png;base64,{{ charts.count }}" alt="Out-of-sample error, stability and validation by K">
+<table><tr><th class="r">K</th><th class="r">Variance (in sample)</th><th class="r">OOS error left</th><th class="r">Gain</th><th class="r">Stability</th><th class="r">CFNAI R2</th><th class="r">GDP R2</th><th class="r">Unemp. R2</th><th class="r">Recession AUC</th><th class="r">Effective indicators</th><th class="r">Top block share</th></tr>
+{% for k in range(1, 9) %}<tr><td class="r">{{ k }}{% if k == chosen %} ◀{% endif %}</td><td class="r">{{ pct(scree.Cumulative.iloc[k - 1]) }}</td><td class="r">{{ pct(summary.RelativeMSE.get(k)) }}</td><td class="r">{{ pct(gains.get(k)) }}</td><td class="r">{{ num(summary.Overlap.get(k)) }}</td><td class="r">{{ num(cv.loc[k, 'R2_CFNAI']) }}</td><td class="r">{{ num(cv.loc[k, 'R2_GDP']) }}</td><td class="r {{ 'miss' if cv.loc[k, 'R2_Unemp6'] < 0 else '' }}">{{ num(cv.loc[k, 'R2_Unemp6']) }}</td><td class="r">{{ num(cv.loc[k, 'RecessionAUC']) }}</td><td class="r">{{ num(interpret.EffectiveIndicators.iloc[k - 1], 0) }}</td><td class="r">{{ pct(interpret.TopBlockShare.iloc[k - 1]) }}</td></tr>{% endfor %}
+</table>
+<p><strong>Answer: {{ chosen }} factors</strong>, the smaller of the parallel-analysis and out-of-sample answers (the pre-specified rule). In-sample variance and out-of-sample reconstruction keep rising with more components, but economic validation does not: recession ranking is best with {{ cv.RecessionAUC.idxmax() }} factors{% if neg|length %}, and from {{ neg.min() }} factors the forward unemployment R2 turns negative, a sign of fitting noise{% endif %}. {% if cv.RecessionAUC.idxmax() < chosen %}{{ cv.RecessionAUC.idxmax() }} factors would be a defensible, more parsimonious alternative. {% endif %}Later components are more diffuse (fewer effective indicators) and less stable.</p>
+
+<h2 id="s12">12. PCA loadings and economic interpretation</h2>
+<p>Names come from loadings, not from component numbers. Main components: the blocks with the largest shares of each factor's squared loadings in the latest fit; the five largest loadings follow.</p>
+<div class="scroll"><table><tr><th>Factor</th><th>Main blocks</th><th>Largest loadings</th><th class="r">Refit similarity</th><th class="r">Order changes</th></tr>
+{% for f, r in pc_table.iterrows() %}<tr><td><strong>{{ f }}</strong>{% if loop.index > chosen %}<br><span class="note">beyond the chosen {{ chosen }}</span>{% endif %}</td><td>{{ r.Main }}</td><td class="note">{{ r.Largest }}</td><td class="r">{{ num(r.RefitSimilarity) }}</td><td class="r">{{ pct(r.OrderChanges) }}</td></tr>{% endfor %}
+</table></div>
+<img src="data:image/png;base64,{{ charts.loadings }}" alt="Indicator shares of the factors">
+<img src="data:image/png;base64,{{ charts.global }}" alt="Global factors">
+{% if charts.blocks %}<h3>Block factors and separate state and momentum factors</h3>
+<p>Each block factor is the first component of the block's selected features, signed so that positive means stronger activity, hotter inflation or easier conditions. The state version uses only level-type features ("how strong is the labor market"), the momentum version only dynamics ("is it improving").</p>
+<img src="data:image/png;base64,{{ charts.blocks }}" alt="Block factors">
+{% if charts.split %}<img src="data:image/png;base64,{{ charts.split }}" alt="State and momentum factors">{% endif %}{% endif %}
+
+<h2 id="s13">13. Factor stability and economic validation</h2>
+<p>Benchmarks are latest-vintage values (the "truth"), never inputs. Snapshots at the end of month M are compared with benchmark values for M−1. Intervals are 90% moving-block bootstrap intervals (12-month blocks), appropriate for persistent series.</p>
+<div class="scroll"><table><tr><th>Factor</th><th>Benchmark</th><th class="r">Months</th><th class="r">Corr.</th><th class="r">90% interval</th><th class="r">1990s</th><th class="r">2000s</th><th class="r">2010s</th><th class="r">2020s</th><th class="r">Ex-COVID</th><th class="r">Best lead</th></tr>
+{% for r in validation.itertuples() %}{% if r.Target in ('CFNAI3', 'GDP', 'UNEMP6', 'CORE') %}<tr><td>{{ labels.get(r.Factor, r.Factor) }}</td><td>{{ {'CFNAI3': 'CFNAI (3m)', 'GDP': 'Real GDP YoY', 'UNEMP6': 'Unemployment change, next 6m', 'CORE': 'Core PCE YoY'}[r.Target] }}</td><td class="r">{{ r.Months|int }}</td><td class="r">{{ signed(r.Corr) }}</td><td class="r">{{ signed(r.Low90) }} to {{ signed(r.High90) }}</td><td class="r">{{ signed(r.Corr1990s) }}</td><td class="r">{{ signed(r.Corr2000s) }}</td><td class="r">{{ signed(r.Corr2010s) }}</td><td class="r">{{ signed(r.Corr2020s) }}</td><td class="r">{{ signed(r.CorrExCovid) }}</td><td class="r">{{ num(r.BestLag, 0) }}</td></tr>{% endif %}{% endfor %}
+</table></div>
+<h3>Avoiding circular validation</h3>
+<p>Industrial production, unemployment and core PCE are themselves inputs. Factors refitted without the indicators that share their source data still explain the benchmark out of sample:</p>
+<table><tr><th>Benchmark</th><th>Factors from</th><th class="r">Out-of-sample R2</th><th class="r">Months</th></tr>
+{% for r in internal.itertuples() %}<tr><td>{{ {'IP': 'Industrial production YoY', 'UNEMP6': 'Unemployment change, next 6m', 'CORE': 'Core PCE YoY'}[r.Target] }}</td><td>{{ r.Factors }}</td><td class="r">{{ num(r.R2) }}</td><td class="r">{{ r.Months }}</td></tr>{% endfor %}
+</table>
+<h3>Recessions, turning points and lead-lag</h3>
+<table><tr><th>Factor</th><th class="r">Mean in recessions</th><th class="r">Mean in expansions</th>{% for y in leads.Recession.unique() %}<th class="r">Lead before {{ y }} (months)</th>{% endfor %}</tr>
+{% for r in validation.itertuples() %}{% if r.Target == 'REC (means)' %}<tr><td>{{ labels.get(r.Factor, r.Factor) }}</td><td class="r">{{ signed(r.MeanRecession) }}</td><td class="r">{{ signed(r.MeanExpansion) }}</td>{% for y in leads.Recession.unique() %}<td class="r">{{ num(lead(r.Factor, y), 0) }}</td>{% endfor %}</tr>{% endif %}{% endfor %}
+</table>
+<p class="note">Lead = months before the recession start at which the factor first fell below −0.5 s.d. within the previous 18 months (blank = no such signal).</p>
+{% if charts.turning %}<img src="data:image/png;base64,{{ charts.turning }}" alt="Paths around recessions">{% endif %}
+{% if charts.leadlag %}<img src="data:image/png;base64,{{ charts.leadlag }}" alt="Lead-lag with CFNAI">{% endif %}
+<p><strong>Stability.</strong> Global components keep their signs across all refits (sign continuity), but their composition drifts: refit similarity is {{ num(pc_table.RefitSimilarity.iloc[0]) }}-{{ num(pc_table.RefitSimilarity.iloc[chosen - 1]) }} for PC1-PC{{ chosen }} and order changes occur in {{ pct(pc_table.OrderChanges.iloc[:chosen].min()) }}-{{ pct(pc_table.OrderChanges.iloc[:chosen].max()) }} of refits. {% if flips(pcs[0], 'CFNAI3') %}PC1's correlation with activity changes sign across decades, which is why block factors are preferred for interpretation.{% endif %}</p>
+
+{% if equity_results %}{% set E = equity_results %}
+<h2 id="s14">14. Supplementary equity relevance</h2>
+<p>Outcome: the terminal S&amp;P 500 return over the next {{ horizon }} trading sessions (not an intraperiod drawdown or rally), classed as above +{{ (move * 100)|int }}%, below −{{ (move * 100)|int }}% or in between; weekly samples.</p>
+<h3>Factor statistics {{ X }}</h3>
+<div class="scroll"><table><tr><th>Factor</th><th class="r">Weeks</th><th class="r">Rank IC (90%)</th><th class="r">AUC rally (90%)</th><th class="r">Avg. precision / base</th><th class="r">AUC fall (90%)</th><th class="r">Avg. precision / base</th></tr>
+{% for f, r in E.stats.iterrows() %}<tr><td>{{ labels.get(f, f) }}</td><td class="r">{{ r.Weeks|int }}</td><td class="r">{{ signed(r.RankIC) }} ({{ signed(r.IC_Low) }}, {{ signed(r.IC_High) }})</td><td class="r">{{ num(r.AUC_Up) }} ({{ num(r.AUC_Up_Low) }}, {{ num(r.AUC_Up_High) }})</td><td class="r">{{ num(r.AP_Up) }} / {{ num(r.Base_Up) }}</td><td class="r">{{ num(r.AUC_Down) }} ({{ num(r.AUC_Down_Low) }}, {{ num(r.AUC_Down_High) }})</td><td class="r">{{ num(r.AP_Down) }} / {{ num(r.Base_Down) }}</td></tr>{% endfor %}
+</table></div>
+{% if charts.quintiles %}<img src="data:image/png;base64,{{ charts.quintiles }}" alt="Returns by factor quintile">{% endif %}
+<h3>Regime consistency</h3>
+<table><tr><th>Factor</th><th>Regime</th><th class="r">Weeks</th><th class="r">AUC fall</th><th class="r">AUC rally</th><th class="r">Rank IC</th></tr>
+{% for r in E.regimes.itertuples() %}<tr><td>{{ labels.get(r.Factor, r.Factor) }}</td><td>{{ r.Regime }}</td><td class="r">{{ r.Weeks }}</td><td class="r">{{ num(r.AUC_Down) }}</td><td class="r">{{ num(r.AUC_Up) }}</td><td class="r">{{ signed(r.RankIC) }}</td></tr>{% endfor %}
+</table>
+<h3>Walk-forward probability models {{ N }}</h3>
+<p>Annual refits; training samples end 26 sessions before the test year (21-session label plus a 5-session gap), so no training label overlaps test data. Base rates = the training window's class frequencies. "Targeted features" chooses the ten features most related to the outcomes inside each training window (layer D, supplementary).</p>
+<table><tr><th>Inputs</th><th>Sample</th><th class="r">Weeks</th><th class="r">Brier</th><th class="r">Brier (base)</th><th class="r">Log loss</th><th class="r">Log loss (base)</th><th class="r">AUC fall</th><th class="r">AUC rally</th></tr>
+{% for r in E.models.itertuples() %}<tr><td>{{ r.Model }}</td><td>{{ r.Sample }}</td><td class="r">{{ r.Samples }}</td><td class="r {{ 'miss' if r.Brier > r.BrierBase else 'hit' }}">{{ num(r.Brier, 3) }}</td><td class="r">{{ num(r.BrierBase, 3) }}</td><td class="r {{ 'miss' if r.LogLoss > r.LogLossBase else 'hit' }}">{{ num(r.LogLoss, 3) }}</td><td class="r">{{ num(r.LogLossBase, 3) }}</td><td class="r">{{ num(r.AUC_Down) }}</td><td class="r">{{ num(r.AUC_Up) }}</td></tr>{% endfor %}
+</table>
+{% if charts.calibration %}<img src="data:image/png;base64,{{ charts.calibration }}" alt="Calibration" style="max-width:420px">{% endif %}
+<h3>Individual indicators after multiple-testing correction</h3>
+<p>Joint placebo test (all of an indicator's features shifted together against the outcome, every offset of two years or more), then Benjamini-Hochberg across indicators. Indicators with the lowest q-values:</p>
+<table><tr><th>Indicator</th><th class="r">Fall: AUC</th><th class="r">p</th><th class="r">q</th><th class="r">Rally: AUC</th><th class="r">p</th><th class="r">q</th><th class="r">Recession: AUC</th><th class="r">p</th><th class="r">q</th></tr>
+{% for r in E.variables.assign(_m=E.variables[['Down_Q','Up_Q','Recession_Q']].min(axis=1)).sort_values('_m').head(12).itertuples() %}<tr><td>{{ names.get(r.Series, r.Series) }}</td><td class="r">{{ num(r.Down_AUC) }}</td><td class="r">{{ num(r.Down_P, 3) }}</td><td class="r {{ 'hit' if r.Down_Q < 0.1 else '' }}">{{ num(r.Down_Q) }}</td><td class="r">{{ num(r.Up_AUC) }}</td><td class="r">{{ num(r.Up_P, 3) }}</td><td class="r {{ 'hit' if r.Up_Q < 0.1 else '' }}">{{ num(r.Up_Q) }}</td><td class="r">{{ num(r.Recession_AUC) }}</td><td class="r">{{ num(r.Recession_P, 3) }}</td><td class="r {{ 'hit' if r.Recession_Q < 0.1 else '' }}">{{ num(r.Recession_Q) }}</td></tr>{% endfor %}
+</table>
+<p><strong>Conclusion.</strong> Macro information is slow-moving and the sample holds few independent ±5% episodes; neither factors nor individually selected indicators improve walk-forward probability forecasts over base rates, and no indicator survives the multiple-testing correction for equity moves. Equity relevance should be judged only inside the existing early-warning model, alongside VIX, MOVE, surprises and momentum.</p>
+{% endif %}
+
+<h2 id="s15">15. Latest macro readings and daily attribution</h2>
+<table><tr><th>Factor</th><th class="r">{{ current_date.strftime('%Y-%m-%d') }}</th><th>Reading</th><th>Largest contributions today (feature: contribution)</th></tr>
+{% for c, v in current.items() %}<tr><td>{{ labels.get(c, c) }}</td><td class="r">{{ signed(v) }}</td><td>{{ describe(v) }}</td><td class="note">{% if c in drivers %}{% for f, x in drivers[c].head(4).iterrows() %}{{ names.get(f.split('__')[0], f) }} ({{ kind(f.split('__')[1]) }}) {{ signed(x.Contribution) }}{{ '; ' if not loop.last }}{% endfor %}{% endif %}</td></tr>{% endfor %}
+</table>
+<p>Daily change attribution separates new releases, revisions to earlier periods, staleness or missing data, and quarterly refits. Contributions reconcile exactly: the largest difference between the sum of contributions and the reported daily change over the whole history is {{ '%.1e'|format(reconciliation) }}.</p>
+<img src="data:image/png;base64,{{ charts.waterfall }}" alt="Attribution waterfall">
+{% if charts.waterfall_block %}<p>The same for the {{ labels[block_factors[0]] }}:</p><img src="data:image/png;base64,{{ charts.waterfall_block }}" alt="Attribution waterfall, block">{% endif %}
+
+<h2 id="s16">16. Limitations and recommendations for early-warning integration</h2>
+<ul>
+<li><strong>Blockers.</strong> No Bloomberg access: tickers and the release-date override (<code>RELEASE_DATE_OVERRIDE=1</code>, <code>ECO_RELEASE_DT</code>, <code>ACTUAL_RELEASE</code>) are unverified; ISM, Conference Board, NFIB and Empire State data are therefore not included. Release timestamps are unavailable, so same-session updating was not evaluated. A mixed-frequency dynamic factor model was not estimated.</li>
+<li><strong>Short point-in-time histories.</strong> Many added series have ALFRED archives only from 2009-2016; they enter the factors once ten-year training windows hold enough of them, and their selection defaults to the original features.</li>
+<li><strong>Uncertainty.</strong> Three recessions after 2000 and overlapping monthly outcomes make every rare-event statistic uncertain; block-bootstrap intervals are wide.</li>
+<li><strong>Integration.</strong> Join <code>macro_factors_daily.parquet</code> by date (row t uses releases before t) to the early-warning features; start with the activity and labor block factors (state and momentum), the inflation block factor and PC1-PC{{ chosen }}, plus a few stress features from <code>macro_features_daily.parquet</code> (claims distance from the 52-week low, unemployment slope and Sahm-type drawdown). Refit the PCA only inside the model's training folds (<code>FactorFit</code>), select features only on training folds, and compare out-of-sample Brier score, log loss and calibration with and without the macro block.</li>
+<li><strong>Reproduce.</strong> Press Run in <code>macro_research.py</code> (settings at the top); the README lists every output.</li>
+</ul>
+<footer>Generated {{ as_of.strftime('%Y-%m-%d') }} in {{ num(elapsed / 60, 1) }} minutes · Sources: ALFRED/FRED (Federal Reserve Bank of St. Louis), BEA, BLS, Census, Federal Reserve, regional Federal Reserve Banks, NBER via FRED{% if spx is not none %}, S&amp;P 500 closes{% endif %} · Research, not investment advice.</footer>
+</main></body></html>

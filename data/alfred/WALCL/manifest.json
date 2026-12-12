@@ -1,0 +1,15 @@
+{
+  "Series": "WALCL",
+  "Title": "Assets: Total Assets: Total Assets (Less Eliminations from Consolidation): Wednesday Level (WALCL)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=WALCL",
+  "Source": "Board of Governors of the Federal Reserve System (US)",
+  "Units": "Millions of U.S. Dollars",
+  "Frequency": "Weekly, As of Wednesday",
+  "SeasonalAdjustment": "Not Seasonally Adjusted",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 805,
+  "Files": [
+    "vintages_00.zip",
+    "vintages_01.zip"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "Series": "W875RX1",
+  "Title": "Real personal income excluding current transfer receipts (W875RX1)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=W875RX1",
+  "Source": "U.S. Bureau of Economic Analysis",
+  "Units": "Billions of Chained 2017 Dollars",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted Annual Rate",
+  "ArchiveFirstObservation": "1959-01-01",
+  "ArchiveLastObservation": "2026-10-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 198,
+  "ArchiveRows": 3838,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "ba02196363509fbc78b288d6037df2def6ffc537eb0c38c0014583d41f5659ab"
+    }
+  ]
+}

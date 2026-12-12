@@ -1,0 +1,20 @@
+{
+  "Series": "DSPIC96",
+  "Title": "Real Disposable Personal Income (DSPIC96)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=DSPIC96",
+  "Source": "U.S. Bureau of Economic Analysis",
+  "Units": "Billions of 1982 Dollars",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted Annual Rate",
+  "ArchiveFirstObservation": "1959-01-01",
+  "ArchiveLastObservation": "2026-10-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 448,
+  "ArchiveRows": 6358,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "10151be554789a069484504bfa27046906e1bd210fc3f7de5484856fa32fd847"
+    }
+  ]
+}

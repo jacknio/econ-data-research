@@ -1,0 +1,14 @@
+{
+  "Series": "PSAVERT",
+  "Title": "Personal Saving Rate (PSAVERT)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=PSAVERT",
+  "Source": "U.S. Bureau of Economic Analysis",
+  "Units": "Percent",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted Annual Rate",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 365,
+  "Files": [
+    "vintages_00.zip"
+  ]
+}

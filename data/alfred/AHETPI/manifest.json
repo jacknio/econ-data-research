@@ -1,0 +1,20 @@
+{
+  "Series": "AHETPI",
+  "Title": "Average Hourly Earnings of Production and Nonsupervisory Employees, Total Private (AHETPI)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=AHETPI",
+  "Source": "U.S. Bureau of Labor Statistics",
+  "Units": "Dollars per Hour",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "ArchiveFirstObservation": "1964-01-01",
+  "ArchiveLastObservation": "2026-11-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 330,
+  "ArchiveRows": 2797,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "5689bca5efc4b75d4e0f839f956c457ae8baf214865a2ba75ea85f2ed35f8d69"
+    }
+  ]
+}

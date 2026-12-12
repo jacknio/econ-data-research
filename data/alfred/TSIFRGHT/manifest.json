@@ -1,0 +1,14 @@
+{
+  "Series": "TSIFRGHT",
+  "Title": "Freight Transportation Services Index (TSIFRGHT)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=TSIFRGHT",
+  "Source": "U.S. Bureau of Transportation Statistics",
+  "Units": "Index 2000=100",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 137,
+  "Files": [
+    "vintages_00.zip"
+  ]
+}

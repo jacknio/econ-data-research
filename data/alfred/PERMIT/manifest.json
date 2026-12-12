@@ -1,0 +1,20 @@
+{
+  "Series": "PERMIT",
+  "Title": "New Privately-Owned Housing Units Authorized in Permit-Issuing Places: Total Units (PERMIT)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=PERMIT",
+  "Source": "U.S. Census Bureau",
+  "Units": "Thousands of Units",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted Annual Rate",
+  "ArchiveFirstObservation": "1960-01-01",
+  "ArchiveLastObservation": "2026-10-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 627,
+  "ArchiveRows": 2016,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "5595a6aa5a0633af2569fca962093012f1994ba1b469f392193d3a567dc498df"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "Series": "PCEPILFE",
+  "Title": "Personal Consumption Expenditures Excluding Food and Energy (Chain-Type Price Index) (PCEPILFE)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=PCEPILFE",
+  "Source": "U.S. Bureau of Economic Analysis",
+  "Units": "Index 1996=100",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "ArchiveFirstObservation": "1959-01-01",
+  "ArchiveLastObservation": "2026-10-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 318,
+  "ArchiveRows": 4868,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "0cb5b2c1fbe735490d9e796afc30be77599610076ceeac9da8959ee056a07576"
+    }
+  ]
+}

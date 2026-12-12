@@ -1,0 +1,24 @@
+{
+  "Series": "CCSA",
+  "Title": "Continued Claims (Insured Unemployment) (CCSA)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=CCSA",
+  "Source": "U.S. Employment and Training Administration",
+  "Units": "Number",
+  "Frequency": "Weekly, Ending Saturday",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "ArchiveFirstObservation": "1967-01-07",
+  "ArchiveLastObservation": "2026-11-28",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 891,
+  "ArchiveRows": 7193,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "c6d4e06e19c191c295e84ad3ce99707244c4ba4d571b32dc47192ec56ad9fe3b"
+    },
+    {
+      "file": "vintages_01.zip",
+      "sha256": "82e53ee9af1a1939cff58ba41f3a5d24a7eee5a08d22a23af9a15cc6c56f28f3"
+    }
+  ]
+}

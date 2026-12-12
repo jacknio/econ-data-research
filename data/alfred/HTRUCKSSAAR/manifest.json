@@ -1,0 +1,14 @@
+{
+  "Series": "HTRUCKSSAAR",
+  "Title": "Motor Vehicle Retail Sales: Heavy Weight Trucks (HTRUCKSSAAR)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=HTRUCKSSAAR",
+  "Source": "U.S. Bureau of Economic Analysis",
+  "Units": "Millions of Units",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted Annual Rate",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 298,
+  "Files": [
+    "vintages_00.zip"
+  ]
+}

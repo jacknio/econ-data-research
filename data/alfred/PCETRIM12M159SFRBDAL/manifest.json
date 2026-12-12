@@ -1,0 +1,14 @@
+{
+  "Series": "PCETRIM12M159SFRBDAL",
+  "Title": "Trimmed Mean PCE Inflation Rate (PCETRIM12M159SFRBDAL)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=PCETRIM12M159SFRBDAL",
+  "Source": "Federal Reserve Bank of Dallas",
+  "Units": "Percent Change from Year Ago",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 255,
+  "Files": [
+    "vintages_00.zip"
+  ]
+}

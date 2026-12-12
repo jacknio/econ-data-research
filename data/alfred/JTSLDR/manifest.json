@@ -1,0 +1,14 @@
+{
+  "Series": "JTSLDR",
+  "Title": "Layoffs and Discharges: Total Nonfarm (JTSLDR)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=JTSLDR",
+  "Source": "U.S. Bureau of Labor Statistics",
+  "Units": "Rate",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 196,
+  "Files": [
+    "vintages_00.zip"
+  ]
+}

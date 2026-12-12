@@ -1,0 +1,15 @@
+{
+  "Series": "GASREGW",
+  "Title": "US Regular All Formulations Gas Price (GASREGW)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=GASREGW",
+  "Source": "U.S. Energy Information Administration",
+  "Units": "Dollars per Gallon",
+  "Frequency": "Weekly, Ending Monday",
+  "SeasonalAdjustment": "Not Seasonally Adjusted",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 896,
+  "Files": [
+    "vintages_00.zip",
+    "vintages_01.zip"
+  ]
+}

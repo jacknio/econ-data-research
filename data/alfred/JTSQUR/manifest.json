@@ -1,0 +1,20 @@
+{
+  "Series": "JTSQUR",
+  "Title": "Quits: Total Nonfarm (JTSQUR)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=JTSQUR",
+  "Source": "U.S. Bureau of Labor Statistics",
+  "Units": "Rate",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "ArchiveFirstObservation": "2000-12-01",
+  "ArchiveLastObservation": "2026-10-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 196,
+  "ArchiveRows": 705,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "451dec0d79dab92dd5e750b1fdf203d34c8fbc716f302502fdd39b17459eca5d"
+    }
+  ]
+}

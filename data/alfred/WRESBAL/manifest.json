@@ -1,0 +1,15 @@
+{
+  "Series": "WRESBAL",
+  "Title": "Liabilities and Capital: Other Factors Draining Reserve Balances: Reserve Balances with Federal Reserve Banks: Week Average (WRESBAL)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=WRESBAL",
+  "Source": "Board of Governors of the Federal Reserve System (US)",
+  "Units": "Billions of Dollars",
+  "Frequency": "Weekly, Ending Wednesday",
+  "SeasonalAdjustment": "Not Seasonally Adjusted",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 1160,
+  "Files": [
+    "vintages_00.zip",
+    "vintages_01.zip"
+  ]
+}

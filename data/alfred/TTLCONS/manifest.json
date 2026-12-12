@@ -1,0 +1,14 @@
+{
+  "Series": "TTLCONS",
+  "Title": "Total Construction Spending: Total Construction in the United States (TTLCONS)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=TTLCONS",
+  "Source": "U.S. Census Bureau",
+  "Units": "Millions of Dollars",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted Annual Rate",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 182,
+  "Files": [
+    "vintages_00.zip"
+  ]
+}

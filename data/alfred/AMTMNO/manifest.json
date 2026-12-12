@@ -1,0 +1,20 @@
+{
+  "Series": "AMTMNO",
+  "Title": "Manufacturers' New Orders: Total Manufacturing (AMTMNO)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=AMTMNO",
+  "Source": "U.S. Census Bureau",
+  "Units": "Millions of Dollars",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "ArchiveFirstObservation": "1992-02-01",
+  "ArchiveLastObservation": "2026-10-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 192,
+  "ArchiveRows": 3283,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "096c43ba8fcb4f04a2e9177018bd013a7fa80465d8b4d587deefc493ab2347a6"
+    }
+  ]
+}

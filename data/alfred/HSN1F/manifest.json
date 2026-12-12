@@ -1,0 +1,20 @@
+{
+  "Series": "HSN1F",
+  "Title": "New One Family Houses Sold: United States (HSN1F)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=HSN1F",
+  "Source": "U.S. Census Bureau",
+  "Units": "Thousands",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted Annual Rate",
+  "ArchiveFirstObservation": "1963-01-01",
+  "ArchiveLastObservation": "2026-10-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 325,
+  "ArchiveRows": 2340,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "47f4eb35696c3a71cf3bd955baa4579b0dd888e550eeebb3e7e9c1099e2bf4e5"
+    }
+  ]
+}

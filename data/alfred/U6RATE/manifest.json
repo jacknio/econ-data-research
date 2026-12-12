@@ -1,0 +1,14 @@
+{
+  "Series": "U6RATE",
+  "Title": "Total Unemployed, Plus All Persons Marginally Attached to the Labor Force, Plus Total Employed Part Time for Economic Reasons, as a Percent of the Civilian Labor Force Plus All Persons Marginally Attached to the Labor Force (U-6) (U6RATE)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=U6RATE",
+  "Source": "U.S. Bureau of Labor Statistics",
+  "Units": "Percent",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 190,
+  "Files": [
+    "vintages_00.zip"
+  ]
+}

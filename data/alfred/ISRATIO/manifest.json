@@ -1,0 +1,20 @@
+{
+  "Series": "ISRATIO",
+  "Title": "Total Business: Inventories to Sales Ratio (ISRATIO)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=ISRATIO",
+  "Source": "U.S. Census Bureau",
+  "Units": "Ratio",
+  "Frequency": "Monthly, End of Period",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "ArchiveFirstObservation": "1948-01-01",
+  "ArchiveLastObservation": "2026-09-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 358,
+  "ArchiveRows": 2649,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "7122f619d882e0015ac2651f3fedffd407424d83c3ea92e8ecb36c4dc060f7f6"
+    }
+  ]
+}

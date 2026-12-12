@@ -1,0 +1,14 @@
+{
+  "Series": "TRFVOLUSM227SFWA",
+  "Title": "Vehicle Miles Traveled (TRFVOLUSM227SFWA)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=TRFVOLUSM227SFWA",
+  "Source": "U.S. Federal Highway Administration",
+  "Units": "Millions of Miles",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 136,
+  "Files": [
+    "vintages_00.zip"
+  ]
+}

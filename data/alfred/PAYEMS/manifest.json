@@ -1,0 +1,20 @@
+{
+  "Series": "PAYEMS",
+  "Title": "All Employees, Total Nonfarm (PAYEMS)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=PAYEMS",
+  "Source": "U.S. Bureau of Labor Statistics",
+  "Units": "Thousands of Persons",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "ArchiveFirstObservation": "1939-01-01",
+  "ArchiveLastObservation": "2026-11-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 446,
+  "ArchiveRows": 6433,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "e2305ba0f4a004b6b74e353803feef5046dad7c436b1b7fbf2b3b27a679987b6"
+    }
+  ]
+}

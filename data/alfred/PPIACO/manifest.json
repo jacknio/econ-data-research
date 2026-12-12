@@ -1,0 +1,20 @@
+{
+  "Series": "PPIACO",
+  "Title": "Producer Price Index by Commodity: All Commodities (PPIACO)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=PPIACO",
+  "Source": "U.S. Bureau of Labor Statistics",
+  "Units": "Index 1982=100",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Not Seasonally Adjusted",
+  "ArchiveFirstObservation": "1913-01-01",
+  "ArchiveLastObservation": "2026-10-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 369,
+  "ArchiveRows": 916,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "ef74156fddb673b29338c580376f134e61ebde990c867ed4405eaf01c532c054"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "Series": "MEDCPIM158SFRBCLE",
+  "Title": "Median Consumer Price Index (MEDCPIM158SFRBCLE)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=MEDCPIM158SFRBCLE",
+  "Source": "Federal Reserve Bank of Cleveland",
+  "Units": "Percent Change at Annual Rate",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 155,
+  "Files": [
+    "vintages_00.zip"
+  ]
+}

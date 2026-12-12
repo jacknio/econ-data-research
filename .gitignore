@@ -1,0 +1,15 @@
+# S&P 500 prices come from Yahoo Finance (or a Bloomberg export): never commit market data.
+data/market/
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# Public repository: series whose owners restrict republishing (University of Michigan,
+# S&P Dow Jones Indices, Freddie Mac) and the daily feature file that contains their values
+# stay local. Set REFRESH_DATA = True once to download them.
+data/alfred/UMCSENT/
+data/alfred/MICH/
+data/alfred/CSUSHPISA/
+data/alfred/MORTGAGE30US/
+macro_features_daily.parquet

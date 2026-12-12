@@ -1,0 +1,20 @@
+{
+  "Series": "DRTSCILM",
+  "Title": "Net Percentage of Domestic Banks Tightening Standards for Commercial and Industrial Loans to Large and Middle-Market Firms (DRTSCILM)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=DRTSCILM",
+  "Source": "Board of Governors of the Federal Reserve System (US)",
+  "Units": "Percent",
+  "Frequency": "Quarterly",
+  "SeasonalAdjustment": "Not Seasonally Adjusted",
+  "ArchiveFirstObservation": "1990-04-01",
+  "ArchiveLastObservation": "2026-10-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 67,
+  "ArchiveRows": 185,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "f2e9a544e26ac7a8a1d958cc8cbdd36ed4a7be85d1728f756e1c632fc1c64560"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "Series": "CORESTICKM159SFRBATL",
+  "Title": "Sticky Price Consumer Price Index less Food and Energy (CORESTICKM159SFRBATL)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=CORESTICKM159SFRBATL",
+  "Source": "Federal Reserve Bank of Atlanta",
+  "Units": "Percent Change from Year Ago",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 153,
+  "Files": [
+    "vintages_00.zip"
+  ]
+}

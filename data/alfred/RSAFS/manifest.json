@@ -1,0 +1,20 @@
+{
+  "Series": "RSAFS",
+  "Title": "Advance Retail Sales: Retail Trade and Food Services (RSAFS)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=RSAFS",
+  "Source": "U.S. Census Bureau",
+  "Units": "Millions of Dollars",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "ArchiveFirstObservation": "1992-01-01",
+  "ArchiveLastObservation": "2026-10-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 327,
+  "ArchiveRows": 5571,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "e2ca66723619ba348cc5b5d0dc309a9a096cc7b148a2fb478fdb559cd9cd6860"
+    }
+  ]
+}

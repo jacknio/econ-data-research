@@ -1,0 +1,14 @@
+{
+  "Series": "RAILFRTCARLOADSD11",
+  "Title": "Rail Freight Carloads (RAILFRTCARLOADSD11)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=RAILFRTCARLOADSD11",
+  "Source": "U.S. Bureau of Transportation Statistics",
+  "Units": "Carloads",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 130,
+  "Files": [
+    "vintages_00.zip"
+  ]
+}

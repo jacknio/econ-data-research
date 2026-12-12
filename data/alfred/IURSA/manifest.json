@@ -1,0 +1,15 @@
+{
+  "Series": "IURSA",
+  "Title": "Insured Unemployment Rate (IURSA)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=IURSA",
+  "Source": "U.S. Employment and Training Administration",
+  "Units": "Percent",
+  "Frequency": "Weekly, Ending Saturday",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 891,
+  "Files": [
+    "vintages_00.zip",
+    "vintages_01.zip"
+  ]
+}

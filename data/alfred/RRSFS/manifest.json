@@ -1,0 +1,14 @@
+{
+  "Series": "RRSFS",
+  "Title": "Advance Real Retail and Food Services Sales (RRSFS)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=RRSFS",
+  "Source": "Federal Reserve Bank of St. Louis",
+  "Units": "Millions of 1982-84 CPI Adjusted Dollars",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 497,
+  "Files": [
+    "vintages_00.zip"
+  ]
+}

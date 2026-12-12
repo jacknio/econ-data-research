@@ -1,0 +1,20 @@
+{
+  "Series": "INDPRO",
+  "Title": "Industrial Production: Total Index (INDPRO)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=INDPRO",
+  "Source": "Board of Governors of the Federal Reserve System (US)",
+  "Units": "Index 1977=100",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "ArchiveFirstObservation": "1919-01-01",
+  "ArchiveLastObservation": "2026-10-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 470,
+  "ArchiveRows": 9877,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "c5e8b746279e7f49c4f196caef8e8cca44f5e62e0406ae80eac53528b217a971"
+    }
+  ]
+}

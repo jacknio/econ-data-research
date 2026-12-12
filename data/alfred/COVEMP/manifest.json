@@ -1,0 +1,15 @@
+{
+  "Series": "COVEMP",
+  "Title": "Covered Employment (COVEMP)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=COVEMP",
+  "Source": "U.S. Employment and Training Administration",
+  "Units": "Number",
+  "Frequency": "Weekly, Ending Saturday",
+  "SeasonalAdjustment": "Not Seasonally Adjusted",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 891,
+  "Files": [
+    "vintages_00.zip",
+    "vintages_01.zip"
+  ]
+}

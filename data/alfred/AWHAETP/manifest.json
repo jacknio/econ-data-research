@@ -1,0 +1,14 @@
+{
+  "Series": "AWHAETP",
+  "Title": "Average Weekly Hours of All Employees, Total Private (AWHAETP)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=AWHAETP",
+  "Source": "U.S. Bureau of Labor Statistics",
+  "Units": "Hours",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 198,
+  "Files": [
+    "vintages_00.zip"
+  ]
+}

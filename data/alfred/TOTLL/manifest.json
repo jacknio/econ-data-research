@@ -1,0 +1,24 @@
+{
+  "Series": "TOTLL",
+  "Title": "Loans and Leases in Bank Credit, All Commercial Banks (TOTLL)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=TOTLL",
+  "Source": "Board of Governors of the Federal Reserve System (US)",
+  "Units": "Billions of U.S. Dollars",
+  "Frequency": "Weekly, Ending Wednesday",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "ArchiveFirstObservation": "1973-01-03",
+  "ArchiveLastObservation": "2026-11-25",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 1565,
+  "ArchiveRows": 161391,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "bb93b96484fb5bb32c1d330fe1927794e4e157136a119c6337f4006f6069d5df"
+    },
+    {
+      "file": "vintages_01.zip",
+      "sha256": "49cecd472123e6dcfc081fb63cf1dd77a63f567ce356714f9e59bc1aeaed3307"
+    }
+  ]
+}

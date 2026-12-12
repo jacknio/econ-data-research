@@ -1,0 +1,20 @@
+{
+  "Series": "HOUST",
+  "Title": "New Privately-Owned Housing Units Started: Total Units (HOUST)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=HOUST",
+  "Source": "U.S. Census Bureau",
+  "Units": "Thousands of Units",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted Annual Rate",
+  "ArchiveFirstObservation": "1959-01-01",
+  "ArchiveLastObservation": "2026-10-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 438,
+  "ArchiveRows": 2501,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "57c9fd07a45d7a36dc56adbe5d4f0789502911c25ea1bd93564f136659128f36"
+    }
+  ]
+}

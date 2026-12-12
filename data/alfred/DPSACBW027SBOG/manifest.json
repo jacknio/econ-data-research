@@ -1,0 +1,20 @@
+{
+  "Series": "DPSACBW027SBOG",
+  "Title": "Deposits, All Commercial Banks (DPSACBW027SBOG)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=DPSACBW027SBOG",
+  "Source": "Board of Governors of the Federal Reserve System (US)",
+  "Units": "Billions of U.S. Dollars",
+  "Frequency": "Weekly, Ending Wednesday",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "ArchiveFirstObservation": "1973-01-03",
+  "ArchiveLastObservation": "2026-11-25",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 746,
+  "ArchiveRows": 82708,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "2dc696a0896fcb4766881cf12a986800a48a01d8208edef8f27e677fea84a6e1"
+    }
+  ]
+}

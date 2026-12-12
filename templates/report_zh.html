@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美国宏观因子研究 · {{ as_of.strftime('%Y-%m-%d') }}</title>
+<style>
+  :root { --ink:#203c46; --muted:#5d6e75; --line:#dce3e3; --accent:#257de0; --bg:#f6f7f5; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",Arial,sans-serif; }
+  main { max-width:1100px; margin:auto; padding:44px 40px 70px; }
+  h1 { font-size:30px; line-height:1.3; font-weight:600; margin:8px 0; }
+  h2 { font-size:23px; font-weight:600; margin:46px 0 8px; padding-top:18px; border-top:2px solid var(--ink); }
+  h3 { font-size:17px; margin:26px 0 6px; }
+  h4 { font-size:15px; margin:18px 0 4px; }
+  p, li { max-width:940px; }
+  a { color:var(--accent); text-decoration:none; }
+  .eyebrow { letter-spacing:2px; font-size:12px; font-weight:700; color:var(--muted); }
+  .note { color:var(--muted); font-size:13px; }
+  .badge { display:inline-block; font-size:12px; padding:3px 9px; border:1px solid var(--line); border-radius:12px; background:white; margin:4px 6px 0 0; }
+  .tag { display:inline-block; font-size:11px; font-weight:600; padding:1px 7px; border-radius:9px; margin-right:6px; vertical-align:1px; }
+  .v { background:#e3f4ec; color:#00663f; } .x { background:#eef1fb; color:#2d4fa3; } .n { background:#fbecec; color:#a33a2d; } .i { background:#f3f0e6; color:#6b5a1e; }
+  .box { background:white; border:1px solid var(--line); border-radius:6px; padding:14px 22px; margin:18px 0; }
+  .box li { margin:7px 0; }
+  .toc { columns:2; font-size:14px; }
+  table { border-collapse:collapse; width:100%; font-size:12.3px; font-variant-numeric:tabular-nums; margin:10px 0 6px; background:white; }
+  th { text-align:left; color:var(--muted); font-weight:600; font-size:11.3px; padding:6px 7px; border-bottom:1px solid var(--ink); white-space:nowrap; }
+  td { padding:5px 7px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td.r, th.r { text-align:right; white-space:nowrap; }
+  td.hit { background:#e3f4ec; } td.miss { background:#fbecec; }
+  .scroll { overflow-x:auto; max-height:560px; overflow-y:auto; }
+  .scroll td:first-child, .scroll td:nth-child(2) { white-space:nowrap; }
+  img { max-width:100%; display:block; margin:12px 0; }
+  code { font-family:Menlo,Consolas,monospace; font-size:12.3px; background:#eef1f1; padding:1px 4px; border-radius:3px; }
+  .calc { background:white; border-left:3px solid var(--accent); padding:10px 16px; margin:10px 0; font-size:13.5px; }
+  footer { margin-top:50px; border-top:1px solid var(--line); padding-top:14px; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body><main>
+{% set V = '<span class="tag v">已验证</span>'|safe %}{% set X = '<span class="tag x">探索性</span>'|safe %}{% set N = '<span class="tag n">负面或不确定</span>'|safe %}{% set I = '<span class="tag i">示例</span>'|safe %}
+{% set f1 = per_factor.set_index('Factor') %}{% set fe = full_eval %}{% set ce = core_eval %}
+{% set m = methods.set_index('Method') %}{% set cv = count_validation %}
+{% set method_zh = {'Level or growth only (State)': '只用水平或同比', 'Smoothed state': '平滑水平', 'Momentum and trend only': '只用动量和趋势', 'Original State + Momentum + Trend': '原来的水平 + 动量 + 趋势', 'Selected': '筛选后的特征', 'Group-wise PCA (selected)': '分板块 PCA（筛选后）', 'Group-wise state and momentum PCA': '分板块水平与动量 PCA', 'Equal-weight block composites': '等权板块合成'} %}
+{% set est_zh = {'Month-end snapshots': '月末快照', 'Weekly snapshots': '周快照', 'Daily snapshots': '日快照', 'Release-day snapshots': '公布日快照'} %}
+{% set best_cfnai = methods.loc[methods.R2_CFNAI.idxmax(), 'Method'] %}{% set best_rec = methods.loc[methods.RecessionAUC.idxmax(), 'Method'] %}
+{% set neg = cv.index[cv.R2_Unemp6 < 0] %}
+{% macro kind(k) %}{{ kinds.get(k, k) }}{% endmacro %}
+{% macro decision(text) %}{% if text.startswith('included') %}纳入{% elif text.startswith('excluded') %}{% set twin = text.split('duplicates ')[1].split(' with')[0] %}排除（Layer C）：与{{ names.get(twin, twin) }}重复且同时公布{% elif text.startswith('market') %}市场数据：评估但不进宏观因子{% elif text.startswith('benchmark') %}验证基准，不作为输入{% elif text.startswith('auxiliary') %}辅助：派生输入的分母{% else %}{{ text }}{% endif %}{% endmacro %}
+<div class="eyebrow">美股策略 · 宏观研究 · 数据截至 {{ as_of.strftime('%Y-%m-%d') }}</div>
+<h1>按实际公布日更新的美国宏观因子：哪些指标重要、怎么变换、数据支持几个因子</h1>
+<span class="badge">{{ final|length }} 个指标，{{ economic|length }} 个板块</span>
+<span class="badge">{{ "{:,}".format(events|length) }} 条带实际公布日的记录</span>
+<span class="badge">{{ definitions|length }} 个候选特征</span>
+<span class="badge">筛选出 {{ selected|length }} 个特征</span>
+<span class="badge">{{ chosen }} 个全局因子 + {{ block_factors|length }} 个板块因子</span>
+<p class="note">证据标签：{{ V }}样本外或在未动用的检验样本上检验过；{{ X }}全样本描述；{{ N }}检验没有支持假设；{{ I }}计算示例。所有筛选决定只用开发样本（截至 {{ dev_end.strftime('%Y-%m') }} 的月末数据）；之后的数据是检验样本。</p>
+
+<h2 id="s1">1. 摘要与可执行结论</h2>
+<div class="box"><ul>
+{% if failed %}<li><strong>数据刷新：</strong>{{ failed|join('、') }} 失败，使用了已保存的版本。</li>{% endif %}
+<li>{{ V }}<strong>合成因子大多数交易日都有新信息，但实质性变动少得多。</strong>2000 年以来，{{ pct(flow.ShareWithNewRelease) }} 的交易日至少有一个指标发布新数据（每周约 {{ num(flow.NewReleasesPerWeek, 0) }} 次新公布）。第一个全局因子因公布或修订而变动 ≥0.02 个标准差的交易日占 {{ pct(f1.at[pcs[0], 'ShareMeaningful']) }}，平均每 {{ num(f1.at[pcs[0], 'MeanGapSessions'], 1) }} 个交易日一次；其公布驱动的变动中 {{ pct(f1.at[pcs[0], 'MoveShare_M']) }} 来自月度数据。按日对齐带来的是及时性，不是独立观测：因子的日自相关为 {{ num(f1.at[pcs[0], 'Autocorr1'], 3) }}。</li>
+<li>{{ V }}<strong>变化胜过水平；平滑是用滞后换噪音。</strong>所有指标汇总来看，动量、趋势和分位类变换在检验样本上对经济活动和衰退的信息量都高于原始水平（第 5 节）。{% if claims %}初请的水平值是很弱的衰退信号（4 周均线 AUC {{ num(claims[0].set_index('Transform').at['MA4', 'AUC']) }}），而距 52 周低点的距离和 26 周斜率分别达到 {{ num(claims[0].set_index('Transform').at['Dist52', 'AUC']) }} 和 {{ num(claims[0].set_index('Transform').at['Slope', 'AUC']) }}。17 周（约 4 个月）均线的误报比 4 周均线少一半（{{ claims[0].set_index('Transform').at['MA17', 'FalseAlarms']|int }} 次对 {{ claims[0].set_index('Transform').at['MA4', 'FalseAlarms']|int }} 次），代价是预警更晚；两者不能互相替代。{% endif %}</li>
+<li>{{ V }}<strong>系统化的指标内特征筛选在未动用的数据上{{ '略优于' if holdout['Selected'] > holdout['Original State + Momentum'] else '并不优于' }}原来固定的特征。</strong>筛选后特征在检验样本上的平均关联度为 {{ num(holdout['Selected']) }}，原来的水平和动量为 {{ num(holdout['Original State + Momentum']) }}。{{ (scorecard.Default)|sum }} 个开发历史不足 5 年的指标沿用原特征。</li>
+<li>{{ V }}<strong>超过大约 30 个指标以后，变量越多并不越好。</strong>{% set mid = (universe|length) // 2 %}随机抽取指标子集时，样本外 GDP R2 从 {{ universe.index[0] }} 个指标的 {{ num(universe.iloc[0][('R2_GDP','mean')]) }} 上升到 {{ universe.index[mid] }} 个的 {{ num(universe.iloc[mid][('R2_GDP','mean')]) }}，全部 {{ universe.index[-1] }} 个为 {{ num(universe.iloc[-1][('R2_GDP','mean')]) }}。每个板块取一个历史最长指标组成的 {{ core|length }} 指标核心组，衰退 AUC 达到 {{ num(ce.RecessionAUC) }}，全部指标为 {{ num(fe.RecessionAUC) }}。去掉任何单个指标，因子几乎不变（第 7 节）：内容上的重复很高，公布时间上的重复则不高。</li>
+<li>{{ V }}<strong>没有一种构建方法在所有标准上都最好。</strong>{{ method_zh.get(best_cfnai, best_cfnai) }}最能跟踪同期经济活动（CFNAI R2 {{ num(m.R2_CFNAI.max()) }}）；{{ method_zh.get(best_rec, best_rec) }}的衰退排序最好（AUC {{ num(m.RecessionAUC.max()) }}）；筛选特征的 PCA 是唯一一个对未来 6 个月失业率变化样本外 R2 为正的全局 PCA（{{ num(m.at['Selected', 'R2_Unemp6']) }}）。用周、日或公布日快照估计 PCA，载荷与月末估计的相似度为 {{ num(frequency.SimilarityToMonthEnd.iloc[1:].min()) }}–{{ num(frequency.SimilarityToMonthEnd.iloc[1:].max()) }}，结果并不更好：月末估计已足够。</li>
+<li>{{ V }}<strong>{{ chosen }} 个全局因子</strong>：同一指标所有特征整体平移的平行分析认为 {{ k_parallel }} 个主成分强于随机；样本外重建误差一直改善到 {{ k_error }}{% if k_error >= 8 %}+{% endif %} 个；样本外衰退排序在 {{ cv.RecessionAUC.idxmax() }} 个因子时最好（AUC {{ num(cv.RecessionAUC.max()) }}，{{ chosen }} 个时为 {{ num(cv.loc[chosen, 'RecessionAUC']) }}）{% if neg|length %}，从 {{ neg.min() }} 个因子起未来失业率变化的 R2 转负，说明后面的主成分在拟合噪音{% endif %}。</li>
+{% if 'Activity' in block_factors and 'Labor' in block_factors %}<li>{{ V }}<strong>板块因子比全局主成分更好解释。</strong>经济活动因子与实际 GDP 增速的相关为 {{ num(vcorr('Activity', 'GDP')) }}，就业因子与 CFNAI 的相关为 {{ num(vcorr('Labor', 'CFNAI3')) }}{% if flips(pcs[0], 'CFNAI3') %}；第一个全局主成分与经济活动的相关在不同年代会变号，所以全局主成分不应该贴固定的经济标签{% endif %}。</li>{% endif %}
+{% if equity_results %}<li>{{ N }}<strong>单靠宏观因子不能改善标普 500 下个月 ±5% 的概率预测。</strong>训练窗口经过隔离的滚动三分类模型{{ '比' if equity_results.models.Brier.iloc[0] > equity_results.models.BrierBase.iloc[0] else '并不优于' }}历史频率{{ '更差' if equity_results.models.Brier.iloc[0] > equity_results.models.BrierBase.iloc[0] else '' }}（全局因子 Brier {{ num(equity_results.models.Brier.iloc[0], 3) }}，历史频率 {{ num(equity_results.models.BrierBase.iloc[0], 3) }}）；经 Benjamini-Hochberg 校正后，没有任何单个指标与 ±5% 涨跌显著相关（最小 q 值 {{ num(equity_results.variables[['Down_Q','Up_Q']].min().min()) }}）。它们可能的价值在于作为现有预警模型里的条件输入，需要在那个模型里检验。</li>{% endif %}
+<li><strong>建议。</strong>一组精简的信号：经济活动和就业板块因子（水平版和动量版）、通胀板块因子、作为概括的全局 PC1–PC{{ chosen }}，再加几个样本外衰退证据强的直接压力信号（初请距 52 周低点、失业率斜率和 Sahm 式回撤、非农趋势）。用月末估计的载荷按日计算。第 16 节列出接入步骤和待验证事项。</li>
+<li><strong>最新读数（{{ current_date.strftime('%Y-%m-%d') }}）：</strong>{% for c in block_factors %}{{ labels[c] }} {{ signed(current.get(c)) }}{{ '；' if not loop.last }}{% endfor %}（单位：过去 10 年的标准差）。</li>
+</ul></div>
+<div class="box toc"><strong>目录</strong><br>
+<a href="#s1">1. 摘要</a><br><a href="#s2">2. 指标范围</a><br><a href="#s3">3. 公布日与信息流</a><br><a href="#s4">4. 特征工程</a><br><a href="#s5">5. 水平、均值、增速、动量、趋势的比较</a><br><a href="#s6">6. 指标内特征筛选</a><br><a href="#s7">7. 冗余与增量信息</a><br><a href="#s8">8. 纳入与排除评分卡</a><br><a href="#s9">9. 因子构建方法</a><br><a href="#s10">10. 估计频率</a><br><a href="#s11">11. 因子个数</a><br><a href="#s12">12. 载荷与解释</a><br><a href="#s13">13. 稳定性与经济验证</a><br><a href="#s14">14. 股市相关性（补充）</a><br><a href="#s15">15. 最新读数与归因</a><br><a href="#s16">16. 局限与接入建议</a>
+</div>
+
+<h2 id="s2">2. 扩充后的指标范围及经济理由</h2>
+<p><strong>为什么选这些指标？</strong>范围覆盖增长和企业活动、就业、通胀和工资、消费需求、制造业和库存、房地产、信贷、货币政策和流动性、交通和能源使用。新增的候选要么更及时（当月就公布的地区联储调查、周度初请、每日政策利率），要么代表不同的经济渠道（货运、行驶里程、公用事业产出、信用卡拖欠），要么是更干净的度量（中位数、黏性和截尾均值通胀）。每个输入都必须有实际公布历史，即 ALFRED 的历史版本档案。股价、波动率、信用利差等市场衍生信号按经济含义（而不是按频率）排除在宏观因子之外；每日联邦基金利率是政策变量，所以纳入。</p>
+<p class="note">列出的 Bloomberg 代码仅供参考，<strong>没有在终端上核实</strong>。"时点数据起始"是第一个 ALFRED 版本的日期：之前该序列为空，从不倒填。</p>
+<div class="scroll"><table><tr><th>板块</th><th>指标</th><th>代码</th><th>Bloomberg（未核实）</th><th>频率</th><th>单位</th><th>季调</th><th>时点数据起始</th><th>公布时间表</th><th class="r">滞后（天）</th><th class="r">被修订的期</th><th class="r">缺失</th><th class="r">年公布次数</th><th>解释</th><th>决定</th></tr>
+{% for r in dictionary.itertuples() %}{% if r.Role != 'not used' %}<tr><td>{{ blocks.get(r.Block, r.Block) if r.Block == r.Block else '' }}</td><td><strong>{{ r.Name_zh if r.Name_zh == r.Name_zh else r.Name }}</strong></td><td>{{ r.Series if r.Series == r.Series else '' }}</td><td class="note">{{ r.Bloomberg if r.Bloomberg == r.Bloomberg else '' }}</td><td>{{ r.Frequency if r.Frequency == r.Frequency else '' }}</td><td class="note">{{ r.Unit_zh if r.Unit_zh == r.Unit_zh else (r.Unit if r.Unit == r.Unit else '') }}</td><td class="note">{{ r.SeasonalAdjustment if r.SeasonalAdjustment == r.SeasonalAdjustment else '' }}</td><td>{{ r.FirstAvailable.strftime('%Y-%m') if r.FirstAvailable == r.FirstAvailable else '' }}</td><td class="note">{{ r.ReleaseSchedule if r.ReleaseSchedule == r.ReleaseSchedule else '' }}</td><td class="r">{{ num(r.MedianReleaseLagDays, 0) }}</td><td class="r">{{ pct(r.RevisedShare) }}</td><td class="r">{{ pct(r.MissingShare) }}</td><td class="r">{{ num(r.ReleasesPerYear, 0) }}</td><td class="note">{{ r.Interpretation if r.Interpretation == r.Interpretation else '' }}</td><td class="note">{{ decision(r.Decision) if r.Decision == r.Decision else r.Role }}</td></tr>{% endif %}{% endfor %}
+</table></div>
+<p class="note">公布时间表和解释列保留英文原文（来自官方发布说明）。</p>
+<p><strong>为什么排除其他候选？</strong></p>
+<table><tr><th>候选</th><th>来源</th><th>原因</th></tr>
+{% for r in dictionary.itertuples() %}{% if r.Role == 'not used' %}<tr><td>{{ r.Name }}</td><td class="note">{{ r.Bloomberg }}</td><td>{{ r.Decision }}</td></tr>{% endif %}{% endfor %}
+{% for a, b in excluded.items() %}<tr><td>{{ names.get(a, a) }}</td><td class="note">{{ a }}</td><td>Layer C：与{{ names.get(b, b) }}内容相同且同时公布（第 7 节）</td></tr>{% endfor %}
+</table>
+<p class="note">CFNAI（由 85 个指标合成）只作为独立的验证基准，与实际 GDP、每周经济指数（WEI）和 NBER 衰退日期一起使用。投保就业人数只作为初请率的分母。</p>
+
+<h2 id="s3">3. 实际公布日方法与信息流日历</h2>
+<p>对每个指标，研究严格区分五件事：<strong>参考期</strong>（数字衡量的是哪段时间）、<strong>公布日</strong>（哪天发布）、<strong>公布时刻</strong>（几点发布）、<strong>首次公布值</strong>，以及之后每一个带日期的<strong>修订版本</strong>。ALFRED 提供参考期、数值和版本日期，但不提供公布时刻。因此每个数值从<strong>公布日之后的下一个交易日</strong>起才能使用（NYSE 日历，已与 1990 年以来全部 {{ "{:,}".format(sessions|length) }} 个交易日核对），修订也从其自身公布后的下一个交易日起生效。例：2026 年 11 月 CPI 于 2026 年 12 月 10 日公布，12 月 11 日起才进入面板。当天收盘可用（8:30 发布的数据当天收盘使用）对很多数据成立，但需要核实过的公布时刻，本研究没有评估。</p>
+<ul>
+<li><strong>按公布日对齐不等于消除修订偏差。</strong>每个历史日期使用当时已公布的版本，包括当时已知的修订历史；之后的修订绝不会倒灌回去。</li>
+<li><strong>先按原始频率计算。</strong>特征在每个指标自己的月、周、季或日周期上计算，然后向前填充到交易日，直到下一次公布；如果过期（大约错过一次公布），就变为空值。</li>
+<li><strong>数值不变的公布和缺失的期。</strong>ALFRED 明确记录每一次公布，包括与上期相同的数值；从未公布的期（联邦政府停摆期间的 2025 年 10 月 CPI、失业率和劳动参与率）保持空值，只影响需要它们的比较。</li>
+<li><strong>每天一行不代表每天都是独立观测。</strong>面板每个交易日都有一行，但只有在有数据公布时信息才变化。</li>
+</ul>
+<table><tr><th>2000 年以来的信息流</th><th class="r">数值</th></tr>
+<tr><td>至少有一个新公布的交易日占比</td><td class="r">{{ pct(flow.ShareWithNewRelease) }}</td></tr>
+<tr><td>只有对过去期修订的交易日占比</td><td class="r">{{ pct(flow.ShareWithRevisionOnly) }}</td></tr>
+<tr><td>每周 / 每月新公布次数</td><td class="r">{{ num(flow.NewReleasesPerWeek, 1) }} / {{ num(flow.NewReleasesPerMonth, 0) }}</td></tr>
+{% for f, r in by_frequency.iterrows() %}<tr><td>来自{{ {'D': '日度', 'W': '周度', 'M': '月度', 'Q': '季度'}[f] }}指标的新公布占比</td><td class="r">{{ pct(r.Share) }}</td></tr>{% endfor %}
+</table>
+<table><tr><th>每日因子</th><th class="r">有实质更新（≥0.02 个标准差）的交易日</th><th class="r">平均间隔（交易日）</th><th class="r">1 日自相关</th><th class="r">21 日</th><th class="r">变动来源：月度</th><th class="r">周度</th><th class="r">日度</th><th class="r">季度</th></tr>
+{% for r in per_factor.itertuples() %}<tr><td>{{ labels.get(r.Factor, r.Factor) }}</td><td class="r">{{ pct(r.ShareMeaningful) }}</td><td class="r">{{ num(r.MeanGapSessions, 1) }}</td><td class="r">{{ num(r.Autocorr1, 3) }}</td><td class="r">{{ num(r.Autocorr21, 2) }}</td><td class="r">{{ pct(r.MoveShare_M) }}</td><td class="r">{{ pct(r.MoveShare_W) }}</td><td class="r">{{ pct(r.MoveShare_D) }}</td><td class="r">{{ pct(r.MoveShare_Q) }}</td></tr>{% endfor %}
+</table>
+<h3>公布日历</h3>
+<p>每个指标在每月各天公布的比例（最近 5 年）。地区调查和周度数据来得早；国民账户、JOLTS、贸易和交通数据来得晚。正是这种错开，让合成因子在一个月里不断更新。</p>
+<img src="data:image/png;base64,{{ charts.calendar }}" alt="公布日历">
+<h3>错开的公布如何构成每日合成因子</h3>
+<p>{{ labels[pcs[0]] }}最近 3 个月的走势（上）和每个交易日各板块公布与修订的贡献（下）；贡献是精确分解（第 15 节）。</p>
+<img src="data:image/png;base64,{{ charts.staggered }}" alt="错开的公布">
+
+<h2 id="s4">4. 特征工程</h2>
+<p>原来的 6 个特征（水平、动量、趋势、回撤、10 年分位、跳变）定义不变，作为基线保留。候选库按每类度量增加了经济上站得住的替代变换；已经是增长率的序列不再做增长变换（中位数 CPI、黏性 CPI、截尾均值 PCE 按水平处理）。所有候选都在每次公布时，只用当时已知的历史重新计算。</p>
+<table><tr><th>类型</th><th>候选（S = 3 个月 / 13 周 / 1 个季度；H = 半年；Y = 一年）</th><th>经济信息</th></tr>
+<tr><td>趋势性水平（价格、产出、销售、信贷）</td><td>同比（水平）；其 S 期平均（平滑水平）；1 期、S 期、H 期年化增速；动量（S 期增速 − 同比）；同比在 S 期和 H 期内的变化；同比在 H 期内的 OLS 斜率；10 年 Z 分数和分位；回撤；跳变</td><td>增速高低、加速与否、趋势的持续性、历史极端程度、从近期最好状态退步多少</td></tr>
+<tr><td>利率、比率、扩散指数</td><td>水平；S 期平均；1、S、H、12 期变化；S 期平均减 12 期平均；H 期 OLS 斜率；Z 分数；分位；水平及其 S 期平均的回撤（失业率的 Sahm 规则）；跳变</td><td>偏离常态的程度、方向、拐点、压力</td></tr>
+<tr><td>非农就业</td><td>月度新增；3 个月和 6 个月平均新增；同比增速；3 个月平均在 3 个月和 6 个月内的变化</td><td>降低噪音和修订影响后的招聘节奏</td></tr>
+<tr><td>周度初请（以及按投保就业标准化的初请率）</td><td>原始周值；4、8、13、17 周平均；同比；13 周变化；4 周与 13 周之差；26 周对数斜率；距 52 周低点</td><td>不同速度下的裁员压力；第 5 节有比较</td></tr>
+</table>
+<h3>计算示例 {{ I }}</h3>
+<p>用与每日面板完全相同的函数，基于 {{ current_date.strftime('%Y-%m-%d') }} 已知的数据计算。</p>
+{% for tr in trails %}{% set r = tr.row %}{% set f = tr.features %}{% set d = 0 if r.Transform == 'claims' else 3 %}
+<h4>{{ names.get(r.Series, r.Series) }}（{{ r.Series }}，变换 <code>{{ r.Transform }}</code>，方向 {{ '%+d'|format(r.Direction) }}）</h4>
+<div class="calc">
+{% if r.Transform == 'growth' %}<div>水平（同比）= 100 × (x[{{ plabel(tr.t) }}] / x[{{ plabel(tr.ty) }}] − 1) = 100 × ({{ num(tr.x0, 3) }} / {{ num(tr.xy, 3) }} − 1) = <strong>{{ num(f.State, 3) }}%</strong></div>
+<div>动量 = 3 个月年化增速 {{ num(tr.pace, 3) }}% − 同比 {{ num(f.State, 3) }}% = <strong>{{ signed(f.Momentum, 3) }}</strong>；6 个月年化增速 = {{ num(f.Growth6, 3) }}%；平滑水平 = {{ num(f.StateAvg, 3) }}%</div>
+{% elif r.Transform == 'claims' %}<div>原始周值 = {{ num(f.Raw, 0) }}；4 周平均 = <strong>{{ num(f.State, 0) }}</strong>；8 周 {{ num(f.MA8, 0) }}；13 周 {{ num(f.MA13, 0) }}；17 周 {{ num(f.MA17, 0) }}</div>
+<div>动量（4 周与 13 周之差）= <strong>{{ signed(f.Momentum, 2) }}%</strong>；同比 = {{ signed(f.Growth12, 1) }}%；26 周斜率 = {{ signed(f.Slope, 1) }}%；距 52 周低点 = {{ num(f.Dist52, 1) }}%</div>
+{% else %}<div>水平 = <strong>{{ num(f.State, 2) }}</strong>；3 个月平均 = {{ num(f.StateAvg, 2) }}；1 个月变化 {{ signed(f.Change1, 2) }}；3 个月变化（动量）{{ signed(f.Momentum, 2) }}；12 个月变化 {{ signed(f.Change12, 2) }}；6 个月斜率 {{ signed(f.Slope, 2) }}</div>
+<div>3 个月平均的回撤 = <strong>{{ num(f.DrawdownAvg, 2) }}</strong>{% if r.Series == 'UNRATE' %}（Sahm 规则在 0.50 时发出信号）{% endif %}</div>{% endif %}
+<div>趋势（半年内水平的变化）= <strong>{{ signed(f.Trend, d) }}</strong>；10 年分位 = {{ num(f.Percentile, 0) }}；Z 分数 = {{ signed(f.Z10, 2) }}；回撤 = {{ num(f.Drawdown, d) }}；最近一次公布的跳变 = {{ signed(tr.jump) }}</div>
+</div>
+{% endfor %}
+
+<h2 id="s5">5. 原始水平、均值、增速、动量和趋势的比较</h2>
+<p>对每个候选计算：与独立目标的关联（实体经济板块用 CFNAI 和未来 6 个月衰退；通胀用核心 PCE 通胀及其未来 6 个月的变化）、开发样本前后两半的稳定性、粗糙度（月度变化的标准差 ÷ 水平的标准差），以及相关性最大的领先期。下面是按变换类型的中位数：全表为{{ X }}；检验样本一列为{{ V }}。</p>
+<img src="data:image/png;base64,{{ charts.families }}" alt="按变换类型的关联度">
+<table><tr><th>变换</th><th class="r">特征数</th><th class="r">开发样本关联</th><th class="r">检验样本关联</th><th class="r">粗糙度</th><th class="r">稳定性</th></tr>
+{% for k, r in family.sort_values('AssocHoldout', ascending=False).iterrows() %}<tr><td>{{ kind(k) }}</td><td class="r">{{ r.Features|int }}</td><td class="r">{{ num(r.AssocDev) }}</td><td class="r">{{ num(r.AssocHoldout) }}</td><td class="r">{{ num(r.Roughness) }}</td><td class="r">{{ num(r.Stability) }}</td></tr>{% endfor %}
+</table>
+<p><strong>为什么用均值而不是原始值？</strong>均值降低的噪音大致与窗口长度的平方根成比例，但会把拐点推迟大约半个窗口。对周度噪音大的数据（初请），短均值值得它的滞后；对月度调查和利率数据，好处较小，主要在波动大的序列（新屋开工、PCE 物价）上有帮助。</p>
+{% if claims %}{% set ct = claims[0].set_index('Transform') %}
+<h3>初请：4 周均线与 4 个月均线以及其他变换 {{ X }}</h3>
+<p>使用 1967 年以来最新版本的周度数据（初请修订很小，但这是描述性分析，不是时点数据）。衰退目标：未来 26 周内处于衰退。水平类变换的预警规则：序列比 52 周低点高出 20%。</p>
+<img src="data:image/png;base64,{{ charts.claims }}" alt="初请均线">
+<table><tr><th>变换</th><th class="r">粗糙度</th><th class="r">理论滞后（周）</th><th class="r">衰退 AUC</th><th class="r">剔除 2020–21</th><th class="r">前半段</th><th class="r">后半段</th><th class="r">最大 |z|</th><th class="r">预警到的衰退</th><th class="r">中位提前（周）</th><th class="r">误报</th></tr>
+{% for t, r in ct.iterrows() %}<tr><td>{{ {'Raw': '原始周值', 'MA4': '4 周平均', 'MA8': '8 周平均', 'MA13': '13 周平均', 'MA17': '17 周（约 4 个月）平均', 'Growth12': '同比', 'Change13': '13 周变化', 'Slope': '26 周斜率', 'Dist52': '距 52 周低点'}[t] }}</td><td class="r">{{ num(r.Roughness) }}</td><td class="r">{{ num(r.ImpliedLagWeeks, 1) }}</td><td class="r">{{ num(r.AUC) }}</td><td class="r">{{ num(r.AUCExCovid) }}</td><td class="r">{{ num(r.AUCFirstHalf) }}</td><td class="r">{{ num(r.AUCSecondHalf) }}</td><td class="r">{{ num(r.MaxZ, 1) }}</td><td class="r">{{ num(r.RecessionsWarned, 0) }}</td><td class="r">{{ num(r.MedianLeadWeeks, 1) }}</td><td class="r">{{ num(r.FalseAlarms, 0) }}</td></tr>{% endfor %}
+</table>
+<p><strong>结论。</strong>4 周均线是合适的<em>水平</em>度量：它去掉了大部分周度噪音（粗糙度 {{ num(ct.at['MA4','Roughness']) }}，原始值 {{ num(ct.at['Raw','Roughness']) }}），滞后 1.5 周，在 {{ claims[1]|length }} 次衰退中预警到 {{ ct.at['MA4','RecessionsWarned']|int }} 次，误报 {{ ct.at['MA4','FalseAlarms']|int }} 次。17 周均线更平滑（粗糙度 {{ num(ct.at['MA17','Roughness']) }}），误报更少（{{ ct.at['MA17','FalseAlarms']|int }} 次），但预警中位数晚 {{ num(ct.at['MA4','MedianLeadWeeks'] - ct.at['MA17','MedianLeadWeeks'], 1) }} 周，只预警到 {{ ct.at['MA17','RecessionsWarned']|int }} 次衰退。就衰退信息而言，<em>相对近期历史的变化</em>远胜任何水平均线：距 52 周低点（AUC {{ num(ct.at['Dist52','AUC']) }}）和 26 周斜率（{{ num(ct.at['Slope','AUC']) }}），且前后两半都稳定。在时点面板中（2009 年起），按投保就业标准化的初请率与原始初请信息相同，但不同年代之间可比。</p>{% endif %}
+<h3>月度窗口：1、3、6、12 个月 {{ X }}</h3>
+<table><tr><th>指标</th><th>候选</th><th class="r">开发样本关联</th><th class="r">检验样本</th><th class="r">粗糙度</th><th class="r">领先（月）</th><th>决定（英文原因见 CSV）</th></tr>
+{% for r in decisions[decisions.Series.isin(['PAYEMS', 'UNRATE', 'INDPRO'])].itertuples() %}{% if r.Kind in ('State', 'StateAvg', 'Change1', 'Avg6', 'Momentum', 'Trend', 'Change12', 'Growth3', 'Growth6', 'Slope', 'DrawdownAvg', 'Growth12') %}<tr><td>{{ names.get(r.Series, r.Series) }}</td><td>{{ kind(r.Kind) }}</td><td class="r">{{ num(r.AssocDev) }}</td><td class="r">{{ num(r.AssocHoldout) }}</td><td class="r">{{ num(r.Roughness) }}</td><td class="r">{{ r.LeadMonths }}</td><td class="note">{{ {'state': '选为水平特征', 'dynamics': '选为动态特征', 'stress': '选为压力特征'}.get(r.Selected, '未选') }}</td></tr>{% endif %}{% endfor %}
+</table>
+<p><strong>为什么要用动量或趋势？</strong>同比要 12 个月才能完全反映方向的变化；3 个月和 6 个月的度量能更早看到。对失业率，6 个月回归斜率和 3 个月平均的 Sahm 式回撤比水平值信息量大得多；对非农，3 个月平均新增胜过噪音大的单月新增，其 6 个月趋势则补充了方向。</p>
+
+<h2 id="s6">6. 指标内特征筛选</h2>
+<p>规则（在看检验样本之前就定好）：每个指标选开发样本得分（关联度 × 稳定性）最高的水平类候选，以及与它相关低于 0.8 的最佳动态类候选；压力类特征只有在得分比两者都高 25% 且不冗余时才加入。开发样本不足 60 个月的指标沿用原来的水平和动量。每个候选的决定和原因都在 <code>feature_selection_results.csv</code> 里。</p>
+<p>{{ V }}检验样本核对：筛选后特征的平均检验样本关联度 {{ num(holdout['Selected']) }}；原来的水平和动量 {{ num(holdout['Original State + Momentum']) }}；全部候选 {{ num(holdout['All candidates']) }}。</p>
+<div class="scroll"><table><tr><th>板块</th><th>指标</th><th>水平特征</th><th>动态特征</th><th>压力特征</th><th>依据</th></tr>
+{% for r in scorecard.itertuples() %}<tr><td>{{ blocks.get(r.Block, r.Block) }}</td><td>{{ names.get(r.Series, r.Series) }}</td><td>{{ kind(r.State) }}</td><td>{{ kind(r.Dynamics) }}</td><td>{{ kind(r.Stress) if r.Stress else '' }}</td><td class="note">{{ '默认：开发历史不足' if r.Default else '在开发样本上筛选' }}</td></tr>{% endfor %}
+</table></div>
+
+<h2 id="s7">7. 跨指标冗余与增量信息</h2>
+<p><strong>内容重复与时间重复。</strong>两个指标在开发样本上水平相关 > 0.95 且半年变化相关 > 0.8，算作近似重复。如果它们同时公布，就没有增量：较弱的那个被排除。如果公布时间不同，两者都保留，因为先公布的那个是后者无法提供的实时信息；在每个 PCA 窗口里，这类成员组成一个"家族"，合起来只占一个指标的权重。</p>
+<table><tr><th>指标对</th><th class="r">水平相关</th><th class="r">趋势相关</th><th class="r">公布间隔（天）</th><th>决定</th></tr>
+{% for r in pairs.itertuples() %}<tr><td>{{ names.get(r.A, r.A) }} – {{ names.get(r.B, r.B) }}</td><td class="r">{{ num(r.StateCorr) }}</td><td class="r">{{ num(r.TrendCorr) }}</td><td class="r">{{ num(r.LagGapDays, 0) }}</td><td>{% if r.Decision.startswith('exclude') %}排除{{ names.get(r.Decision.split(' ')[1].rstrip(':'), '') }}：内容和公布时间都相同{% else %}都保留，作为一个家族：公布时间不同{% endif %}</td></tr>{% else %}<tr><td colspan="5">开发样本上没有近似重复的指标对。</td></tr>{% endfor %}
+</table>
+<img src="data:image/png;base64,{{ charts.heatmap }}" alt="水平相关性">
+<h3>消融检验：逐个去掉、逐个加入 {{ V }}</h3>
+<p>每个指标分别从筛选后的全集中去掉（以及单独加入一个 {{ core|length }} 指标的核心组：{% for s in core %}{{ names.get(s, s) }}{{ '、' if not loop.last }}{% endfor %}），再在样本外重新拟合因子。影响都很小：去掉单个指标使 CFNAI R2 下降最多 {{ num(ablation.LOO_R2_CFNAI.max(), 3) }}。"无法复现的比例"是没有该指标时无法复现的全集因子部分；"板块内独家公布"是它公布的那天，同板块没有其他指标有新公布的比例（时间上的价值）。</p>
+<img src="data:image/png;base64,{{ charts.ablation }}" alt="消融检验">
+<h3>变量越多，因子越好吗？ {{ V }}</h3>
+<img src="data:image/png;base64,{{ charts.universe }}" alt="变量个数">
+<table><tr><th class="r">指标数</th><th class="r">CFNAI R2</th><th class="r">GDP R2</th><th class="r">失业率 R2</th><th class="r">衰退 AUC</th><th class="r">稳定性</th><th class="r">重建</th></tr>
+{% for size, r in universe.iterrows() %}<tr><td class="r">{{ size }}</td><td class="r">{{ num(r[('R2_CFNAI','mean')]) }}</td><td class="r">{{ num(r[('R2_GDP','mean')]) }}</td><td class="r">{{ num(r[('R2_Unemp6','mean')]) }}</td><td class="r">{{ num(r[('RecessionAUC','mean')]) }}</td><td class="r">{{ num(r[('Stability','mean')]) }}</td><td class="r">{{ num(r[('Reconstruction','mean')]) }}</td></tr>{% endfor %}
+<tr><td class="r">核心 {{ core|length }}</td><td class="r">{{ num(ce.R2_CFNAI) }}</td><td class="r">{{ num(ce.R2_GDP) }}</td><td class="r">{{ num(ce.R2_Unemp6) }}</td><td class="r">{{ num(ce.RecessionAUC) }}</td><td class="r">{{ num(ce.Stability) }}</td><td class="r">{{ num(ce.Reconstruction) }}</td></tr>
+</table>
+<p><strong>结论。</strong>大约 30 个指标后收益趋平；再加的指标主要带来相关的内容和噪音。一个小而精的核心组在多项标准上不输甚至优于全集，与 Boivin 和 Ng（2006）的结论一致。扩充的指标范围在及时性和新渠道覆盖上仍有用，但本身并不会让因子更好。</p>
+
+<h2 id="s8">8. 指标纳入与排除评分卡</h2>
+<div class="scroll"><table><tr><th>指标</th><th>Layer A（数据质量）</th><th>选中的特征</th><th>家族</th><th class="r">去掉后无法复现</th><th class="r">去掉后 ΔCFNAI R2</th><th class="r">板块内独家公布</th><th class="r">比板块提前（天）</th>{% if equity_results %}<th class="r">衰退 q</th><th class="r">股市 q</th>{% endif %}<th>决定</th></tr>
+{% for r in scorecard.itertuples() %}<tr><td>{{ names.get(r.Series, r.Series) }}</td><td class="note">{{ '通过' if r.LayerA == 'pass' else r.LayerA }}</td><td>{{ kind(r.State) }}{% if r.Dynamics %} + {{ kind(r.Dynamics) }}{% endif %}{% if r.Stress %} + {{ kind(r.Stress) }}{% endif %}</td><td class="note">{{ r.Family }}</td><td class="r">{{ pct(r.UniqueShare) }}</td><td class="r">{{ signed(r.LOO_R2_CFNAI, 3) }}</td><td class="r">{{ pct(r.AloneInBlock) }}</td><td class="r">{{ num(r.LeadOverBlockDays, 0) }}</td>{% if equity_results %}<td class="r {{ 'hit' if r.RecessionQ < 0.1 else '' }}">{{ num(r.RecessionQ) }}</td><td class="r {{ 'hit' if r.EquityQ < 0.1 else '' }}">{{ num(r.EquityQ) }}</td>{% endif %}<td class="note">{{ decision(r.Decision) }}</td></tr>{% endfor %}
+</table></div>
+<p class="note">q = 联合安慰剂检验（一个指标的所有特征一起平移）经 Benjamini-Hochberg 校正后的 p 值；衰退 q 只在指标历史覆盖至少两次衰退时计算。</p>
+
+<h2 id="s9">9. 因子构建方法对比 {{ V }}</h2>
+<p>相同的指标、重估日期（每年 1 月，用过去 10 年的月末快照）、因子个数（全局 PCA 为 {{ chosen }} 个），2000 年起样本外评估。每年从因子到基准的映射，都用当年那次拟合在其自身训练数据上的得分来估计，标签只用重估当时已知的（衰退标签晚一年），所以重估之间的旋转既帮不上忙也不会捣乱。</p>
+<img src="data:image/png;base64,{{ charts.methods }}" alt="方法对比">
+<div class="scroll"><table><tr><th>方法</th><th class="r">特征</th><th class="r">因子</th><th class="r">CFNAI R2</th><th class="r">GDP R2</th><th class="r">失业率 6m R2</th><th class="r">核心 PCE R2</th><th class="r">衰退 AUC</th><th class="r">Brier</th><th class="r">Brier（基准）</th><th class="r">稳定性</th><th class="r">重建</th></tr>
+{% for r in methods.itertuples() %}<tr><td>{{ method_zh.get(r.Method, r.Method) }}</td><td class="r">{{ r.Features }}</td><td class="r">{{ r.Factors }}</td><td class="r">{{ num(r.R2_CFNAI) }}</td><td class="r">{{ num(r.R2_GDP) }}</td><td class="r">{{ num(r.R2_Unemp6) }}</td><td class="r">{{ num(r.R2_Core) }}</td><td class="r">{{ num(r.RecessionAUC) }}</td><td class="r">{{ num(r.RecessionBrier, 3) }}</td><td class="r">{{ num(r.RecessionBrierBase, 3) }}</td><td class="r">{{ num(r.Stability) }}</td><td class="r">{{ num(r.Reconstruction) }}</td></tr>{% endfor %}
+</table></div>
+<p class="note">图中方法名为英文：Level or growth only = 只用水平；Smoothed state = 平滑水平；Momentum and trend only = 只用动量和趋势；Original = 原来的三类特征；Selected = 筛选后；Group-wise = 分板块；Equal-weight = 等权合成。</p>
+<p><strong>解读。</strong>只用水平：核心 PCE R2 {{ num(m.at['Level or growth only (State)', 'R2_Core']) }}，衰退 AUC {{ num(m.at['Level or growth only (State)', 'RecessionAUC']) }}；只用动量和趋势：{{ num(m.at['Momentum and trend only', 'R2_Core']) }} 和 {{ num(m.at['Momentum and trend only', 'RecessionAUC']) }}。水平和动态携带不同的信息，需要一起用。等权板块合成不估计载荷，却最能跟踪同期经济活动，说明当输入已经选好并标准化时，PCA 权重的增益有限。{{ method_zh.get(methods.loc[methods.Stability.idxmax(), 'Method']) }}最稳定。混频动态因子模型没有估计：在参差不齐的时点面板上每次重估都重新估计它计算量很大，留作下一轮的挑战模型。</p>
+
+<h2 id="s10">10. 月末、周、日和公布日估计的对比 {{ V }}</h2>
+<p>筛选特征的 PCA 用四种训练快照估计，重估日期和月末评估行都相同。日快照的行数多 20 倍，但几乎没有额外的独立信息。</p>
+<table><tr><th>训练快照</th><th class="r">每个窗口行数</th><th class="r">有效行数（PC1 的 AR(1)）</th><th class="r">与月末载荷的相似度</th><th class="r">CFNAI R2</th><th class="r">GDP R2</th><th class="r">衰退 AUC</th><th class="r">稳定性</th></tr>
+{% for r in frequency.itertuples() %}<tr><td>{{ est_zh.get(r.Estimation, r.Estimation) }}</td><td class="r">{{ num(r.TrainingRows, 0) }}</td><td class="r">{{ num(r.EffectiveRows, 1) }}</td><td class="r">{{ num(r.SimilarityToMonthEnd, 3) }}</td><td class="r">{{ num(r.R2_CFNAI) }}</td><td class="r">{{ num(r.R2_GDP) }}</td><td class="r">{{ num(r.RecessionAUC) }}</td><td class="r">{{ num(r.Stability) }}</td></tr>{% endfor %}
+</table>
+<p><strong>结论。</strong>月末估计已足够。日快照和周快照会过度加权长时间重复的数值；公布日快照会过度加权公布密集的时期。没有一种能改善因子。月内信息照样被用上了，因为月末载荷是应用在每日面板上的。</p>
+
+<h2 id="s11">11. 因子个数</h2>
+<table><tr><th>标准</th><th>问题</th><th class="r">结论</th></tr>
+<tr><td>平行分析（最近 10 年，自 {{ scree_start.strftime('%Y-%m') }}）</td><td>哪些主成分强于"每个指标的所有特征一起随机平移"后的数据？（保留持续性和指标内部的相关，只破坏指标之间的共同变动）</td><td class="r">{{ k_parallel }}</td></tr>
+<tr><td>样本外重建（每 2 年滚动检验）</td><td>每多一个因子，能否在没见过的数据上多解释至少 3%？</td><td class="r">{{ k_error }}{% if k_error >= 8 %}+{% endif %}</td></tr>
+<tr><td>Bai-Ng ICp1 / ICp2 / ICp3</td><td>拟合度与惩罚的权衡；在短面板里倾向于选很多因子（上限参考）</td><td class="r">{{ k_ic.ICp1 }} / {{ k_ic.ICp2 }} / {{ k_ic.ICp3 }}</td></tr>
+<tr><td>按 K 的经济验证</td><td>样本外衰退 AUC 和失业率 R2</td><td class="r">{{ cv.RecessionAUC.idxmax() }}（衰退 AUC 最佳）</td></tr>
+</table>
+<img src="data:image/png;base64,{{ charts.scree }}" alt="碎石图和平行分析">
+<img src="data:image/png;base64,{{ charts.count }}" alt="样本外误差、稳定性和按 K 的验证">
+<table><tr><th class="r">K</th><th class="r">解释方差（样本内）</th><th class="r">样本外剩余误差</th><th class="r">改善</th><th class="r">稳定性</th><th class="r">CFNAI R2</th><th class="r">GDP R2</th><th class="r">失业率 R2</th><th class="r">衰退 AUC</th><th class="r">有效指标数</th><th class="r">最大板块占比</th></tr>
+{% for k in range(1, 9) %}<tr><td class="r">{{ k }}{% if k == chosen %} ◀{% endif %}</td><td class="r">{{ pct(scree.Cumulative.iloc[k - 1]) }}</td><td class="r">{{ pct(summary.RelativeMSE.get(k)) }}</td><td class="r">{{ pct(gains.get(k)) }}</td><td class="r">{{ num(summary.Overlap.get(k)) }}</td><td class="r">{{ num(cv.loc[k, 'R2_CFNAI']) }}</td><td class="r">{{ num(cv.loc[k, 'R2_GDP']) }}</td><td class="r {{ 'miss' if cv.loc[k, 'R2_Unemp6'] < 0 else '' }}">{{ num(cv.loc[k, 'R2_Unemp6']) }}</td><td class="r">{{ num(cv.loc[k, 'RecessionAUC']) }}</td><td class="r">{{ num(interpret.EffectiveIndicators.iloc[k - 1], 0) }}</td><td class="r">{{ pct(interpret.TopBlockShare.iloc[k - 1]) }}</td></tr>{% endfor %}
+</table>
+<p><strong>结论：{{ chosen }} 个因子</strong>，取平行分析和样本外检验中较小的一个（事先定好的规则）。样本内解释方差和样本外重建随主成分增加一直上升，但经济验证并不如此：衰退排序在 {{ cv.RecessionAUC.idxmax() }} 个因子时最好{% if neg|length %}，从 {{ neg.min() }} 个因子起未来失业率 R2 转负，是拟合噪音的迹象{% endif %}。{% if cv.RecessionAUC.idxmax() < chosen %}{{ cv.RecessionAUC.idxmax() }} 个因子是一个站得住、更精简的替代方案。{% endif %}后面的主成分更分散（有效指标数更少）、更不稳定。</p>
+
+<h2 id="s12">12. PCA 载荷与经济解释</h2>
+<p>因子的名字由载荷决定，而不是由序号决定。主要板块：最新一次拟合中各因子载荷平方和占比最大的板块；后面是最大的 5 个载荷。</p>
+<div class="scroll"><table><tr><th>因子</th><th>主要板块</th><th>最大的载荷</th><th class="r">重估相似度</th><th class="r">顺序变化</th></tr>
+{% for f, r in pc_table.iterrows() %}<tr><td><strong>{{ f }}</strong>{% if loop.index > chosen %}<br><span class="note">超出选定的 {{ chosen }} 个</span>{% endif %}</td><td>{{ r.Main }}</td><td class="note">{{ r.Largest }}</td><td class="r">{{ num(r.RefitSimilarity) }}</td><td class="r">{{ pct(r.OrderChanges) }}</td></tr>{% endfor %}
+</table></div>
+<img src="data:image/png;base64,{{ charts.loadings }}" alt="各指标在因子中的分量">
+<img src="data:image/png;base64,{{ charts.global }}" alt="全局因子">
+{% if charts.blocks %}<h3>板块因子，以及分开的水平因子和动量因子</h3>
+<p>每个板块因子是该板块筛选后特征的第一主成分，符号定为正值 = 经济活动更强、通胀更热或条件更宽松。水平版只用水平类特征（"就业市场有多强"），动量版只用动态特征（"是否在改善"）。</p>
+<img src="data:image/png;base64,{{ charts.blocks }}" alt="板块因子">
+{% if charts.split %}<img src="data:image/png;base64,{{ charts.split }}" alt="水平因子和动量因子">{% endif %}{% endif %}
+
+<h2 id="s13">13. 因子稳定性与经济验证</h2>
+<p>基准使用最新修订值（"真相"），从不作为输入。月末 M 的快照与基准 M−1 月的值比较。区间为 90% 移动块自助法区间（12 个月一块），适用于持续性强的序列。</p>
+<div class="scroll"><table><tr><th>因子</th><th>基准</th><th class="r">月数</th><th class="r">相关</th><th class="r">90% 区间</th><th class="r">1990 年代</th><th class="r">2000 年代</th><th class="r">2010 年代</th><th class="r">2020 年代</th><th class="r">剔除疫情</th><th class="r">最佳领先</th></tr>
+{% for r in validation.itertuples() %}{% if r.Target in ('CFNAI3', 'GDP', 'UNEMP6', 'CORE') %}<tr><td>{{ labels.get(r.Factor, r.Factor) }}</td><td>{{ {'CFNAI3': 'CFNAI（3 个月）', 'GDP': '实际 GDP 同比', 'UNEMP6': '未来 6 个月失业率变化', 'CORE': '核心 PCE 同比'}[r.Target] }}</td><td class="r">{{ r.Months|int }}</td><td class="r">{{ signed(r.Corr) }}</td><td class="r">{{ signed(r.Low90) }} 至 {{ signed(r.High90) }}</td><td class="r">{{ signed(r.Corr1990s) }}</td><td class="r">{{ signed(r.Corr2000s) }}</td><td class="r">{{ signed(r.Corr2010s) }}</td><td class="r">{{ signed(r.Corr2020s) }}</td><td class="r">{{ signed(r.CorrExCovid) }}</td><td class="r">{{ num(r.BestLag, 0) }}</td></tr>{% endif %}{% endfor %}
+</table></div>
+<h3>避免循环验证</h3>
+<p>工业生产、失业率和核心 PCE 本身就是输入。去掉与它们同源的指标后重新拟合因子，样本外仍能解释这些基准：</p>
+<table><tr><th>基准</th><th>因子来自</th><th class="r">样本外 R2</th><th class="r">月数</th></tr>
+{% for r in internal.itertuples() %}<tr><td>{{ {'IP': '工业生产同比', 'UNEMP6': '未来 6 个月失业率变化', 'CORE': '核心 PCE 同比'}[r.Target] }}</td><td>{{ '全部筛选指标' if r.Factors.startswith('all') else '剔除 ' ~ r.Factors.removeprefix('excluding ') }}</td><td class="r">{{ num(r.R2) }}</td><td class="r">{{ r.Months }}</td></tr>{% endfor %}
+</table>
+<h3>衰退、拐点与领先滞后</h3>
+<table><tr><th>因子</th><th class="r">衰退期均值</th><th class="r">扩张期均值</th>{% for y in leads.Recession.unique() %}<th class="r">{{ y }} 年前领先（月）</th>{% endfor %}</tr>
+{% for r in validation.itertuples() %}{% if r.Target == 'REC (means)' %}<tr><td>{{ labels.get(r.Factor, r.Factor) }}</td><td class="r">{{ signed(r.MeanRecession) }}</td><td class="r">{{ signed(r.MeanExpansion) }}</td>{% for y in leads.Recession.unique() %}<td class="r">{{ num(lead(r.Factor, y), 0) }}</td>{% endfor %}</tr>{% endif %}{% endfor %}
+</table>
+<p class="note">领先 = 衰退开始前 18 个月内因子第一次跌破 −0.5 个标准差时距衰退开始的月数（空白 = 没有这样的信号）。</p>
+{% if charts.turning %}<img src="data:image/png;base64,{{ charts.turning }}" alt="衰退前后的路径">{% endif %}
+{% if charts.leadlag %}<img src="data:image/png;base64,{{ charts.leadlag }}" alt="与 CFNAI 的领先滞后">{% endif %}
+<p><strong>稳定性。</strong>全局主成分在所有重估中保持符号连续，但构成会漂移：PC1–PC{{ chosen }} 的重估相似度为 {{ num(pc_table.RefitSimilarity.iloc[0]) }}–{{ num(pc_table.RefitSimilarity.iloc[chosen - 1]) }}，顺序变化发生在 {{ pct(pc_table.OrderChanges.iloc[:chosen].min()) }}–{{ pct(pc_table.OrderChanges.iloc[:chosen].max()) }} 的重估中。{% if flips(pcs[0], 'CFNAI3') %}PC1 与经济活动的相关在不同年代会变号，所以解释时优先用板块因子。{% endif %}</p>
+
+{% if equity_results %}{% set E = equity_results %}
+<h2 id="s14">14. 补充：股市相关性</h2>
+<p>结果变量：标普 500 未来 {{ horizon }} 个交易日的期末收益（不是期间最大回撤或最大涨幅），分为高于 +{{ (move * 100)|int }}%、低于 −{{ (move * 100)|int }}% 和中间三类；每周一个样本。</p>
+<h3>因子统计 {{ X }}</h3>
+<div class="scroll"><table><tr><th>因子</th><th class="r">周数</th><th class="r">秩 IC（90%）</th><th class="r">上涨 AUC（90%）</th><th class="r">平均精度 / 基准</th><th class="r">下跌 AUC（90%）</th><th class="r">平均精度 / 基准</th></tr>
+{% for f, r in E.stats.iterrows() %}<tr><td>{{ labels.get(f, f) }}</td><td class="r">{{ r.Weeks|int }}</td><td class="r">{{ signed(r.RankIC) }}（{{ signed(r.IC_Low) }}, {{ signed(r.IC_High) }}）</td><td class="r">{{ num(r.AUC_Up) }}（{{ num(r.AUC_Up_Low) }}, {{ num(r.AUC_Up_High) }}）</td><td class="r">{{ num(r.AP_Up) }} / {{ num(r.Base_Up) }}</td><td class="r">{{ num(r.AUC_Down) }}（{{ num(r.AUC_Down_Low) }}, {{ num(r.AUC_Down_High) }}）</td><td class="r">{{ num(r.AP_Down) }} / {{ num(r.Base_Down) }}</td></tr>{% endfor %}
+</table></div>
+{% if charts.quintiles %}<img src="data:image/png;base64,{{ charts.quintiles }}" alt="按因子五分位的收益">{% endif %}
+<h3>不同时期的一致性</h3>
+<table><tr><th>因子</th><th>时期</th><th class="r">周数</th><th class="r">下跌 AUC</th><th class="r">上涨 AUC</th><th class="r">秩 IC</th></tr>
+{% for r in E.regimes.itertuples() %}<tr><td>{{ labels.get(r.Factor, r.Factor) }}</td><td>{{ '2008 年以前' if r.Regime == 'Before 2008' else '2008 年起' }}</td><td class="r">{{ r.Weeks }}</td><td class="r">{{ num(r.AUC_Down) }}</td><td class="r">{{ num(r.AUC_Up) }}</td><td class="r">{{ signed(r.RankIC) }}</td></tr>{% endfor %}
+</table>
+<h3>滚动概率模型 {{ N }}</h3>
+<p>每年重估；训练样本在检验年开始前 26 个交易日结束（21 日标签加 5 日间隔），所以训练标签与检验数据没有重叠。基准 = 训练窗口内的类别频率。"目标导向特征"在每个训练窗口内选出与结果最相关的 10 个特征（Layer D，补充）。</p>
+<table><tr><th>输入</th><th>样本</th><th class="r">周数</th><th class="r">Brier</th><th class="r">Brier（基准）</th><th class="r">对数损失</th><th class="r">对数损失（基准）</th><th class="r">下跌 AUC</th><th class="r">上涨 AUC</th></tr>
+{% for r in E.models.itertuples() %}<tr><td>{{ {'Global factors': '全局因子', 'Block factors': '板块因子'}.get(r.Model, '目标导向特征（每个训练窗口前 10 个）') }}</td><td>{{ '全部周样本' if r.Sample.startswith('all') else '不重叠（每 4 周一个）' }}</td><td class="r">{{ r.Samples }}</td><td class="r {{ 'miss' if r.Brier > r.BrierBase else 'hit' }}">{{ num(r.Brier, 3) }}</td><td class="r">{{ num(r.BrierBase, 3) }}</td><td class="r {{ 'miss' if r.LogLoss > r.LogLossBase else 'hit' }}">{{ num(r.LogLoss, 3) }}</td><td class="r">{{ num(r.LogLossBase, 3) }}</td><td class="r">{{ num(r.AUC_Down) }}</td><td class="r">{{ num(r.AUC_Up) }}</td></tr>{% endfor %}
+</table>
+{% if charts.calibration %}<img src="data:image/png;base64,{{ charts.calibration }}" alt="校准" style="max-width:420px">{% endif %}
+<h3>多重检验校正后的单个指标</h3>
+<p>联合安慰剂检验（一个指标的所有特征一起相对结果平移，平移量 2 年以上的所有位置），再对所有指标做 Benjamini-Hochberg 校正。q 值最小的指标：</p>
+<table><tr><th>指标</th><th class="r">下跌：AUC</th><th class="r">p</th><th class="r">q</th><th class="r">上涨：AUC</th><th class="r">p</th><th class="r">q</th><th class="r">衰退：AUC</th><th class="r">p</th><th class="r">q</th></tr>
+{% for r in E.variables.assign(_m=E.variables[['Down_Q','Up_Q','Recession_Q']].min(axis=1)).sort_values('_m').head(12).itertuples() %}<tr><td>{{ names.get(r.Series, r.Series) }}</td><td class="r">{{ num(r.Down_AUC) }}</td><td class="r">{{ num(r.Down_P, 3) }}</td><td class="r {{ 'hit' if r.Down_Q < 0.1 else '' }}">{{ num(r.Down_Q) }}</td><td class="r">{{ num(r.Up_AUC) }}</td><td class="r">{{ num(r.Up_P, 3) }}</td><td class="r {{ 'hit' if r.Up_Q < 0.1 else '' }}">{{ num(r.Up_Q) }}</td><td class="r">{{ num(r.Recession_AUC) }}</td><td class="r">{{ num(r.Recession_P, 3) }}</td><td class="r {{ 'hit' if r.Recession_Q < 0.1 else '' }}">{{ num(r.Recession_Q) }}</td></tr>{% endfor %}
+</table>
+<p><strong>结论。</strong>宏观信息变化慢，样本里独立的 ±5% 事件很少；无论是因子还是单独挑选的指标，都没能让滚动概率预测胜过历史频率，也没有指标在股市涨跌上通过多重检验校正。股市相关性只能放进现有预警模型里，与 VIX、MOVE、意外指数和动量一起检验。</p>
+{% endif %}
+
+<h2 id="s15">15. 最新宏观读数与每日归因</h2>
+<table><tr><th>因子</th><th class="r">{{ current_date.strftime('%Y-%m-%d') }}</th><th>读数</th><th>今天最大的贡献（特征：贡献）</th></tr>
+{% for c, v in current.items() %}<tr><td>{{ labels.get(c, c) }}</td><td class="r">{{ signed(v) }}</td><td>{{ describe(v) }}</td><td class="note">{% if c in drivers %}{% for f, x in drivers[c].head(4).iterrows() %}{{ names.get(f.split('__')[0], f) }}（{{ kind(f.split('__')[1]) }}）{{ signed(x.Contribution) }}{{ '；' if not loop.last }}{% endfor %}{% endif %}</td></tr>{% endfor %}
+</table>
+<p>每日变化归因分为新公布、对过去期的修订、过期或缺失、季度重估四部分。贡献精确加总：全部历史上，贡献之和与公布的每日变化之间的最大差异为 {{ '%.1e'|format(reconciliation) }}。</p>
+<img src="data:image/png;base64,{{ charts.waterfall }}" alt="归因瀑布图">
+{% if charts.waterfall_block %}<p>{{ labels[block_factors[0]] }}的同样分解：</p><img src="data:image/png;base64,{{ charts.waterfall_block }}" alt="板块因子归因瀑布图">{% endif %}
+
+<h2 id="s16">16. 局限与接入预警模型的建议</h2>
+<ul>
+<li><strong>阻碍项。</strong>没有 Bloomberg 权限：代码和公布日覆盖参数（<code>RELEASE_DATE_OVERRIDE=1</code>、<code>ECO_RELEASE_DT</code>、<code>ACTUAL_RELEASE</code>）未核实，因此 ISM、Conference Board、NFIB 和 Empire State 数据没有纳入。没有公布时刻，所以没有评估当天更新。混频动态因子模型没有估计。</li>
+<li><strong>时点历史短。</strong>许多新增序列的 ALFRED 档案从 2009–2016 年才开始；要等 10 年训练窗口里积累足够数据后才进入因子，其特征筛选也沿用原特征。</li>
+<li><strong>不确定性。</strong>2000 年后只有三次衰退，加上月度结果相互重叠，所有罕见事件统计的不确定性都很大；块自助法区间很宽。</li>
+<li><strong>接入。</strong>把 <code>macro_factors_daily.parquet</code> 按日期（第 t 行只用 t 之前的公布）并入预警模型的特征；先用经济活动和就业板块因子（水平和动量）、通胀板块因子和 PC1–PC{{ chosen }}，再加 <code>macro_features_daily.parquet</code> 里几个压力特征（初请距 52 周低点、失业率斜率和 Sahm 式回撤）。只在模型的训练折里重估 PCA（<code>FactorFit</code>）、只在训练折里筛选特征，比较加入和不加入宏观模块时的样本外 Brier 分数、对数损失和校准。</li>
+<li><strong>复现。</strong>在 <code>macro_research.py</code> 里按 Run（设置在文件顶部）；README 列出了所有输出。</li>
+</ul>
+<footer>生成于 {{ as_of.strftime('%Y-%m-%d') }}，用时 {{ num(elapsed / 60, 1) }} 分钟 · 数据来源：ALFRED/FRED（圣路易斯联储）、BEA、BLS、人口普查局、美联储、地区联储、NBER（经 FRED）{% if spx is not none %}、标普 500 收盘价{% endif %} · 研究用途，不构成投资建议。</footer>
+</main></body></html>

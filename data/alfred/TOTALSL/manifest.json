@@ -1,0 +1,14 @@
+{
+  "Series": "TOTALSL",
+  "Title": "Total Consumer Credit Owned and Securitized (TOTALSL)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=TOTALSL",
+  "Source": "Board of Governors of the Federal Reserve System (US)",
+  "Units": "Millions of U.S. Dollars",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 361,
+  "Files": [
+    "vintages_00.zip"
+  ]
+}

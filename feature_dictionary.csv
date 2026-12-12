@@ -1,0 +1,876 @@
+﻿Feature,Series,Block,Kind,Role,Baseline,Direction,Frequency,Transform,Definition,Selected,Reason
+PCEC96__State,PCEC96,Activity,State,state,True,1,M,growth,YoY % growth,,not selected: score 0.28 below selected Percentile (0.55)
+PCEC96__Momentum,PCEC96,Activity,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,,not selected: score 0.14 below selected Growth6 (0.47)
+PCEC96__Trend,PCEC96,Activity,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: score 0.43 below selected Growth6 (0.47)
+PCEC96__Drawdown,PCEC96,Activity,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: score 0.45
+PCEC96__Percentile,PCEC96,Activity,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",state,selected as state: highest development score (0.55) in its role
+PCEC96__Jump,PCEC96,Activity,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.08
+PCEC96__StateAvg,PCEC96,Activity,StateAvg,state,False,1,M,growth,average of YoY growth over S,,not selected: score 0.25 below selected Percentile (0.55)
+PCEC96__Z10,PCEC96,Activity,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.52 below selected Percentile (0.55)
+PCEC96__Change1,PCEC96,Activity,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: score 0.15 below selected Growth6 (0.47)
+PCEC96__Growth3,PCEC96,Activity,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: score 0.41 below selected Growth6 (0.47)
+PCEC96__Growth6,PCEC96,Activity,Growth6,dynamics,False,1,M,growth,annualized growth over H,dynamics,selected as dynamics: highest development score (0.47) in its role without redundancy
+PCEC96__Accel,PCEC96,Activity,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: score 0.27 below selected Growth6 (0.47)
+PCEC96__Slope,PCEC96,Activity,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: score 0.44 below selected Growth6 (0.47)
+DSPIC96__State,DSPIC96,Activity,State,state,True,1,M,growth,YoY % growth,,not selected: score 0.13 below selected StateAvg (0.14)
+DSPIC96__Momentum,DSPIC96,Activity,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,,not selected: score 0.05 below selected Growth6 (0.22)
+DSPIC96__Trend,DSPIC96,Activity,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: score 0.05 below selected Growth6 (0.22)
+DSPIC96__Drawdown,DSPIC96,Activity,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: score 0.15
+DSPIC96__Percentile,DSPIC96,Activity,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.14 below selected StateAvg (0.14)
+DSPIC96__Jump,DSPIC96,Activity,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.02
+DSPIC96__StateAvg,DSPIC96,Activity,StateAvg,state,False,1,M,growth,average of YoY growth over S,state,selected as state: highest development score (0.14) in its role
+DSPIC96__Z10,DSPIC96,Activity,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.12 below selected StateAvg (0.14)
+DSPIC96__Change1,DSPIC96,Activity,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: score 0.07 below selected Growth6 (0.22)
+DSPIC96__Growth3,DSPIC96,Activity,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: score 0.11 below selected Growth6 (0.22)
+DSPIC96__Growth6,DSPIC96,Activity,Growth6,dynamics,False,1,M,growth,annualized growth over H,dynamics,selected as dynamics: highest development score (0.22) in its role without redundancy
+DSPIC96__Accel,DSPIC96,Activity,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: score 0.03 below selected Growth6 (0.22)
+DSPIC96__Slope,DSPIC96,Activity,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: score 0.05 below selected Growth6 (0.22)
+W875RX1__State,W875RX1,Activity,State,state,True,1,M,growth,YoY % growth,state,default: 31 development months < 60
+W875RX1__Momentum,W875RX1,Activity,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,dynamics,default: 31 development months < 60
+W875RX1__Trend,W875RX1,Activity,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: default: 31 development months < 60
+W875RX1__Drawdown,W875RX1,Activity,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 31 development months < 60
+W875RX1__Percentile,W875RX1,Activity,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 31 development months < 60
+W875RX1__Jump,W875RX1,Activity,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 31 development months < 60
+W875RX1__StateAvg,W875RX1,Activity,StateAvg,state,False,1,M,growth,average of YoY growth over S,,not selected: default: 31 development months < 60
+W875RX1__Z10,W875RX1,Activity,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 31 development months < 60
+W875RX1__Change1,W875RX1,Activity,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: default: 31 development months < 60
+W875RX1__Growth3,W875RX1,Activity,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: default: 31 development months < 60
+W875RX1__Growth6,W875RX1,Activity,Growth6,dynamics,False,1,M,growth,annualized growth over H,,not selected: default: 31 development months < 60
+W875RX1__Accel,W875RX1,Activity,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: default: 31 development months < 60
+W875RX1__Slope,W875RX1,Activity,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: default: 31 development months < 60
+RSAFS__State,RSAFS,Activity,State,state,True,1,M,growth,YoY % growth,,not selected: score 0.64 below selected StateAvg (0.65)
+RSAFS__Momentum,RSAFS,Activity,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,,not selected: score 0.07 below selected Growth6 (0.50)
+RSAFS__Trend,RSAFS,Activity,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: score 0.18 below selected Growth6 (0.50)
+RSAFS__Drawdown,RSAFS,Activity,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: correlation -0.84 with selected Growth6
+RSAFS__Percentile,RSAFS,Activity,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.64 below selected StateAvg (0.65)
+RSAFS__Jump,RSAFS,Activity,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.15
+RSAFS__StateAvg,RSAFS,Activity,StateAvg,state,False,1,M,growth,average of YoY growth over S,state,selected as state: highest development score (0.65) in its role
+RSAFS__Z10,RSAFS,Activity,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.65 below selected StateAvg (0.65)
+RSAFS__Change1,RSAFS,Activity,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: score 0.28 below selected Growth6 (0.50)
+RSAFS__Growth3,RSAFS,Activity,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: score 0.46 below selected Growth6 (0.50)
+RSAFS__Growth6,RSAFS,Activity,Growth6,dynamics,False,1,M,growth,annualized growth over H,dynamics,selected as dynamics: highest development score (0.50) in its role without redundancy
+RSAFS__Accel,RSAFS,Activity,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: score 0.21 below selected Growth6 (0.50)
+RSAFS__Slope,RSAFS,Activity,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: score 0.18 below selected Growth6 (0.50)
+CMRMTSPL__State,CMRMTSPL,Activity,State,state,True,1,M,growth,YoY % growth,state,default: 0 development months < 60
+CMRMTSPL__Momentum,CMRMTSPL,Activity,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,dynamics,default: 0 development months < 60
+CMRMTSPL__Trend,CMRMTSPL,Activity,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: default: 0 development months < 60
+CMRMTSPL__Drawdown,CMRMTSPL,Activity,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 0 development months < 60
+CMRMTSPL__Percentile,CMRMTSPL,Activity,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 0 development months < 60
+CMRMTSPL__Jump,CMRMTSPL,Activity,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 0 development months < 60
+CMRMTSPL__StateAvg,CMRMTSPL,Activity,StateAvg,state,False,1,M,growth,average of YoY growth over S,,not selected: default: 0 development months < 60
+CMRMTSPL__Z10,CMRMTSPL,Activity,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 0 development months < 60
+CMRMTSPL__Change1,CMRMTSPL,Activity,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: default: 0 development months < 60
+CMRMTSPL__Growth3,CMRMTSPL,Activity,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: default: 0 development months < 60
+CMRMTSPL__Growth6,CMRMTSPL,Activity,Growth6,dynamics,False,1,M,growth,annualized growth over H,,not selected: default: 0 development months < 60
+CMRMTSPL__Accel,CMRMTSPL,Activity,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: default: 0 development months < 60
+CMRMTSPL__Slope,CMRMTSPL,Activity,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: default: 0 development months < 60
+INDPRO__State,INDPRO,Activity,State,state,True,1,M,growth,YoY % growth,state,selected as state: highest development score (0.53) in its role
+INDPRO__Momentum,INDPRO,Activity,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,,not selected: score 0.40 below selected Growth3 (0.66)
+INDPRO__Trend,INDPRO,Activity,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: score 0.52 below selected Growth3 (0.66)
+INDPRO__Drawdown,INDPRO,Activity,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: score 0.51
+INDPRO__Percentile,INDPRO,Activity,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.45 below selected State (0.53)
+INDPRO__Jump,INDPRO,Activity,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.38
+INDPRO__StateAvg,INDPRO,Activity,StateAvg,state,False,1,M,growth,average of YoY growth over S,,not selected: score 0.46 below selected State (0.53)
+INDPRO__Z10,INDPRO,Activity,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.45 below selected State (0.53)
+INDPRO__Change1,INDPRO,Activity,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: score 0.45 below selected Growth3 (0.66)
+INDPRO__Growth3,INDPRO,Activity,Growth3,dynamics,False,1,M,growth,annualized growth over S,dynamics,selected as dynamics: highest development score (0.66) in its role without redundancy
+INDPRO__Growth6,INDPRO,Activity,Growth6,dynamics,False,1,M,growth,annualized growth over H,,not selected: score 0.64 below selected Growth3 (0.66)
+INDPRO__Accel,INDPRO,Activity,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: score 0.52 below selected Growth3 (0.66)
+INDPRO__Slope,INDPRO,Activity,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: score 0.53 below selected Growth3 (0.66)
+TCU__State,TCU,Activity,State,state,True,1,M,level,level,,not selected: score 0.18 below selected Percentile (0.19)
+TCU__Momentum,TCU,Activity,Momentum,dynamics,True,1,M,level,change over S,dynamics,selected as dynamics: highest development score (0.62) in its role without redundancy
+TCU__Trend,TCU,Activity,Trend,dynamics,True,1,M,level,change over H,,not selected: score 0.57 below selected Momentum (0.62)
+TCU__Drawdown,TCU,Activity,Drawdown,stress,True,1,M,level,"direction x (strongest State of the past year - State), >= 0",,not selected: score 0.57
+TCU__Percentile,TCU,Activity,Percentile,state,True,1,M,level,"rank of State among the previous 10 years of States, 0-100",state,selected as state: highest development score (0.19) in its role
+TCU__Jump,TCU,Activity,Jump,stress,True,1,M,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.45
+TCU__StateAvg,TCU,Activity,StateAvg,state,False,1,M,level,average level over S,,not selected: score 0.19 below selected Percentile (0.19)
+TCU__Z10,TCU,Activity,Z10,state,False,1,M,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.15 below selected Percentile (0.19)
+TCU__Change1,TCU,Activity,Change1,dynamics,False,1,M,level,one-period change,,not selected: score 0.42 below selected Momentum (0.62)
+TCU__Change12,TCU,Activity,Change12,dynamics,False,1,M,level,change over Y,,not selected: score 0.51 below selected Momentum (0.62)
+TCU__Spread,TCU,Activity,Spread,dynamics,False,1,M,level,average over S minus average over Y,,not selected: score 0.53 below selected Momentum (0.62)
+TCU__Slope,TCU,Activity,Slope,dynamics,False,1,M,level,OLS-fitted change over H,,not selected: score 0.58 below selected Momentum (0.62)
+TCU__DrawdownAvg,TCU,Activity,DrawdownAvg,stress,False,1,M,level,direction x (strongest S-average of the past Y - current S-average); the Sahm rule for unemployment,,not selected: score 0.55
+NEWORDER__State,NEWORDER,Activity,State,state,True,1,M,growth,YoY % growth,state,selected as state: highest development score (0.57) in its role
+NEWORDER__Momentum,NEWORDER,Activity,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,,not selected: score 0.09 below selected Growth6 (0.49)
+NEWORDER__Trend,NEWORDER,Activity,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: score 0.26 below selected Growth6 (0.49)
+NEWORDER__Drawdown,NEWORDER,Activity,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: score 0.27
+NEWORDER__Percentile,NEWORDER,Activity,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.53 below selected State (0.57)
+NEWORDER__Jump,NEWORDER,Activity,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.15
+NEWORDER__StateAvg,NEWORDER,Activity,StateAvg,state,False,1,M,growth,average of YoY growth over S,,not selected: score 0.56 below selected State (0.57)
+NEWORDER__Z10,NEWORDER,Activity,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.51 below selected State (0.57)
+NEWORDER__Change1,NEWORDER,Activity,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: score 0.05 below selected Growth6 (0.49)
+NEWORDER__Growth3,NEWORDER,Activity,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: score 0.39 below selected Growth6 (0.49)
+NEWORDER__Growth6,NEWORDER,Activity,Growth6,dynamics,False,1,M,growth,annualized growth over H,dynamics,selected as dynamics: highest development score (0.49) in its role without redundancy
+NEWORDER__Accel,NEWORDER,Activity,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: score 0.21 below selected Growth6 (0.49)
+NEWORDER__Slope,NEWORDER,Activity,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: score 0.29 below selected Growth6 (0.49)
+DGORDER__State,DGORDER,Activity,State,state,True,1,M,growth,YoY % growth,,not selected: score 0.64 below selected Z10 (0.65)
+DGORDER__Momentum,DGORDER,Activity,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,,not selected: score 0.10 below selected Growth6 (0.60)
+DGORDER__Trend,DGORDER,Activity,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: score 0.38 below selected Growth6 (0.60)
+DGORDER__Drawdown,DGORDER,Activity,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: score 0.52
+DGORDER__Percentile,DGORDER,Activity,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.64 below selected Z10 (0.65)
+DGORDER__Jump,DGORDER,Activity,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.19
+DGORDER__StateAvg,DGORDER,Activity,StateAvg,state,False,1,M,growth,average of YoY growth over S,,not selected: score 0.64 below selected Z10 (0.65)
+DGORDER__Z10,DGORDER,Activity,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",state,selected as state: highest development score (0.65) in its role
+DGORDER__Change1,DGORDER,Activity,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: score 0.12 below selected Growth6 (0.60)
+DGORDER__Growth3,DGORDER,Activity,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: score 0.47 below selected Growth6 (0.60)
+DGORDER__Growth6,DGORDER,Activity,Growth6,dynamics,False,1,M,growth,annualized growth over H,dynamics,selected as dynamics: highest development score (0.60) in its role without redundancy
+DGORDER__Accel,DGORDER,Activity,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: score 0.28 below selected Growth6 (0.60)
+DGORDER__Slope,DGORDER,Activity,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: score 0.46 below selected Growth6 (0.60)
+AMTMNO__State,AMTMNO,Activity,State,state,True,1,M,growth,YoY % growth,state,default: 19 development months < 60
+AMTMNO__Momentum,AMTMNO,Activity,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,dynamics,default: 19 development months < 60
+AMTMNO__Trend,AMTMNO,Activity,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: default: 19 development months < 60
+AMTMNO__Drawdown,AMTMNO,Activity,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 19 development months < 60
+AMTMNO__Percentile,AMTMNO,Activity,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 19 development months < 60
+AMTMNO__Jump,AMTMNO,Activity,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 19 development months < 60
+AMTMNO__StateAvg,AMTMNO,Activity,StateAvg,state,False,1,M,growth,average of YoY growth over S,,not selected: default: 19 development months < 60
+AMTMNO__Z10,AMTMNO,Activity,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 19 development months < 60
+AMTMNO__Change1,AMTMNO,Activity,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: default: 19 development months < 60
+AMTMNO__Growth3,AMTMNO,Activity,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: default: 19 development months < 60
+AMTMNO__Growth6,AMTMNO,Activity,Growth6,dynamics,False,1,M,growth,annualized growth over H,,not selected: default: 19 development months < 60
+AMTMNO__Accel,AMTMNO,Activity,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: default: 19 development months < 60
+AMTMNO__Slope,AMTMNO,Activity,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: default: 19 development months < 60
+ISRATIO__State,ISRATIO,Activity,State,state,True,-1,M,level,level,,not selected: score 0.04 below selected Percentile (0.44)
+ISRATIO__Momentum,ISRATIO,Activity,Momentum,dynamics,True,-1,M,level,change over S,,not selected: score 0.22 below selected Change12 (0.44)
+ISRATIO__Trend,ISRATIO,Activity,Trend,dynamics,True,-1,M,level,change over H,,not selected: score 0.30 below selected Change12 (0.44)
+ISRATIO__Drawdown,ISRATIO,Activity,Drawdown,stress,True,-1,M,level,"direction x (strongest State of the past year - State), >= 0",,not selected: correlation +0.89 with selected Percentile
+ISRATIO__Percentile,ISRATIO,Activity,Percentile,state,True,-1,M,level,"rank of State among the previous 10 years of States, 0-100",state,selected as state: highest development score (0.44) in its role
+ISRATIO__Jump,ISRATIO,Activity,Jump,stress,True,-1,M,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.11
+ISRATIO__StateAvg,ISRATIO,Activity,StateAvg,state,False,-1,M,level,average level over S,,not selected: score 0.02 below selected Percentile (0.44)
+ISRATIO__Z10,ISRATIO,Activity,Z10,state,False,-1,M,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.40 below selected Percentile (0.44)
+ISRATIO__Change1,ISRATIO,Activity,Change1,dynamics,False,-1,M,level,one-period change,,not selected: score 0.09 below selected Change12 (0.44)
+ISRATIO__Change12,ISRATIO,Activity,Change12,dynamics,False,-1,M,level,change over Y,dynamics,selected as dynamics: highest development score (0.44) in its role without redundancy
+ISRATIO__Spread,ISRATIO,Activity,Spread,dynamics,False,-1,M,level,average over S minus average over Y,,not selected: score 0.40 below selected Change12 (0.44)
+ISRATIO__Slope,ISRATIO,Activity,Slope,dynamics,False,-1,M,level,OLS-fitted change over H,,not selected: score 0.33 below selected Change12 (0.44)
+ISRATIO__DrawdownAvg,ISRATIO,Activity,DrawdownAvg,stress,False,-1,M,level,direction x (strongest S-average of the past Y - current S-average); the Sahm rule for unemployment,,not selected: correlation +0.89 with selected Percentile
+UMCSENT__State,UMCSENT,Activity,State,state,True,1,M,level,level,,not selected: score 0.39 below selected Percentile (0.45)
+UMCSENT__Momentum,UMCSENT,Activity,Momentum,dynamics,True,1,M,level,change over S,,not selected: score 0.30 below selected Spread (0.43)
+UMCSENT__Trend,UMCSENT,Activity,Trend,dynamics,True,1,M,level,change over H,,not selected: score 0.31 below selected Spread (0.43)
+UMCSENT__Drawdown,UMCSENT,Activity,Drawdown,stress,True,1,M,level,"direction x (strongest State of the past year - State), >= 0",,not selected: correlation -0.83 with selected Spread
+UMCSENT__Percentile,UMCSENT,Activity,Percentile,state,True,1,M,level,"rank of State among the previous 10 years of States, 0-100",state,selected as state: highest development score (0.45) in its role
+UMCSENT__Jump,UMCSENT,Activity,Jump,stress,True,1,M,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.02
+UMCSENT__StateAvg,UMCSENT,Activity,StateAvg,state,False,1,M,level,average level over S,,not selected: score 0.37 below selected Percentile (0.45)
+UMCSENT__Z10,UMCSENT,Activity,Z10,state,False,1,M,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.41 below selected Percentile (0.45)
+UMCSENT__Change1,UMCSENT,Activity,Change1,dynamics,False,1,M,level,one-period change,,not selected: score 0.02 below selected Spread (0.43)
+UMCSENT__Change12,UMCSENT,Activity,Change12,dynamics,False,1,M,level,change over Y,,not selected: score 0.41 below selected Spread (0.43)
+UMCSENT__Spread,UMCSENT,Activity,Spread,dynamics,False,1,M,level,average over S minus average over Y,dynamics,selected as dynamics: highest development score (0.43) in its role without redundancy
+UMCSENT__Slope,UMCSENT,Activity,Slope,dynamics,False,1,M,level,OLS-fitted change over H,,not selected: score 0.32 below selected Spread (0.43)
+UMCSENT__DrawdownAvg,UMCSENT,Activity,DrawdownAvg,stress,False,1,M,level,direction x (strongest S-average of the past Y - current S-average); the Sahm rule for unemployment,,not selected: correlation -0.91 with selected Spread
+RRSFS__State,RRSFS,Activity,State,state,True,1,M,growth,YoY % growth,state,selected as state: highest development score (0.74) in its role
+RRSFS__Momentum,RRSFS,Activity,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,,not selected: score 0.05 below selected Growth3 (0.44)
+RRSFS__Trend,RRSFS,Activity,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: score 0.17 below selected Growth3 (0.44)
+RRSFS__Drawdown,RRSFS,Activity,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: score 0.32
+RRSFS__Percentile,RRSFS,Activity,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.73 below selected State (0.74)
+RRSFS__Jump,RRSFS,Activity,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.19
+RRSFS__StateAvg,RRSFS,Activity,StateAvg,state,False,1,M,growth,average of YoY growth over S,,not selected: score 0.71 below selected State (0.74)
+RRSFS__Z10,RRSFS,Activity,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.73 below selected State (0.74)
+RRSFS__Change1,RRSFS,Activity,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: score 0.29 below selected Growth3 (0.44)
+RRSFS__Growth3,RRSFS,Activity,Growth3,dynamics,False,1,M,growth,annualized growth over S,dynamics,selected as dynamics: highest development score (0.44) in its role without redundancy
+RRSFS__Growth6,RRSFS,Activity,Growth6,dynamics,False,1,M,growth,annualized growth over H,,not selected: score 0.48 below selected Growth3 (0.44)
+RRSFS__Accel,RRSFS,Activity,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: score 0.16 below selected Growth3 (0.44)
+RRSFS__Slope,RRSFS,Activity,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: score 0.16 below selected Growth3 (0.44)
+TOTALSA__State,TOTALSA,Activity,State,state,True,1,M,level,level,state,default: 0 development months < 60
+TOTALSA__Momentum,TOTALSA,Activity,Momentum,dynamics,True,1,M,level,change over S,dynamics,default: 0 development months < 60
+TOTALSA__Trend,TOTALSA,Activity,Trend,dynamics,True,1,M,level,change over H,,not selected: default: 0 development months < 60
+TOTALSA__Drawdown,TOTALSA,Activity,Drawdown,stress,True,1,M,level,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 0 development months < 60
+TOTALSA__Percentile,TOTALSA,Activity,Percentile,state,True,1,M,level,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 0 development months < 60
+TOTALSA__Jump,TOTALSA,Activity,Jump,stress,True,1,M,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 0 development months < 60
+TOTALSA__StateAvg,TOTALSA,Activity,StateAvg,state,False,1,M,level,average level over S,,not selected: default: 0 development months < 60
+TOTALSA__Z10,TOTALSA,Activity,Z10,state,False,1,M,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 0 development months < 60
+TOTALSA__Change1,TOTALSA,Activity,Change1,dynamics,False,1,M,level,one-period change,,not selected: default: 0 development months < 60
+TOTALSA__Change12,TOTALSA,Activity,Change12,dynamics,False,1,M,level,change over Y,,not selected: default: 0 development months < 60
+TOTALSA__Spread,TOTALSA,Activity,Spread,dynamics,False,1,M,level,average over S minus average over Y,,not selected: default: 0 development months < 60
+TOTALSA__Slope,TOTALSA,Activity,Slope,dynamics,False,1,M,level,OLS-fitted change over H,,not selected: default: 0 development months < 60
+TOTALSA__DrawdownAvg,TOTALSA,Activity,DrawdownAvg,stress,False,1,M,level,direction x (strongest S-average of the past Y - current S-average); the Sahm rule for unemployment,,not selected: default: 0 development months < 60
+HTRUCKSSAAR__State,HTRUCKSSAAR,Activity,State,state,True,1,M,level,level,state,default: 0 development months < 60
+HTRUCKSSAAR__Momentum,HTRUCKSSAAR,Activity,Momentum,dynamics,True,1,M,level,change over S,dynamics,default: 0 development months < 60
+HTRUCKSSAAR__Trend,HTRUCKSSAAR,Activity,Trend,dynamics,True,1,M,level,change over H,,not selected: default: 0 development months < 60
+HTRUCKSSAAR__Drawdown,HTRUCKSSAAR,Activity,Drawdown,stress,True,1,M,level,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 0 development months < 60
+HTRUCKSSAAR__Percentile,HTRUCKSSAAR,Activity,Percentile,state,True,1,M,level,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 0 development months < 60
+HTRUCKSSAAR__Jump,HTRUCKSSAAR,Activity,Jump,stress,True,1,M,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 0 development months < 60
+HTRUCKSSAAR__StateAvg,HTRUCKSSAAR,Activity,StateAvg,state,False,1,M,level,average level over S,,not selected: default: 0 development months < 60
+HTRUCKSSAAR__Z10,HTRUCKSSAAR,Activity,Z10,state,False,1,M,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 0 development months < 60
+HTRUCKSSAAR__Change1,HTRUCKSSAAR,Activity,Change1,dynamics,False,1,M,level,one-period change,,not selected: default: 0 development months < 60
+HTRUCKSSAAR__Change12,HTRUCKSSAAR,Activity,Change12,dynamics,False,1,M,level,change over Y,,not selected: default: 0 development months < 60
+HTRUCKSSAAR__Spread,HTRUCKSSAAR,Activity,Spread,dynamics,False,1,M,level,average over S minus average over Y,,not selected: default: 0 development months < 60
+HTRUCKSSAAR__Slope,HTRUCKSSAAR,Activity,Slope,dynamics,False,1,M,level,OLS-fitted change over H,,not selected: default: 0 development months < 60
+HTRUCKSSAAR__DrawdownAvg,HTRUCKSSAAR,Activity,DrawdownAvg,stress,False,1,M,level,direction x (strongest S-average of the past Y - current S-average); the Sahm rule for unemployment,,not selected: default: 0 development months < 60
+PSAVERT__State,PSAVERT,Activity,State,state,True,-1,M,level,level,,not selected: score 0.10 below selected StateAvg (0.11)
+PSAVERT__Momentum,PSAVERT,Activity,Momentum,dynamics,True,-1,M,level,change over S,,not selected: score 0.12 below selected Change12 (0.19)
+PSAVERT__Trend,PSAVERT,Activity,Trend,dynamics,True,-1,M,level,change over H,,not selected: score 0.12 below selected Change12 (0.19)
+PSAVERT__Drawdown,PSAVERT,Activity,Drawdown,stress,True,-1,M,level,"direction x (strongest State of the past year - State), >= 0",,not selected: score 0.10
+PSAVERT__Percentile,PSAVERT,Activity,Percentile,state,True,-1,M,level,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.09 below selected StateAvg (0.11)
+PSAVERT__Jump,PSAVERT,Activity,Jump,stress,True,-1,M,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.19
+PSAVERT__StateAvg,PSAVERT,Activity,StateAvg,state,False,-1,M,level,average level over S,state,selected as state: highest development score (0.11) in its role
+PSAVERT__Z10,PSAVERT,Activity,Z10,state,False,-1,M,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.08 below selected StateAvg (0.11)
+PSAVERT__Change1,PSAVERT,Activity,Change1,dynamics,False,-1,M,level,one-period change,,not selected: score 0.06 below selected Change12 (0.19)
+PSAVERT__Change12,PSAVERT,Activity,Change12,dynamics,False,-1,M,level,change over Y,dynamics,selected as dynamics: highest development score (0.19) in its role without redundancy
+PSAVERT__Spread,PSAVERT,Activity,Spread,dynamics,False,-1,M,level,average over S minus average over Y,,not selected: score 0.17 below selected Change12 (0.19)
+PSAVERT__Slope,PSAVERT,Activity,Slope,dynamics,False,-1,M,level,OLS-fitted change over H,,not selected: score 0.12 below selected Change12 (0.19)
+PSAVERT__DrawdownAvg,PSAVERT,Activity,DrawdownAvg,stress,False,-1,M,level,direction x (strongest S-average of the past Y - current S-average); the Sahm rule for unemployment,,not selected: score 0.16
+TTLCONS__State,TTLCONS,Activity,State,state,True,1,M,growth,YoY % growth,state,default: 18 development months < 60
+TTLCONS__Momentum,TTLCONS,Activity,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,dynamics,default: 18 development months < 60
+TTLCONS__Trend,TTLCONS,Activity,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: default: 18 development months < 60
+TTLCONS__Drawdown,TTLCONS,Activity,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 18 development months < 60
+TTLCONS__Percentile,TTLCONS,Activity,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 18 development months < 60
+TTLCONS__Jump,TTLCONS,Activity,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 18 development months < 60
+TTLCONS__StateAvg,TTLCONS,Activity,StateAvg,state,False,1,M,growth,average of YoY growth over S,,not selected: default: 18 development months < 60
+TTLCONS__Z10,TTLCONS,Activity,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 18 development months < 60
+TTLCONS__Change1,TTLCONS,Activity,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: default: 18 development months < 60
+TTLCONS__Growth3,TTLCONS,Activity,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: default: 18 development months < 60
+TTLCONS__Growth6,TTLCONS,Activity,Growth6,dynamics,False,1,M,growth,annualized growth over H,,not selected: default: 18 development months < 60
+TTLCONS__Accel,TTLCONS,Activity,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: default: 18 development months < 60
+TTLCONS__Slope,TTLCONS,Activity,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: default: 18 development months < 60
+GACDFSA066MSFRBPHI__State,GACDFSA066MSFRBPHI,Activity,State,state,True,1,M,level,level,state,default: 0 development months < 60
+GACDFSA066MSFRBPHI__Momentum,GACDFSA066MSFRBPHI,Activity,Momentum,dynamics,True,1,M,level,change over S,dynamics,default: 0 development months < 60
+GACDFSA066MSFRBPHI__Trend,GACDFSA066MSFRBPHI,Activity,Trend,dynamics,True,1,M,level,change over H,,not selected: default: 0 development months < 60
+GACDFSA066MSFRBPHI__Drawdown,GACDFSA066MSFRBPHI,Activity,Drawdown,stress,True,1,M,level,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 0 development months < 60
+GACDFSA066MSFRBPHI__Percentile,GACDFSA066MSFRBPHI,Activity,Percentile,state,True,1,M,level,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 0 development months < 60
+GACDFSA066MSFRBPHI__Jump,GACDFSA066MSFRBPHI,Activity,Jump,stress,True,1,M,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 0 development months < 60
+GACDFSA066MSFRBPHI__StateAvg,GACDFSA066MSFRBPHI,Activity,StateAvg,state,False,1,M,level,average level over S,,not selected: default: 0 development months < 60
+GACDFSA066MSFRBPHI__Z10,GACDFSA066MSFRBPHI,Activity,Z10,state,False,1,M,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 0 development months < 60
+GACDFSA066MSFRBPHI__Change1,GACDFSA066MSFRBPHI,Activity,Change1,dynamics,False,1,M,level,one-period change,,not selected: default: 0 development months < 60
+GACDFSA066MSFRBPHI__Change12,GACDFSA066MSFRBPHI,Activity,Change12,dynamics,False,1,M,level,change over Y,,not selected: default: 0 development months < 60
+GACDFSA066MSFRBPHI__Spread,GACDFSA066MSFRBPHI,Activity,Spread,dynamics,False,1,M,level,average over S minus average over Y,,not selected: default: 0 development months < 60
+GACDFSA066MSFRBPHI__Slope,GACDFSA066MSFRBPHI,Activity,Slope,dynamics,False,1,M,level,OLS-fitted change over H,,not selected: default: 0 development months < 60
+GACDFSA066MSFRBPHI__DrawdownAvg,GACDFSA066MSFRBPHI,Activity,DrawdownAvg,stress,False,1,M,level,direction x (strongest S-average of the past Y - current S-average); the Sahm rule for unemployment,,not selected: default: 0 development months < 60
+BACTSAMFRBDAL__State,BACTSAMFRBDAL,Activity,State,state,True,1,M,level,level,state,default: 0 development months < 60
+BACTSAMFRBDAL__Momentum,BACTSAMFRBDAL,Activity,Momentum,dynamics,True,1,M,level,change over S,dynamics,default: 0 development months < 60
+BACTSAMFRBDAL__Trend,BACTSAMFRBDAL,Activity,Trend,dynamics,True,1,M,level,change over H,,not selected: default: 0 development months < 60
+BACTSAMFRBDAL__Drawdown,BACTSAMFRBDAL,Activity,Drawdown,stress,True,1,M,level,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 0 development months < 60
+BACTSAMFRBDAL__Percentile,BACTSAMFRBDAL,Activity,Percentile,state,True,1,M,level,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 0 development months < 60
+BACTSAMFRBDAL__Jump,BACTSAMFRBDAL,Activity,Jump,stress,True,1,M,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 0 development months < 60
+BACTSAMFRBDAL__StateAvg,BACTSAMFRBDAL,Activity,StateAvg,state,False,1,M,level,average level over S,,not selected: default: 0 development months < 60
+BACTSAMFRBDAL__Z10,BACTSAMFRBDAL,Activity,Z10,state,False,1,M,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 0 development months < 60
+BACTSAMFRBDAL__Change1,BACTSAMFRBDAL,Activity,Change1,dynamics,False,1,M,level,one-period change,,not selected: default: 0 development months < 60
+BACTSAMFRBDAL__Change12,BACTSAMFRBDAL,Activity,Change12,dynamics,False,1,M,level,change over Y,,not selected: default: 0 development months < 60
+BACTSAMFRBDAL__Spread,BACTSAMFRBDAL,Activity,Spread,dynamics,False,1,M,level,average over S minus average over Y,,not selected: default: 0 development months < 60
+BACTSAMFRBDAL__Slope,BACTSAMFRBDAL,Activity,Slope,dynamics,False,1,M,level,OLS-fitted change over H,,not selected: default: 0 development months < 60
+BACTSAMFRBDAL__DrawdownAvg,BACTSAMFRBDAL,Activity,DrawdownAvg,stress,False,1,M,level,direction x (strongest S-average of the past Y - current S-average); the Sahm rule for unemployment,,not selected: default: 0 development months < 60
+IPMAN__State,IPMAN,Activity,State,state,True,1,M,growth,YoY % growth,,not selected: score 0.56 below selected Percentile (0.59)
+IPMAN__Momentum,IPMAN,Activity,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,,not selected: score 0.41 below selected Growth3 (0.81)
+IPMAN__Trend,IPMAN,Activity,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: score 0.50 below selected Growth3 (0.81)
+IPMAN__Drawdown,IPMAN,Activity,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: correlation -0.83 with selected Growth3
+IPMAN__Percentile,IPMAN,Activity,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",state,selected as state: highest development score (0.59) in its role
+IPMAN__Jump,IPMAN,Activity,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.43
+IPMAN__StateAvg,IPMAN,Activity,StateAvg,state,False,1,M,growth,average of YoY growth over S,,not selected: score 0.47 below selected Percentile (0.59)
+IPMAN__Z10,IPMAN,Activity,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.56 below selected Percentile (0.59)
+IPMAN__Change1,IPMAN,Activity,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: score 0.50 below selected Growth3 (0.81)
+IPMAN__Growth3,IPMAN,Activity,Growth3,dynamics,False,1,M,growth,annualized growth over S,dynamics,selected as dynamics: highest development score (0.81) in its role without redundancy
+IPMAN__Growth6,IPMAN,Activity,Growth6,dynamics,False,1,M,growth,annualized growth over H,,not selected: score 0.69 below selected Growth3 (0.81)
+IPMAN__Accel,IPMAN,Activity,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: score 0.53 below selected Growth3 (0.81)
+IPMAN__Slope,IPMAN,Activity,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: score 0.52 below selected Growth3 (0.81)
+PAYEMS__State,PAYEMS,Labor,State,state,True,1,M,payroll,average monthly change over 3 months,state,selected as state: highest development score (0.65) in its role
+PAYEMS__Momentum,PAYEMS,Labor,Momentum,dynamics,True,1,M,payroll,3-month average change minus its value 3 months earlier,,not selected: score 0.29 below selected Trend (0.53)
+PAYEMS__Trend,PAYEMS,Labor,Trend,dynamics,True,1,M,payroll,3-month average change minus its value 6 months earlier,dynamics,selected as dynamics: highest development score (0.53) in its role without redundancy
+PAYEMS__Drawdown,PAYEMS,Labor,Drawdown,stress,True,1,M,payroll,"direction x (strongest State of the past year - State), >= 0",,not selected: score 0.57
+PAYEMS__Percentile,PAYEMS,Labor,Percentile,state,True,1,M,payroll,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.58 below selected State (0.65)
+PAYEMS__Jump,PAYEMS,Labor,Jump,stress,True,1,M,payroll,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.23
+PAYEMS__Avg6,PAYEMS,Labor,Avg6,state,False,1,M,payroll,average monthly change over 6 months,,not selected: score 0.63 below selected State (0.65)
+PAYEMS__Growth12,PAYEMS,Labor,Growth12,state,False,1,M,payroll,YoY % growth of the level,,not selected: score 0.45 below selected State (0.65)
+PAYEMS__Z10,PAYEMS,Labor,Z10,state,False,1,M,payroll,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.58 below selected State (0.65)
+PAYEMS__Change1,PAYEMS,Labor,Change1,dynamics,False,1,M,payroll,monthly change,,not selected: score 0.57 below selected Trend (0.53)
+UNRATE__State,UNRATE,Labor,State,state,True,-1,M,level,level,,not selected: score 0.21 below selected Percentile (0.30)
+UNRATE__Momentum,UNRATE,Labor,Momentum,dynamics,True,-1,M,level,change over S,,not selected: score 0.59 below selected Slope (0.64)
+UNRATE__Trend,UNRATE,Labor,Trend,dynamics,True,-1,M,level,change over H,,not selected: score 0.63 below selected Slope (0.64)
+UNRATE__Drawdown,UNRATE,Labor,Drawdown,stress,True,-1,M,level,"direction x (strongest State of the past year - State), >= 0",,not selected: correlation +0.88 with selected Slope
+UNRATE__Percentile,UNRATE,Labor,Percentile,state,True,-1,M,level,"rank of State among the previous 10 years of States, 0-100",state,selected as state: highest development score (0.30) in its role
+UNRATE__Jump,UNRATE,Labor,Jump,stress,True,-1,M,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.38
+UNRATE__StateAvg,UNRATE,Labor,StateAvg,state,False,-1,M,level,average level over S,,not selected: score 0.19 below selected Percentile (0.30)
+UNRATE__Z10,UNRATE,Labor,Z10,state,False,-1,M,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.25 below selected Percentile (0.30)
+UNRATE__Change1,UNRATE,Labor,Change1,dynamics,False,-1,M,level,one-period change,,not selected: score 0.35 below selected Slope (0.64)
+UNRATE__Change12,UNRATE,Labor,Change12,dynamics,False,-1,M,level,change over Y,,not selected: score 0.49 below selected Slope (0.64)
+UNRATE__Spread,UNRATE,Labor,Spread,dynamics,False,-1,M,level,average over S minus average over Y,,not selected: score 0.56 below selected Slope (0.64)
+UNRATE__Slope,UNRATE,Labor,Slope,dynamics,False,-1,M,level,OLS-fitted change over H,dynamics,selected as dynamics: highest development score (0.64) in its role without redundancy
+UNRATE__DrawdownAvg,UNRATE,Labor,DrawdownAvg,stress,False,-1,M,level,direction x (strongest S-average of the past Y - current S-average); the Sahm rule for unemployment,,not selected: correlation +0.84 with selected Slope
+ICSA__State,ICSA,Labor,State,state,True,-1,W,claims,4-week average,state,default: 44 development months < 60
+ICSA__Momentum,ICSA,Labor,Momentum,dynamics,True,-1,W,claims,% gap of the 4-week to the 13-week average,dynamics,default: 44 development months < 60
+ICSA__Trend,ICSA,Labor,Trend,dynamics,True,-1,W,claims,4-week average minus its value 26 weeks earlier,,not selected: default: 44 development months < 60
+ICSA__Drawdown,ICSA,Labor,Drawdown,stress,True,-1,W,claims,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 44 development months < 60
+ICSA__Percentile,ICSA,Labor,Percentile,state,True,-1,W,claims,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 44 development months < 60
+ICSA__Jump,ICSA,Labor,Jump,stress,True,-1,W,claims,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 44 development months < 60
+ICSA__Raw,ICSA,Labor,Raw,state,False,-1,W,claims,weekly level,,not selected: default: 44 development months < 60
+ICSA__MA8,ICSA,Labor,MA8,state,False,-1,W,claims,8-week average,,not selected: default: 44 development months < 60
+ICSA__MA13,ICSA,Labor,MA13,state,False,-1,W,claims,13-week average,,not selected: default: 44 development months < 60
+ICSA__MA17,ICSA,Labor,MA17,state,False,-1,W,claims,17-week (about 4-month) average,,not selected: default: 44 development months < 60
+ICSA__Growth12,ICSA,Labor,Growth12,state,False,-1,W,claims,YoY % growth of the 4-week average,,not selected: default: 44 development months < 60
+ICSA__Z10,ICSA,Labor,Z10,state,False,-1,W,claims,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 44 development months < 60
+ICSA__Change13,ICSA,Labor,Change13,dynamics,False,-1,W,claims,% change of the 4-week average over 13 weeks,,not selected: default: 44 development months < 60
+ICSA__Slope,ICSA,Labor,Slope,dynamics,False,-1,W,claims,OLS-fitted % change of the 4-week average over 26 weeks,,not selected: default: 44 development months < 60
+ICSA__Dist52,ICSA,Labor,Dist52,stress,False,-1,W,claims,% above the lowest 4-week average of the past 52 weeks,,not selected: default: 44 development months < 60
+CCSA__State,CCSA,Labor,State,state,True,-1,W,claims,4-week average,state,default: 40 development months < 60
+CCSA__Momentum,CCSA,Labor,Momentum,dynamics,True,-1,W,claims,% gap of the 4-week to the 13-week average,dynamics,default: 40 development months < 60
+CCSA__Trend,CCSA,Labor,Trend,dynamics,True,-1,W,claims,4-week average minus its value 26 weeks earlier,,not selected: default: 40 development months < 60
+CCSA__Drawdown,CCSA,Labor,Drawdown,stress,True,-1,W,claims,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 40 development months < 60
+CCSA__Percentile,CCSA,Labor,Percentile,state,True,-1,W,claims,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 40 development months < 60
+CCSA__Jump,CCSA,Labor,Jump,stress,True,-1,W,claims,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 40 development months < 60
+CCSA__Raw,CCSA,Labor,Raw,state,False,-1,W,claims,weekly level,,not selected: default: 40 development months < 60
+CCSA__MA8,CCSA,Labor,MA8,state,False,-1,W,claims,8-week average,,not selected: default: 40 development months < 60
+CCSA__MA13,CCSA,Labor,MA13,state,False,-1,W,claims,13-week average,,not selected: default: 40 development months < 60
+CCSA__MA17,CCSA,Labor,MA17,state,False,-1,W,claims,17-week (about 4-month) average,,not selected: default: 40 development months < 60
+CCSA__Growth12,CCSA,Labor,Growth12,state,False,-1,W,claims,YoY % growth of the 4-week average,,not selected: default: 40 development months < 60
+CCSA__Z10,CCSA,Labor,Z10,state,False,-1,W,claims,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 40 development months < 60
+CCSA__Change13,CCSA,Labor,Change13,dynamics,False,-1,W,claims,% change of the 4-week average over 13 weeks,,not selected: default: 40 development months < 60
+CCSA__Slope,CCSA,Labor,Slope,dynamics,False,-1,W,claims,OLS-fitted % change of the 4-week average over 26 weeks,,not selected: default: 40 development months < 60
+CCSA__Dist52,CCSA,Labor,Dist52,stress,False,-1,W,claims,% above the lowest 4-week average of the past 52 weeks,,not selected: default: 40 development months < 60
+AWHMAN__State,AWHMAN,Labor,State,state,True,1,M,level,level,state,selected as state: highest development score (0.29) in its role
+AWHMAN__Momentum,AWHMAN,Labor,Momentum,dynamics,True,1,M,level,change over S,,not selected: score 0.38 below selected Spread (0.49)
+AWHMAN__Trend,AWHMAN,Labor,Trend,dynamics,True,1,M,level,change over H,,not selected: score 0.48 below selected Spread (0.49)
+AWHMAN__Drawdown,AWHMAN,Labor,Drawdown,stress,True,1,M,level,"direction x (strongest State of the past year - State), >= 0",,not selected: score 0.41
+AWHMAN__Percentile,AWHMAN,Labor,Percentile,state,True,1,M,level,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.20 below selected State (0.29)
+AWHMAN__Jump,AWHMAN,Labor,Jump,stress,True,1,M,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.16
+AWHMAN__StateAvg,AWHMAN,Labor,StateAvg,state,False,1,M,level,average level over S,,not selected: score 0.25 below selected State (0.29)
+AWHMAN__Z10,AWHMAN,Labor,Z10,state,False,1,M,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.20 below selected State (0.29)
+AWHMAN__Change1,AWHMAN,Labor,Change1,dynamics,False,1,M,level,one-period change,,not selected: score 0.20 below selected Spread (0.49)
+AWHMAN__Change12,AWHMAN,Labor,Change12,dynamics,False,1,M,level,change over Y,,not selected: score 0.46 below selected Spread (0.49)
+AWHMAN__Spread,AWHMAN,Labor,Spread,dynamics,False,1,M,level,average over S minus average over Y,dynamics,selected as dynamics: highest development score (0.49) in its role without redundancy
+AWHMAN__Slope,AWHMAN,Labor,Slope,dynamics,False,1,M,level,OLS-fitted change over H,,not selected: score 0.47 below selected Spread (0.49)
+AWHMAN__DrawdownAvg,AWHMAN,Labor,DrawdownAvg,stress,False,1,M,level,direction x (strongest S-average of the past Y - current S-average); the Sahm rule for unemployment,,not selected: correlation -0.87 with selected Spread
+TEMPHELPS__State,TEMPHELPS,Labor,State,state,True,1,M,growth,YoY % growth,state,default: 24 development months < 60
+TEMPHELPS__Momentum,TEMPHELPS,Labor,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,dynamics,default: 24 development months < 60
+TEMPHELPS__Trend,TEMPHELPS,Labor,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: default: 24 development months < 60
+TEMPHELPS__Drawdown,TEMPHELPS,Labor,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 24 development months < 60
+TEMPHELPS__Percentile,TEMPHELPS,Labor,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 24 development months < 60
+TEMPHELPS__Jump,TEMPHELPS,Labor,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 24 development months < 60
+TEMPHELPS__StateAvg,TEMPHELPS,Labor,StateAvg,state,False,1,M,growth,average of YoY growth over S,,not selected: default: 24 development months < 60
+TEMPHELPS__Z10,TEMPHELPS,Labor,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 24 development months < 60
+TEMPHELPS__Change1,TEMPHELPS,Labor,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: default: 24 development months < 60
+TEMPHELPS__Growth3,TEMPHELPS,Labor,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: default: 24 development months < 60
+TEMPHELPS__Growth6,TEMPHELPS,Labor,Growth6,dynamics,False,1,M,growth,annualized growth over H,,not selected: default: 24 development months < 60
+TEMPHELPS__Accel,TEMPHELPS,Labor,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: default: 24 development months < 60
+TEMPHELPS__Slope,TEMPHELPS,Labor,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: default: 24 development months < 60
+JTSQUR__State,JTSQUR,Labor,State,state,True,1,M,level,level,state,default: 29 development months < 60
+JTSQUR__Momentum,JTSQUR,Labor,Momentum,dynamics,True,1,M,level,change over S,dynamics,default: 29 development months < 60
+JTSQUR__Trend,JTSQUR,Labor,Trend,dynamics,True,1,M,level,change over H,,not selected: default: 29 development months < 60
+JTSQUR__Drawdown,JTSQUR,Labor,Drawdown,stress,True,1,M,level,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 29 development months < 60
+JTSQUR__Percentile,JTSQUR,Labor,Percentile,state,True,1,M,level,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 29 development months < 60
+JTSQUR__Jump,JTSQUR,Labor,Jump,stress,True,1,M,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 29 development months < 60
+JTSQUR__StateAvg,JTSQUR,Labor,StateAvg,state,False,1,M,level,average level over S,,not selected: default: 29 development months < 60
+JTSQUR__Z10,JTSQUR,Labor,Z10,state,False,1,M,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 29 development months < 60
+JTSQUR__Change1,JTSQUR,Labor,Change1,dynamics,False,1,M,level,one-period change,,not selected: default: 29 development months < 60
+JTSQUR__Change12,JTSQUR,Labor,Change12,dynamics,False,1,M,level,change over Y,,not selected: default: 29 development months < 60
+JTSQUR__Spread,JTSQUR,Labor,Spread,dynamics,False,1,M,level,average over S minus average over Y,,not selected: default: 29 development months < 60
+JTSQUR__Slope,JTSQUR,Labor,Slope,dynamics,False,1,M,level,OLS-fitted change over H,,not selected: default: 29 development months < 60
+JTSQUR__DrawdownAvg,JTSQUR,Labor,DrawdownAvg,stress,False,1,M,level,direction x (strongest S-average of the past Y - current S-average); the Sahm rule for unemployment,,not selected: default: 29 development months < 60
+JTSJOR__State,JTSJOR,Labor,State,state,True,1,M,level,level,state,default: 29 development months < 60
+JTSJOR__Momentum,JTSJOR,Labor,Momentum,dynamics,True,1,M,level,change over S,dynamics,default: 29 development months < 60
+JTSJOR__Trend,JTSJOR,Labor,Trend,dynamics,True,1,M,level,change over H,,not selected: default: 29 development months < 60
+JTSJOR__Drawdown,JTSJOR,Labor,Drawdown,stress,True,1,M,level,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 29 development months < 60
+JTSJOR__Percentile,JTSJOR,Labor,Percentile,state,True,1,M,level,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 29 development months < 60
+JTSJOR__Jump,JTSJOR,Labor,Jump,stress,True,1,M,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 29 development months < 60
+JTSJOR__StateAvg,JTSJOR,Labor,StateAvg,state,False,1,M,level,average level over S,,not selected: default: 29 development months < 60
+JTSJOR__Z10,JTSJOR,Labor,Z10,state,False,1,M,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 29 development months < 60
+JTSJOR__Change1,JTSJOR,Labor,Change1,dynamics,False,1,M,level,one-period change,,not selected: default: 29 development months < 60
+JTSJOR__Change12,JTSJOR,Labor,Change12,dynamics,False,1,M,level,change over Y,,not selected: default: 29 development months < 60
+JTSJOR__Spread,JTSJOR,Labor,Spread,dynamics,False,1,M,level,average over S minus average over Y,,not selected: default: 29 development months < 60
+JTSJOR__Slope,JTSJOR,Labor,Slope,dynamics,False,1,M,level,OLS-fitted change over H,,not selected: default: 29 development months < 60
+JTSJOR__DrawdownAvg,JTSJOR,Labor,DrawdownAvg,stress,False,1,M,level,direction x (strongest S-average of the past Y - current S-average); the Sahm rule for unemployment,,not selected: default: 29 development months < 60
+CIVPART__State,CIVPART,Labor,State,state,True,1,M,level,level,state,selected as state: highest development score (0.14) in its role
+CIVPART__Momentum,CIVPART,Labor,Momentum,dynamics,True,1,M,level,change over S,,not selected: score 0.05 below selected Spread (0.17)
+CIVPART__Trend,CIVPART,Labor,Trend,dynamics,True,1,M,level,change over H,,not selected: score 0.12 below selected Spread (0.17)
+CIVPART__Drawdown,CIVPART,Labor,Drawdown,stress,True,1,M,level,"direction x (strongest State of the past year - State), >= 0",,not selected: correlation -0.82 with selected Spread
+CIVPART__Percentile,CIVPART,Labor,Percentile,state,True,1,M,level,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.11 below selected State (0.14)
+CIVPART__Jump,CIVPART,Labor,Jump,stress,True,1,M,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.04
+CIVPART__StateAvg,CIVPART,Labor,StateAvg,state,False,1,M,level,average level over S,,not selected: score 0.13 below selected State (0.14)
+CIVPART__Z10,CIVPART,Labor,Z10,state,False,1,M,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.10 below selected State (0.14)
+CIVPART__Change1,CIVPART,Labor,Change1,dynamics,False,1,M,level,one-period change,,not selected: score 0.05 below selected Spread (0.17)
+CIVPART__Change12,CIVPART,Labor,Change12,dynamics,False,1,M,level,change over Y,,not selected: score 0.13 below selected Spread (0.17)
+CIVPART__Spread,CIVPART,Labor,Spread,dynamics,False,1,M,level,average over S minus average over Y,dynamics,selected as dynamics: highest development score (0.17) in its role without redundancy
+CIVPART__Slope,CIVPART,Labor,Slope,dynamics,False,1,M,level,OLS-fitted change over H,,not selected: score 0.13 below selected Spread (0.17)
+CIVPART__DrawdownAvg,CIVPART,Labor,DrawdownAvg,stress,False,1,M,level,direction x (strongest S-average of the past Y - current S-average); the Sahm rule for unemployment,,not selected: correlation -0.89 with selected Spread
+IURSA__State,IURSA,Labor,State,state,True,-1,W,level,level,state,default: 40 development months < 60
+IURSA__Momentum,IURSA,Labor,Momentum,dynamics,True,-1,W,level,change over S,dynamics,default: 40 development months < 60
+IURSA__Trend,IURSA,Labor,Trend,dynamics,True,-1,W,level,change over H,,not selected: default: 40 development months < 60
+IURSA__Drawdown,IURSA,Labor,Drawdown,stress,True,-1,W,level,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 40 development months < 60
+IURSA__Percentile,IURSA,Labor,Percentile,state,True,-1,W,level,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 40 development months < 60
+IURSA__Jump,IURSA,Labor,Jump,stress,True,-1,W,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 40 development months < 60
+IURSA__StateAvg,IURSA,Labor,StateAvg,state,False,-1,W,level,average level over S,,not selected: default: 40 development months < 60
+IURSA__Z10,IURSA,Labor,Z10,state,False,-1,W,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 40 development months < 60
+IURSA__Change12,IURSA,Labor,Change12,dynamics,False,-1,W,level,change over Y,,not selected: default: 40 development months < 60
+IURSA__Spread,IURSA,Labor,Spread,dynamics,False,-1,W,level,average over S minus average over Y,,not selected: default: 40 development months < 60
+IURSA__Slope,IURSA,Labor,Slope,dynamics,False,-1,W,level,OLS-fitted change over H,,not selected: default: 40 development months < 60
+IURSA__DrawdownAvg,IURSA,Labor,DrawdownAvg,stress,False,-1,W,level,direction x (strongest S-average of the past Y - current S-average); the Sahm rule for unemployment,,not selected: default: 40 development months < 60
+ICSA_RATE__State,ICSA_RATE,Labor,State,state,True,-1,W,claims,4-week average,state,default: 40 development months < 60
+ICSA_RATE__Momentum,ICSA_RATE,Labor,Momentum,dynamics,True,-1,W,claims,% gap of the 4-week to the 13-week average,dynamics,default: 40 development months < 60
+ICSA_RATE__Trend,ICSA_RATE,Labor,Trend,dynamics,True,-1,W,claims,4-week average minus its value 26 weeks earlier,,not selected: default: 40 development months < 60
+ICSA_RATE__Drawdown,ICSA_RATE,Labor,Drawdown,stress,True,-1,W,claims,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 40 development months < 60
+ICSA_RATE__Percentile,ICSA_RATE,Labor,Percentile,state,True,-1,W,claims,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 40 development months < 60
+ICSA_RATE__Jump,ICSA_RATE,Labor,Jump,stress,True,-1,W,claims,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 40 development months < 60
+ICSA_RATE__Raw,ICSA_RATE,Labor,Raw,state,False,-1,W,claims,weekly level,,not selected: default: 40 development months < 60
+ICSA_RATE__MA8,ICSA_RATE,Labor,MA8,state,False,-1,W,claims,8-week average,,not selected: default: 40 development months < 60
+ICSA_RATE__MA13,ICSA_RATE,Labor,MA13,state,False,-1,W,claims,13-week average,,not selected: default: 40 development months < 60
+ICSA_RATE__MA17,ICSA_RATE,Labor,MA17,state,False,-1,W,claims,17-week (about 4-month) average,,not selected: default: 40 development months < 60
+ICSA_RATE__Growth12,ICSA_RATE,Labor,Growth12,state,False,-1,W,claims,YoY % growth of the 4-week average,,not selected: default: 40 development months < 60
+ICSA_RATE__Z10,ICSA_RATE,Labor,Z10,state,False,-1,W,claims,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 40 development months < 60
+ICSA_RATE__Change13,ICSA_RATE,Labor,Change13,dynamics,False,-1,W,claims,% change of the 4-week average over 13 weeks,,not selected: default: 40 development months < 60
+ICSA_RATE__Slope,ICSA_RATE,Labor,Slope,dynamics,False,-1,W,claims,OLS-fitted % change of the 4-week average over 26 weeks,,not selected: default: 40 development months < 60
+ICSA_RATE__Dist52,ICSA_RATE,Labor,Dist52,stress,False,-1,W,claims,% above the lowest 4-week average of the past 52 weeks,,not selected: default: 40 development months < 60
+JTSLDR__State,JTSLDR,Labor,State,state,True,-1,M,level,level,state,default: 29 development months < 60
+JTSLDR__Momentum,JTSLDR,Labor,Momentum,dynamics,True,-1,M,level,change over S,dynamics,default: 29 development months < 60
+JTSLDR__Trend,JTSLDR,Labor,Trend,dynamics,True,-1,M,level,change over H,,not selected: default: 29 development months < 60
+JTSLDR__Drawdown,JTSLDR,Labor,Drawdown,stress,True,-1,M,level,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 29 development months < 60
+JTSLDR__Percentile,JTSLDR,Labor,Percentile,state,True,-1,M,level,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 29 development months < 60
+JTSLDR__Jump,JTSLDR,Labor,Jump,stress,True,-1,M,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 29 development months < 60
+JTSLDR__StateAvg,JTSLDR,Labor,StateAvg,state,False,-1,M,level,average level over S,,not selected: default: 29 development months < 60
+JTSLDR__Z10,JTSLDR,Labor,Z10,state,False,-1,M,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 29 development months < 60
+JTSLDR__Change1,JTSLDR,Labor,Change1,dynamics,False,-1,M,level,one-period change,,not selected: default: 29 development months < 60
+JTSLDR__Change12,JTSLDR,Labor,Change12,dynamics,False,-1,M,level,change over Y,,not selected: default: 29 development months < 60
+JTSLDR__Spread,JTSLDR,Labor,Spread,dynamics,False,-1,M,level,average over S minus average over Y,,not selected: default: 29 development months < 60
+JTSLDR__Slope,JTSLDR,Labor,Slope,dynamics,False,-1,M,level,OLS-fitted change over H,,not selected: default: 29 development months < 60
+JTSLDR__DrawdownAvg,JTSLDR,Labor,DrawdownAvg,stress,False,-1,M,level,direction x (strongest S-average of the past Y - current S-average); the Sahm rule for unemployment,,not selected: default: 29 development months < 60
+AWHAETP__State,AWHAETP,Labor,State,state,True,1,M,level,level,state,default: 31 development months < 60
+AWHAETP__Momentum,AWHAETP,Labor,Momentum,dynamics,True,1,M,level,change over S,dynamics,default: 31 development months < 60
+AWHAETP__Trend,AWHAETP,Labor,Trend,dynamics,True,1,M,level,change over H,,not selected: default: 31 development months < 60
+AWHAETP__Drawdown,AWHAETP,Labor,Drawdown,stress,True,1,M,level,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 31 development months < 60
+AWHAETP__Percentile,AWHAETP,Labor,Percentile,state,True,1,M,level,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 31 development months < 60
+AWHAETP__Jump,AWHAETP,Labor,Jump,stress,True,1,M,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 31 development months < 60
+AWHAETP__StateAvg,AWHAETP,Labor,StateAvg,state,False,1,M,level,average level over S,,not selected: default: 31 development months < 60
+AWHAETP__Z10,AWHAETP,Labor,Z10,state,False,1,M,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 31 development months < 60
+AWHAETP__Change1,AWHAETP,Labor,Change1,dynamics,False,1,M,level,one-period change,,not selected: default: 31 development months < 60
+AWHAETP__Change12,AWHAETP,Labor,Change12,dynamics,False,1,M,level,change over Y,,not selected: default: 31 development months < 60
+AWHAETP__Spread,AWHAETP,Labor,Spread,dynamics,False,1,M,level,average over S minus average over Y,,not selected: default: 31 development months < 60
+AWHAETP__Slope,AWHAETP,Labor,Slope,dynamics,False,1,M,level,OLS-fitted change over H,,not selected: default: 31 development months < 60
+AWHAETP__DrawdownAvg,AWHAETP,Labor,DrawdownAvg,stress,False,1,M,level,direction x (strongest S-average of the past Y - current S-average); the Sahm rule for unemployment,,not selected: default: 31 development months < 60
+U6RATE__State,U6RATE,Labor,State,state,True,-1,M,level,level,state,default: 22 development months < 60
+U6RATE__Momentum,U6RATE,Labor,Momentum,dynamics,True,-1,M,level,change over S,dynamics,default: 22 development months < 60
+U6RATE__Trend,U6RATE,Labor,Trend,dynamics,True,-1,M,level,change over H,,not selected: default: 22 development months < 60
+U6RATE__Drawdown,U6RATE,Labor,Drawdown,stress,True,-1,M,level,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 22 development months < 60
+U6RATE__Percentile,U6RATE,Labor,Percentile,state,True,-1,M,level,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 22 development months < 60
+U6RATE__Jump,U6RATE,Labor,Jump,stress,True,-1,M,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 22 development months < 60
+U6RATE__StateAvg,U6RATE,Labor,StateAvg,state,False,-1,M,level,average level over S,,not selected: default: 22 development months < 60
+U6RATE__Z10,U6RATE,Labor,Z10,state,False,-1,M,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 22 development months < 60
+U6RATE__Change1,U6RATE,Labor,Change1,dynamics,False,-1,M,level,one-period change,,not selected: default: 22 development months < 60
+U6RATE__Change12,U6RATE,Labor,Change12,dynamics,False,-1,M,level,change over Y,,not selected: default: 22 development months < 60
+U6RATE__Spread,U6RATE,Labor,Spread,dynamics,False,-1,M,level,average over S minus average over Y,,not selected: default: 22 development months < 60
+U6RATE__Slope,U6RATE,Labor,Slope,dynamics,False,-1,M,level,OLS-fitted change over H,,not selected: default: 22 development months < 60
+U6RATE__DrawdownAvg,U6RATE,Labor,DrawdownAvg,stress,False,-1,M,level,direction x (strongest S-average of the past Y - current S-average); the Sahm rule for unemployment,,not selected: default: 22 development months < 60
+CPIAUCSL__State,CPIAUCSL,Inflation,State,state,True,1,M,growth,YoY % growth,,not selected: score 0.36 below selected StateAvg (0.39)
+CPIAUCSL__Momentum,CPIAUCSL,Inflation,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,,not selected: score 0.14 below selected Growth6 (0.25)
+CPIAUCSL__Trend,CPIAUCSL,Inflation,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: score 0.06 below selected Growth6 (0.25)
+CPIAUCSL__Drawdown,CPIAUCSL,Inflation,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: score 0.10
+CPIAUCSL__Percentile,CPIAUCSL,Inflation,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.31 below selected StateAvg (0.39)
+CPIAUCSL__Jump,CPIAUCSL,Inflation,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.04
+CPIAUCSL__StateAvg,CPIAUCSL,Inflation,StateAvg,state,False,1,M,growth,average of YoY growth over S,state,selected as state: highest development score (0.39) in its role
+CPIAUCSL__Z10,CPIAUCSL,Inflation,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.35 below selected StateAvg (0.39)
+CPIAUCSL__Change1,CPIAUCSL,Inflation,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: score 0.09 below selected Growth6 (0.25)
+CPIAUCSL__Growth3,CPIAUCSL,Inflation,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: score 0.19 below selected Growth6 (0.25)
+CPIAUCSL__Growth6,CPIAUCSL,Inflation,Growth6,dynamics,False,1,M,growth,annualized growth over H,dynamics,selected as dynamics: highest development score (0.25) in its role without redundancy
+CPIAUCSL__Accel,CPIAUCSL,Inflation,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: score 0.05 below selected Growth6 (0.25)
+CPIAUCSL__Slope,CPIAUCSL,Inflation,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: score 0.06 below selected Growth6 (0.25)
+CPILFESL__State,CPILFESL,Inflation,State,state,True,1,M,growth,YoY % growth,,not selected: score 0.28 below selected Z10 (0.33)
+CPILFESL__Momentum,CPILFESL,Inflation,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,,not selected: score 0.10 below selected Trend (0.22)
+CPILFESL__Trend,CPILFESL,Inflation,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,dynamics,selected as dynamics: highest development score (0.22) in its role without redundancy
+CPILFESL__Drawdown,CPILFESL,Inflation,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: correlation -0.81 with selected Trend
+CPILFESL__Percentile,CPILFESL,Inflation,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.31 below selected Z10 (0.33)
+CPILFESL__Jump,CPILFESL,Inflation,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.10
+CPILFESL__StateAvg,CPILFESL,Inflation,StateAvg,state,False,1,M,growth,average of YoY growth over S,,not selected: score 0.26 below selected Z10 (0.33)
+CPILFESL__Z10,CPILFESL,Inflation,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",state,selected as state: highest development score (0.33) in its role
+CPILFESL__Change1,CPILFESL,Inflation,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: score 0.09 below selected Trend (0.22)
+CPILFESL__Growth3,CPILFESL,Inflation,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: score 0.15 below selected Trend (0.22)
+CPILFESL__Growth6,CPILFESL,Inflation,Growth6,dynamics,False,1,M,growth,annualized growth over H,,not selected: score 0.20 below selected Trend (0.22)
+CPILFESL__Accel,CPILFESL,Inflation,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: score 0.15 below selected Trend (0.22)
+CPILFESL__Slope,CPILFESL,Inflation,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: score 0.21 below selected Trend (0.22)
+PCEPI__State,PCEPI,Inflation,State,state,True,1,M,growth,YoY % growth,,not selected: score 0.43 below selected StateAvg (0.46)
+PCEPI__Momentum,PCEPI,Inflation,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,,not selected: score 0.09 below selected Growth6 (0.22)
+PCEPI__Trend,PCEPI,Inflation,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: score 0.13 below selected Growth6 (0.22)
+PCEPI__Drawdown,PCEPI,Inflation,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: score 0.18
+PCEPI__Percentile,PCEPI,Inflation,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.41 below selected StateAvg (0.46)
+PCEPI__Jump,PCEPI,Inflation,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.09
+PCEPI__StateAvg,PCEPI,Inflation,StateAvg,state,False,1,M,growth,average of YoY growth over S,state,selected as state: highest development score (0.46) in its role
+PCEPI__Z10,PCEPI,Inflation,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.41 below selected StateAvg (0.46)
+PCEPI__Change1,PCEPI,Inflation,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: score 0.10 below selected Growth6 (0.22)
+PCEPI__Growth3,PCEPI,Inflation,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: score 0.17 below selected Growth6 (0.22)
+PCEPI__Growth6,PCEPI,Inflation,Growth6,dynamics,False,1,M,growth,annualized growth over H,dynamics,selected as dynamics: highest development score (0.22) in its role without redundancy
+PCEPI__Accel,PCEPI,Inflation,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: score 0.09 below selected Growth6 (0.22)
+PCEPI__Slope,PCEPI,Inflation,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: score 0.13 below selected Growth6 (0.22)
+PCEPILFE__State,PCEPILFE,Inflation,State,state,True,1,M,growth,YoY % growth,,not selected: score 0.53 below selected Z10 (0.54)
+PCEPILFE__Momentum,PCEPILFE,Inflation,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,,not selected: score 0.11 below selected Growth6 (0.35)
+PCEPILFE__Trend,PCEPILFE,Inflation,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: score 0.28 below selected Growth6 (0.35)
+PCEPILFE__Drawdown,PCEPILFE,Inflation,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: score 0.44
+PCEPILFE__Percentile,PCEPILFE,Inflation,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.53 below selected Z10 (0.54)
+PCEPILFE__Jump,PCEPILFE,Inflation,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.12
+PCEPILFE__StateAvg,PCEPILFE,Inflation,StateAvg,state,False,1,M,growth,average of YoY growth over S,,not selected: score 0.50 below selected Z10 (0.54)
+PCEPILFE__Z10,PCEPILFE,Inflation,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",state,selected as state: highest development score (0.54) in its role
+PCEPILFE__Change1,PCEPILFE,Inflation,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: score 0.21 below selected Growth6 (0.35)
+PCEPILFE__Growth3,PCEPILFE,Inflation,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: score 0.24 below selected Growth6 (0.35)
+PCEPILFE__Growth6,PCEPILFE,Inflation,Growth6,dynamics,False,1,M,growth,annualized growth over H,dynamics,selected as dynamics: highest development score (0.35) in its role without redundancy
+PCEPILFE__Accel,PCEPILFE,Inflation,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: score 0.16 below selected Growth6 (0.35)
+PCEPILFE__Slope,PCEPILFE,Inflation,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: score 0.26 below selected Growth6 (0.35)
+PPIACO__State,PPIACO,Inflation,State,state,True,1,M,growth_yoy,YoY % growth (not seasonally adjusted),,not selected: score 0.21 below selected Z10 (0.27)
+PPIACO__Momentum,PPIACO,Inflation,Momentum,dynamics,True,1,M,growth_yoy,YoY growth minus YoY growth S earlier,,not selected: score 0.04 below selected Trend (0.06)
+PPIACO__Trend,PPIACO,Inflation,Trend,dynamics,True,1,M,growth_yoy,YoY growth minus YoY growth H earlier,dynamics,selected as dynamics: highest development score (0.06) in its role without redundancy
+PPIACO__Drawdown,PPIACO,Inflation,Drawdown,stress,True,1,M,growth_yoy,"direction x (strongest State of the past year - State), >= 0",,not selected: score 0.05
+PPIACO__Percentile,PPIACO,Inflation,Percentile,state,True,1,M,growth_yoy,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.27 below selected Z10 (0.27)
+PPIACO__Jump,PPIACO,Inflation,Jump,stress,True,1,M,growth_yoy,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.04
+PPIACO__StateAvg,PPIACO,Inflation,StateAvg,state,False,1,M,growth_yoy,average of YoY growth over S,,not selected: score 0.21 below selected Z10 (0.27)
+PPIACO__Z10,PPIACO,Inflation,Z10,state,False,1,M,growth_yoy,"State minus its mean over the previous 10 years, in standard deviations",state,selected as state: highest development score (0.27) in its role
+PPIACO__Slope,PPIACO,Inflation,Slope,dynamics,False,1,M,growth_yoy,OLS-fitted change of YoY growth over H,,not selected: score 0.05 below selected Trend (0.06)
+AHETPI__State,AHETPI,Inflation,State,state,True,1,M,growth,YoY % growth,state,selected as state: highest development score (0.11) in its role
+AHETPI__Momentum,AHETPI,Inflation,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,,not selected: score 0.09 below selected Slope (0.30)
+AHETPI__Trend,AHETPI,Inflation,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: score 0.29 below selected Slope (0.30)
+AHETPI__Drawdown,AHETPI,Inflation,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: correlation -0.83 with selected Slope
+AHETPI__Percentile,AHETPI,Inflation,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.10 below selected State (0.11)
+AHETPI__Jump,AHETPI,Inflation,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.10
+AHETPI__StateAvg,AHETPI,Inflation,StateAvg,state,False,1,M,growth,average of YoY growth over S,,not selected: score 0.10 below selected State (0.11)
+AHETPI__Z10,AHETPI,Inflation,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.10 below selected State (0.11)
+AHETPI__Change1,AHETPI,Inflation,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: score 0.10 below selected Slope (0.30)
+AHETPI__Growth3,AHETPI,Inflation,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: score 0.14 below selected Slope (0.30)
+AHETPI__Growth6,AHETPI,Inflation,Growth6,dynamics,False,1,M,growth,annualized growth over H,,not selected: score 0.14 below selected Slope (0.30)
+AHETPI__Accel,AHETPI,Inflation,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: score 0.27 below selected Slope (0.30)
+AHETPI__Slope,AHETPI,Inflation,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,dynamics,selected as dynamics: highest development score (0.30) in its role without redundancy
+ECIWAG__State,ECIWAG,Inflation,State,state,True,1,Q,growth,YoY % growth,,not selected: score 0.02 below selected Z10 (0.06)
+ECIWAG__Momentum,ECIWAG,Inflation,Momentum,dynamics,True,1,Q,growth,annualized growth over S minus YoY,,not selected: score 0.03 below selected Trend (0.06)
+ECIWAG__Trend,ECIWAG,Inflation,Trend,dynamics,True,1,Q,growth,YoY growth minus YoY growth H earlier,dynamics,selected as dynamics: highest development score (0.06) in its role without redundancy
+ECIWAG__Drawdown,ECIWAG,Inflation,Drawdown,stress,True,1,Q,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: correlation -0.83 with selected Trend
+ECIWAG__Percentile,ECIWAG,Inflation,Percentile,state,True,1,Q,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.06 below selected Z10 (0.06)
+ECIWAG__Jump,ECIWAG,Inflation,Jump,stress,True,1,Q,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.05
+ECIWAG__Z10,ECIWAG,Inflation,Z10,state,False,1,Q,growth,"State minus its mean over the previous 10 years, in standard deviations",state,selected as state: highest development score (0.06) in its role
+ECIWAG__Change1,ECIWAG,Inflation,Change1,dynamics,False,1,Q,growth,annualized one-period growth,,not selected: score 0.05 below selected Trend (0.06)
+ECIWAG__Growth3,ECIWAG,Inflation,Growth3,dynamics,False,1,Q,growth,annualized growth over S,,not selected: score 0.05 below selected Trend (0.06)
+ECIWAG__Growth6,ECIWAG,Inflation,Growth6,dynamics,False,1,Q,growth,annualized growth over H,,not selected: score 0.05 below selected Trend (0.06)
+ECIWAG__Accel,ECIWAG,Inflation,Accel,dynamics,False,1,Q,growth,YoY growth minus YoY growth S earlier,,not selected: score 0.05 below selected Trend (0.06)
+ECIWAG__Slope,ECIWAG,Inflation,Slope,dynamics,False,1,Q,growth,OLS-fitted change of YoY growth over H,,not selected: score 0.06 below selected Trend (0.06)
+GASREGW__State,GASREGW,Inflation,State,state,True,1,W,growth_yoy,YoY % growth (not seasonally adjusted),state,default: 40 development months < 60
+GASREGW__Momentum,GASREGW,Inflation,Momentum,dynamics,True,1,W,growth_yoy,YoY growth minus YoY growth S earlier,dynamics,default: 40 development months < 60
+GASREGW__Trend,GASREGW,Inflation,Trend,dynamics,True,1,W,growth_yoy,YoY growth minus YoY growth H earlier,,not selected: default: 40 development months < 60
+GASREGW__Drawdown,GASREGW,Inflation,Drawdown,stress,True,1,W,growth_yoy,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 40 development months < 60
+GASREGW__Percentile,GASREGW,Inflation,Percentile,state,True,1,W,growth_yoy,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 40 development months < 60
+GASREGW__Jump,GASREGW,Inflation,Jump,stress,True,1,W,growth_yoy,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 40 development months < 60
+GASREGW__StateAvg,GASREGW,Inflation,StateAvg,state,False,1,W,growth_yoy,average of YoY growth over S,,not selected: default: 40 development months < 60
+GASREGW__Z10,GASREGW,Inflation,Z10,state,False,1,W,growth_yoy,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 40 development months < 60
+GASREGW__Slope,GASREGW,Inflation,Slope,dynamics,False,1,W,growth_yoy,OLS-fitted change of YoY growth over H,,not selected: default: 40 development months < 60
+MEDCPIM158SFRBCLE__State,MEDCPIM158SFRBCLE,Inflation,State,state,True,1,M,level,level,state,default: 0 development months < 60
+MEDCPIM158SFRBCLE__Momentum,MEDCPIM158SFRBCLE,Inflation,Momentum,dynamics,True,1,M,level,change over S,dynamics,default: 0 development months < 60
+MEDCPIM158SFRBCLE__Trend,MEDCPIM158SFRBCLE,Inflation,Trend,dynamics,True,1,M,level,change over H,,not selected: default: 0 development months < 60
+MEDCPIM158SFRBCLE__Drawdown,MEDCPIM158SFRBCLE,Inflation,Drawdown,stress,True,1,M,level,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 0 development months < 60
+MEDCPIM158SFRBCLE__Percentile,MEDCPIM158SFRBCLE,Inflation,Percentile,state,True,1,M,level,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 0 development months < 60
+MEDCPIM158SFRBCLE__Jump,MEDCPIM158SFRBCLE,Inflation,Jump,stress,True,1,M,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 0 development months < 60
+MEDCPIM158SFRBCLE__StateAvg,MEDCPIM158SFRBCLE,Inflation,StateAvg,state,False,1,M,level,average level over S,,not selected: default: 0 development months < 60
+MEDCPIM158SFRBCLE__Z10,MEDCPIM158SFRBCLE,Inflation,Z10,state,False,1,M,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 0 development months < 60
+MEDCPIM158SFRBCLE__Change1,MEDCPIM158SFRBCLE,Inflation,Change1,dynamics,False,1,M,level,one-period change,,not selected: default: 0 development months < 60
+MEDCPIM158SFRBCLE__Change12,MEDCPIM158SFRBCLE,Inflation,Change12,dynamics,False,1,M,level,change over Y,,not selected: default: 0 development months < 60
+MEDCPIM158SFRBCLE__Spread,MEDCPIM158SFRBCLE,Inflation,Spread,dynamics,False,1,M,level,average over S minus average over Y,,not selected: default: 0 development months < 60
+MEDCPIM158SFRBCLE__Slope,MEDCPIM158SFRBCLE,Inflation,Slope,dynamics,False,1,M,level,OLS-fitted change over H,,not selected: default: 0 development months < 60
+MEDCPIM158SFRBCLE__DrawdownAvg,MEDCPIM158SFRBCLE,Inflation,DrawdownAvg,stress,False,1,M,level,direction x (strongest S-average of the past Y - current S-average); the Sahm rule for unemployment,,not selected: default: 0 development months < 60
+CORESTICKM159SFRBATL__State,CORESTICKM159SFRBATL,Inflation,State,state,True,1,M,level,level,state,default: 0 development months < 60
+CORESTICKM159SFRBATL__Momentum,CORESTICKM159SFRBATL,Inflation,Momentum,dynamics,True,1,M,level,change over S,dynamics,default: 0 development months < 60
+CORESTICKM159SFRBATL__Trend,CORESTICKM159SFRBATL,Inflation,Trend,dynamics,True,1,M,level,change over H,,not selected: default: 0 development months < 60
+CORESTICKM159SFRBATL__Drawdown,CORESTICKM159SFRBATL,Inflation,Drawdown,stress,True,1,M,level,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 0 development months < 60
+CORESTICKM159SFRBATL__Percentile,CORESTICKM159SFRBATL,Inflation,Percentile,state,True,1,M,level,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 0 development months < 60
+CORESTICKM159SFRBATL__Jump,CORESTICKM159SFRBATL,Inflation,Jump,stress,True,1,M,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 0 development months < 60
+CORESTICKM159SFRBATL__StateAvg,CORESTICKM159SFRBATL,Inflation,StateAvg,state,False,1,M,level,average level over S,,not selected: default: 0 development months < 60
+CORESTICKM159SFRBATL__Z10,CORESTICKM159SFRBATL,Inflation,Z10,state,False,1,M,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 0 development months < 60
+CORESTICKM159SFRBATL__Change1,CORESTICKM159SFRBATL,Inflation,Change1,dynamics,False,1,M,level,one-period change,,not selected: default: 0 development months < 60
+CORESTICKM159SFRBATL__Change12,CORESTICKM159SFRBATL,Inflation,Change12,dynamics,False,1,M,level,change over Y,,not selected: default: 0 development months < 60
+CORESTICKM159SFRBATL__Spread,CORESTICKM159SFRBATL,Inflation,Spread,dynamics,False,1,M,level,average over S minus average over Y,,not selected: default: 0 development months < 60
+CORESTICKM159SFRBATL__Slope,CORESTICKM159SFRBATL,Inflation,Slope,dynamics,False,1,M,level,OLS-fitted change over H,,not selected: default: 0 development months < 60
+CORESTICKM159SFRBATL__DrawdownAvg,CORESTICKM159SFRBATL,Inflation,DrawdownAvg,stress,False,1,M,level,direction x (strongest S-average of the past Y - current S-average); the Sahm rule for unemployment,,not selected: default: 0 development months < 60
+PCETRIM12M159SFRBDAL__State,PCETRIM12M159SFRBDAL,Inflation,State,state,True,1,M,level,level,,not selected: score 0.41 below selected Percentile (0.44)
+PCETRIM12M159SFRBDAL__Momentum,PCETRIM12M159SFRBDAL,Inflation,Momentum,dynamics,True,1,M,level,change over S,,not selected: score 0.21 below selected Change12 (0.32)
+PCETRIM12M159SFRBDAL__Trend,PCETRIM12M159SFRBDAL,Inflation,Trend,dynamics,True,1,M,level,change over H,,not selected: score 0.24 below selected Change12 (0.32)
+PCETRIM12M159SFRBDAL__Drawdown,PCETRIM12M159SFRBDAL,Inflation,Drawdown,stress,True,1,M,level,"direction x (strongest State of the past year - State), >= 0",,not selected: correlation -0.93 with selected Change12
+PCETRIM12M159SFRBDAL__Percentile,PCETRIM12M159SFRBDAL,Inflation,Percentile,state,True,1,M,level,"rank of State among the previous 10 years of States, 0-100",state,selected as state: highest development score (0.44) in its role
+PCETRIM12M159SFRBDAL__Jump,PCETRIM12M159SFRBDAL,Inflation,Jump,stress,True,1,M,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.04
+PCETRIM12M159SFRBDAL__StateAvg,PCETRIM12M159SFRBDAL,Inflation,StateAvg,state,False,1,M,level,average level over S,,not selected: score 0.43 below selected Percentile (0.44)
+PCETRIM12M159SFRBDAL__Z10,PCETRIM12M159SFRBDAL,Inflation,Z10,state,False,1,M,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.35 below selected Percentile (0.44)
+PCETRIM12M159SFRBDAL__Change1,PCETRIM12M159SFRBDAL,Inflation,Change1,dynamics,False,1,M,level,one-period change,,not selected: score 0.09 below selected Change12 (0.32)
+PCETRIM12M159SFRBDAL__Change12,PCETRIM12M159SFRBDAL,Inflation,Change12,dynamics,False,1,M,level,change over Y,dynamics,selected as dynamics: highest development score (0.32) in its role without redundancy
+PCETRIM12M159SFRBDAL__Spread,PCETRIM12M159SFRBDAL,Inflation,Spread,dynamics,False,1,M,level,average over S minus average over Y,,not selected: score 0.29 below selected Change12 (0.32)
+PCETRIM12M159SFRBDAL__Slope,PCETRIM12M159SFRBDAL,Inflation,Slope,dynamics,False,1,M,level,OLS-fitted change over H,,not selected: score 0.23 below selected Change12 (0.32)
+PCETRIM12M159SFRBDAL__DrawdownAvg,PCETRIM12M159SFRBDAL,Inflation,DrawdownAvg,stress,False,1,M,level,direction x (strongest S-average of the past Y - current S-average); the Sahm rule for unemployment,,not selected: correlation -0.93 with selected Change12
+MICH__State,MICH,Inflation,State,state,True,1,M,level,level,,not selected: score 0.26 below selected Percentile (0.31)
+MICH__Momentum,MICH,Inflation,Momentum,dynamics,True,1,M,level,change over S,,not selected: score 0.06 below selected Slope (0.11)
+MICH__Trend,MICH,Inflation,Trend,dynamics,True,1,M,level,change over H,,not selected: score 0.07 below selected Slope (0.11)
+MICH__Drawdown,MICH,Inflation,Drawdown,stress,True,1,M,level,"direction x (strongest State of the past year - State), >= 0",,not selected: score 0.03
+MICH__Percentile,MICH,Inflation,Percentile,state,True,1,M,level,"rank of State among the previous 10 years of States, 0-100",state,selected as state: highest development score (0.31) in its role
+MICH__Jump,MICH,Inflation,Jump,stress,True,1,M,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.03
+MICH__StateAvg,MICH,Inflation,StateAvg,state,False,1,M,level,average level over S,,not selected: score 0.31 below selected Percentile (0.31)
+MICH__Z10,MICH,Inflation,Z10,state,False,1,M,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.30 below selected Percentile (0.31)
+MICH__Change1,MICH,Inflation,Change1,dynamics,False,1,M,level,one-period change,,not selected: score 0.02 below selected Slope (0.11)
+MICH__Change12,MICH,Inflation,Change12,dynamics,False,1,M,level,change over Y,,not selected: score 0.11 below selected Slope (0.11)
+MICH__Spread,MICH,Inflation,Spread,dynamics,False,1,M,level,average over S minus average over Y,,not selected: score 0.09 below selected Slope (0.11)
+MICH__Slope,MICH,Inflation,Slope,dynamics,False,1,M,level,OLS-fitted change over H,dynamics,selected as dynamics: highest development score (0.11) in its role without redundancy
+MICH__DrawdownAvg,MICH,Inflation,DrawdownAvg,stress,False,1,M,level,direction x (strongest S-average of the past Y - current S-average); the Sahm rule for unemployment,,not selected: score 0.02
+PERMIT__State,PERMIT,Housing,State,state,True,1,M,growth,YoY % growth,,not selected: score 0.33 below selected Z10 (0.43)
+PERMIT__Momentum,PERMIT,Housing,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,,not selected: score 0.07 below selected Growth3 (0.26)
+PERMIT__Trend,PERMIT,Housing,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: score 0.03 below selected Growth3 (0.26)
+PERMIT__Drawdown,PERMIT,Housing,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: score 0.03
+PERMIT__Percentile,PERMIT,Housing,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.33 below selected Z10 (0.43)
+PERMIT__Jump,PERMIT,Housing,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.03
+PERMIT__StateAvg,PERMIT,Housing,StateAvg,state,False,1,M,growth,average of YoY growth over S,,not selected: score 0.39 below selected Z10 (0.43)
+PERMIT__Z10,PERMIT,Housing,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",state,selected as state: highest development score (0.43) in its role
+PERMIT__Change1,PERMIT,Housing,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: score 0.20 below selected Growth3 (0.26)
+PERMIT__Growth3,PERMIT,Housing,Growth3,dynamics,False,1,M,growth,annualized growth over S,dynamics,selected as dynamics: highest development score (0.26) in its role without redundancy
+PERMIT__Growth6,PERMIT,Housing,Growth6,dynamics,False,1,M,growth,annualized growth over H,,not selected: score 0.22 below selected Growth3 (0.26)
+PERMIT__Accel,PERMIT,Housing,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: score 0.02 below selected Growth3 (0.26)
+PERMIT__Slope,PERMIT,Housing,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: score 0.02 below selected Growth3 (0.26)
+HOUST__State,HOUST,Housing,State,state,True,1,M,growth,YoY % growth,,not selected: score 0.46 below selected StateAvg (0.52)
+HOUST__Momentum,HOUST,Housing,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,,not selected: score 0.05 below selected Growth6 (0.43)
+HOUST__Trend,HOUST,Housing,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: score 0.03 below selected Growth6 (0.43)
+HOUST__Drawdown,HOUST,Housing,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: score 0.03
+HOUST__Percentile,HOUST,Housing,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.29 below selected StateAvg (0.52)
+HOUST__Jump,HOUST,Housing,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.02
+HOUST__StateAvg,HOUST,Housing,StateAvg,state,False,1,M,growth,average of YoY growth over S,state,selected as state: highest development score (0.52) in its role
+HOUST__Z10,HOUST,Housing,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.35 below selected StateAvg (0.52)
+HOUST__Change1,HOUST,Housing,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: score 0.15 below selected Growth6 (0.43)
+HOUST__Growth3,HOUST,Housing,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: score 0.24 below selected Growth6 (0.43)
+HOUST__Growth6,HOUST,Housing,Growth6,dynamics,False,1,M,growth,annualized growth over H,dynamics,selected as dynamics: highest development score (0.43) in its role without redundancy
+HOUST__Accel,HOUST,Housing,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: score 0.05 below selected Growth6 (0.43)
+HOUST__Slope,HOUST,Housing,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: score 0.03 below selected Growth6 (0.43)
+HSN1F__State,HSN1F,Housing,State,state,True,1,M,growth,YoY % growth,,not selected: score 0.22 below selected StateAvg (0.24)
+HSN1F__Momentum,HSN1F,Housing,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,,not selected: score 0.04 below selected Growth6 (0.19)
+HSN1F__Trend,HSN1F,Housing,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: score 0.07 below selected Growth6 (0.19)
+HSN1F__Drawdown,HSN1F,Housing,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: score 0.14
+HSN1F__Percentile,HSN1F,Housing,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.20 below selected StateAvg (0.24)
+HSN1F__Jump,HSN1F,Housing,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.03
+HSN1F__StateAvg,HSN1F,Housing,StateAvg,state,False,1,M,growth,average of YoY growth over S,state,selected as state: highest development score (0.24) in its role
+HSN1F__Z10,HSN1F,Housing,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.20 below selected StateAvg (0.24)
+HSN1F__Change1,HSN1F,Housing,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: score 0.08 below selected Growth6 (0.19)
+HSN1F__Growth3,HSN1F,Housing,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: score 0.13 below selected Growth6 (0.19)
+HSN1F__Growth6,HSN1F,Housing,Growth6,dynamics,False,1,M,growth,annualized growth over H,dynamics,selected as dynamics: highest development score (0.19) in its role without redundancy
+HSN1F__Accel,HSN1F,Housing,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: score 0.05 below selected Growth6 (0.19)
+HSN1F__Slope,HSN1F,Housing,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: score 0.05 below selected Growth6 (0.19)
+MSACSR__State,MSACSR,Housing,State,state,True,-1,M,level,level,state,default: 20 development months < 60
+MSACSR__Momentum,MSACSR,Housing,Momentum,dynamics,True,-1,M,level,change over S,dynamics,default: 20 development months < 60
+MSACSR__Trend,MSACSR,Housing,Trend,dynamics,True,-1,M,level,change over H,,not selected: default: 20 development months < 60
+MSACSR__Drawdown,MSACSR,Housing,Drawdown,stress,True,-1,M,level,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 20 development months < 60
+MSACSR__Percentile,MSACSR,Housing,Percentile,state,True,-1,M,level,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 20 development months < 60
+MSACSR__Jump,MSACSR,Housing,Jump,stress,True,-1,M,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 20 development months < 60
+MSACSR__StateAvg,MSACSR,Housing,StateAvg,state,False,-1,M,level,average level over S,,not selected: default: 20 development months < 60
+MSACSR__Z10,MSACSR,Housing,Z10,state,False,-1,M,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 20 development months < 60
+MSACSR__Change1,MSACSR,Housing,Change1,dynamics,False,-1,M,level,one-period change,,not selected: default: 20 development months < 60
+MSACSR__Change12,MSACSR,Housing,Change12,dynamics,False,-1,M,level,change over Y,,not selected: default: 20 development months < 60
+MSACSR__Spread,MSACSR,Housing,Spread,dynamics,False,-1,M,level,average over S minus average over Y,,not selected: default: 20 development months < 60
+MSACSR__Slope,MSACSR,Housing,Slope,dynamics,False,-1,M,level,OLS-fitted change over H,,not selected: default: 20 development months < 60
+MSACSR__DrawdownAvg,MSACSR,Housing,DrawdownAvg,stress,False,-1,M,level,direction x (strongest S-average of the past Y - current S-average); the Sahm rule for unemployment,,not selected: default: 20 development months < 60
+CSUSHPISA__State,CSUSHPISA,Housing,State,state,True,1,M,growth,YoY % growth,state,default: 0 development months < 60
+CSUSHPISA__Momentum,CSUSHPISA,Housing,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,dynamics,default: 0 development months < 60
+CSUSHPISA__Trend,CSUSHPISA,Housing,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: default: 0 development months < 60
+CSUSHPISA__Drawdown,CSUSHPISA,Housing,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 0 development months < 60
+CSUSHPISA__Percentile,CSUSHPISA,Housing,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 0 development months < 60
+CSUSHPISA__Jump,CSUSHPISA,Housing,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 0 development months < 60
+CSUSHPISA__StateAvg,CSUSHPISA,Housing,StateAvg,state,False,1,M,growth,average of YoY growth over S,,not selected: default: 0 development months < 60
+CSUSHPISA__Z10,CSUSHPISA,Housing,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 0 development months < 60
+CSUSHPISA__Change1,CSUSHPISA,Housing,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: default: 0 development months < 60
+CSUSHPISA__Growth3,CSUSHPISA,Housing,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: default: 0 development months < 60
+CSUSHPISA__Growth6,CSUSHPISA,Housing,Growth6,dynamics,False,1,M,growth,annualized growth over H,,not selected: default: 0 development months < 60
+CSUSHPISA__Accel,CSUSHPISA,Housing,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: default: 0 development months < 60
+CSUSHPISA__Slope,CSUSHPISA,Housing,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: default: 0 development months < 60
+MORTGAGE30US__State,MORTGAGE30US,Housing,State,state,True,-1,W,level,level,state,default: 31 development months < 60
+MORTGAGE30US__Momentum,MORTGAGE30US,Housing,Momentum,dynamics,True,-1,W,level,change over S,dynamics,default: 31 development months < 60
+MORTGAGE30US__Trend,MORTGAGE30US,Housing,Trend,dynamics,True,-1,W,level,change over H,,not selected: default: 31 development months < 60
+MORTGAGE30US__Drawdown,MORTGAGE30US,Housing,Drawdown,stress,True,-1,W,level,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 31 development months < 60
+MORTGAGE30US__Percentile,MORTGAGE30US,Housing,Percentile,state,True,-1,W,level,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 31 development months < 60
+MORTGAGE30US__Jump,MORTGAGE30US,Housing,Jump,stress,True,-1,W,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 31 development months < 60
+MORTGAGE30US__StateAvg,MORTGAGE30US,Housing,StateAvg,state,False,-1,W,level,average level over S,,not selected: default: 31 development months < 60
+MORTGAGE30US__Z10,MORTGAGE30US,Housing,Z10,state,False,-1,W,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 31 development months < 60
+MORTGAGE30US__Change12,MORTGAGE30US,Housing,Change12,dynamics,False,-1,W,level,change over Y,,not selected: default: 31 development months < 60
+MORTGAGE30US__Spread,MORTGAGE30US,Housing,Spread,dynamics,False,-1,W,level,average over S minus average over Y,,not selected: default: 31 development months < 60
+MORTGAGE30US__Slope,MORTGAGE30US,Housing,Slope,dynamics,False,-1,W,level,OLS-fitted change over H,,not selected: default: 31 development months < 60
+MORTGAGE30US__DrawdownAvg,MORTGAGE30US,Housing,DrawdownAvg,stress,False,-1,W,level,direction x (strongest S-average of the past Y - current S-average); the Sahm rule for unemployment,,not selected: default: 31 development months < 60
+TOTLL__State,TOTLL,Credit,State,state,True,1,W,growth,YoY % growth,state,selected as state: highest development score (0.21) in its role
+TOTLL__Momentum,TOTLL,Credit,Momentum,dynamics,True,1,W,growth,annualized growth over S minus YoY,,not selected: score 0.28 below selected Accel (0.33)
+TOTLL__Trend,TOTLL,Credit,Trend,dynamics,True,1,W,growth,YoY growth minus YoY growth H earlier,,not selected: score 0.31 below selected Accel (0.33)
+TOTLL__Drawdown,TOTLL,Credit,Drawdown,stress,True,1,W,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: score 0.37
+TOTLL__Percentile,TOTLL,Credit,Percentile,state,True,1,W,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.17 below selected State (0.21)
+TOTLL__Jump,TOTLL,Credit,Jump,stress,True,1,W,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.27
+TOTLL__StateAvg,TOTLL,Credit,StateAvg,state,False,1,W,growth,average of YoY growth over S,,not selected: score 0.20 below selected State (0.21)
+TOTLL__Z10,TOTLL,Credit,Z10,state,False,1,W,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.17 below selected State (0.21)
+TOTLL__Growth3,TOTLL,Credit,Growth3,dynamics,False,1,W,growth,annualized growth over S,,not selected: score 0.19 below selected Accel (0.33)
+TOTLL__Growth6,TOTLL,Credit,Growth6,dynamics,False,1,W,growth,annualized growth over H,,not selected: score 0.17 below selected Accel (0.33)
+TOTLL__Accel,TOTLL,Credit,Accel,dynamics,False,1,W,growth,YoY growth minus YoY growth S earlier,dynamics,selected as dynamics: highest development score (0.33) in its role without redundancy
+TOTLL__Slope,TOTLL,Credit,Slope,dynamics,False,1,W,growth,OLS-fitted change of YoY growth over H,,not selected: score 0.30 below selected Accel (0.33)
+BUSLOANS__State,BUSLOANS,Credit,State,state,True,1,M,growth,YoY % growth,,not selected: score 0.13 below selected StateAvg (0.16)
+BUSLOANS__Momentum,BUSLOANS,Credit,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,,not selected: score 0.36 below selected Accel (0.38)
+BUSLOANS__Trend,BUSLOANS,Credit,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: score 0.29 below selected Accel (0.38)
+BUSLOANS__Drawdown,BUSLOANS,Credit,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: score 0.29
+BUSLOANS__Percentile,BUSLOANS,Credit,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.13 below selected StateAvg (0.16)
+BUSLOANS__Jump,BUSLOANS,Credit,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.32
+BUSLOANS__StateAvg,BUSLOANS,Credit,StateAvg,state,False,1,M,growth,average of YoY growth over S,state,selected as state: highest development score (0.16) in its role
+BUSLOANS__Z10,BUSLOANS,Credit,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.12 below selected StateAvg (0.16)
+BUSLOANS__Change1,BUSLOANS,Credit,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: score 0.13 below selected Accel (0.38)
+BUSLOANS__Growth3,BUSLOANS,Credit,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: score 0.12 below selected Accel (0.38)
+BUSLOANS__Growth6,BUSLOANS,Credit,Growth6,dynamics,False,1,M,growth,annualized growth over H,,not selected: score 0.10 below selected Accel (0.38)
+BUSLOANS__Accel,BUSLOANS,Credit,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,dynamics,selected as dynamics: highest development score (0.38) in its role without redundancy
+BUSLOANS__Slope,BUSLOANS,Credit,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: score 0.29 below selected Accel (0.38)
+DRTSCILM__State,DRTSCILM,Credit,State,state,True,-1,Q,level,level,state,default: 33 development months < 60
+DRTSCILM__Momentum,DRTSCILM,Credit,Momentum,dynamics,True,-1,Q,level,change over S,dynamics,default: 33 development months < 60
+DRTSCILM__Trend,DRTSCILM,Credit,Trend,dynamics,True,-1,Q,level,change over H,,not selected: default: 33 development months < 60
+DRTSCILM__Drawdown,DRTSCILM,Credit,Drawdown,stress,True,-1,Q,level,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 33 development months < 60
+DRTSCILM__Percentile,DRTSCILM,Credit,Percentile,state,True,-1,Q,level,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 33 development months < 60
+DRTSCILM__Jump,DRTSCILM,Credit,Jump,stress,True,-1,Q,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 33 development months < 60
+DRTSCILM__Z10,DRTSCILM,Credit,Z10,state,False,-1,Q,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 33 development months < 60
+DRTSCILM__Change1,DRTSCILM,Credit,Change1,dynamics,False,-1,Q,level,one-period change,,not selected: default: 33 development months < 60
+DRTSCILM__Change12,DRTSCILM,Credit,Change12,dynamics,False,-1,Q,level,change over Y,,not selected: default: 33 development months < 60
+DRTSCILM__Slope,DRTSCILM,Credit,Slope,dynamics,False,-1,Q,level,OLS-fitted change over H,,not selected: default: 33 development months < 60
+DRSDCILM__State,DRSDCILM,Credit,State,state,True,1,Q,level,level,state,default: 33 development months < 60
+DRSDCILM__Momentum,DRSDCILM,Credit,Momentum,dynamics,True,1,Q,level,change over S,dynamics,default: 33 development months < 60
+DRSDCILM__Trend,DRSDCILM,Credit,Trend,dynamics,True,1,Q,level,change over H,,not selected: default: 33 development months < 60
+DRSDCILM__Drawdown,DRSDCILM,Credit,Drawdown,stress,True,1,Q,level,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 33 development months < 60
+DRSDCILM__Percentile,DRSDCILM,Credit,Percentile,state,True,1,Q,level,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 33 development months < 60
+DRSDCILM__Jump,DRSDCILM,Credit,Jump,stress,True,1,Q,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 33 development months < 60
+DRSDCILM__Z10,DRSDCILM,Credit,Z10,state,False,1,Q,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 33 development months < 60
+DRSDCILM__Change1,DRSDCILM,Credit,Change1,dynamics,False,1,Q,level,one-period change,,not selected: default: 33 development months < 60
+DRSDCILM__Change12,DRSDCILM,Credit,Change12,dynamics,False,1,Q,level,change over Y,,not selected: default: 33 development months < 60
+DRSDCILM__Slope,DRSDCILM,Credit,Slope,dynamics,False,1,Q,level,OLS-fitted change over H,,not selected: default: 33 development months < 60
+TOTALSL__State,TOTALSL,Credit,State,state,True,1,M,growth,YoY % growth,,not selected: score 0.15 below selected StateAvg (0.19)
+TOTALSL__Momentum,TOTALSL,Credit,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,dynamics,selected as dynamics: highest development score (0.15) in its role without redundancy
+TOTALSL__Trend,TOTALSL,Credit,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: score 0.03 below selected Momentum (0.15)
+TOTALSL__Drawdown,TOTALSL,Credit,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: score 0.04
+TOTALSL__Percentile,TOTALSL,Credit,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.13 below selected StateAvg (0.19)
+TOTALSL__Jump,TOTALSL,Credit,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.18
+TOTALSL__StateAvg,TOTALSL,Credit,StateAvg,state,False,1,M,growth,average of YoY growth over S,state,selected as state: highest development score (0.19) in its role
+TOTALSL__Z10,TOTALSL,Credit,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.08 below selected StateAvg (0.19)
+TOTALSL__Change1,TOTALSL,Credit,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: score 0.03 below selected Momentum (0.15)
+TOTALSL__Growth3,TOTALSL,Credit,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: score 0.07 below selected Momentum (0.15)
+TOTALSL__Growth6,TOTALSL,Credit,Growth6,dynamics,False,1,M,growth,annualized growth over H,,not selected: score 0.10 below selected Momentum (0.15)
+TOTALSL__Accel,TOTALSL,Credit,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: score 0.11 below selected Momentum (0.15)
+TOTALSL__Slope,TOTALSL,Credit,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: score 0.03 below selected Momentum (0.15)
+CLSACBW027SBOG__State,CLSACBW027SBOG,Credit,State,state,True,1,W,growth,YoY % growth,state,default: 5 development months < 60
+CLSACBW027SBOG__Momentum,CLSACBW027SBOG,Credit,Momentum,dynamics,True,1,W,growth,annualized growth over S minus YoY,dynamics,default: 5 development months < 60
+CLSACBW027SBOG__Trend,CLSACBW027SBOG,Credit,Trend,dynamics,True,1,W,growth,YoY growth minus YoY growth H earlier,,not selected: default: 5 development months < 60
+CLSACBW027SBOG__Drawdown,CLSACBW027SBOG,Credit,Drawdown,stress,True,1,W,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 5 development months < 60
+CLSACBW027SBOG__Percentile,CLSACBW027SBOG,Credit,Percentile,state,True,1,W,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 5 development months < 60
+CLSACBW027SBOG__Jump,CLSACBW027SBOG,Credit,Jump,stress,True,1,W,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 5 development months < 60
+CLSACBW027SBOG__StateAvg,CLSACBW027SBOG,Credit,StateAvg,state,False,1,W,growth,average of YoY growth over S,,not selected: default: 5 development months < 60
+CLSACBW027SBOG__Z10,CLSACBW027SBOG,Credit,Z10,state,False,1,W,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 5 development months < 60
+CLSACBW027SBOG__Growth3,CLSACBW027SBOG,Credit,Growth3,dynamics,False,1,W,growth,annualized growth over S,,not selected: default: 5 development months < 60
+CLSACBW027SBOG__Growth6,CLSACBW027SBOG,Credit,Growth6,dynamics,False,1,W,growth,annualized growth over H,,not selected: default: 5 development months < 60
+CLSACBW027SBOG__Accel,CLSACBW027SBOG,Credit,Accel,dynamics,False,1,W,growth,YoY growth minus YoY growth S earlier,,not selected: default: 5 development months < 60
+CLSACBW027SBOG__Slope,CLSACBW027SBOG,Credit,Slope,dynamics,False,1,W,growth,OLS-fitted change of YoY growth over H,,not selected: default: 5 development months < 60
+REALLN__State,REALLN,Credit,State,state,True,1,M,growth,YoY % growth,,not selected: score 0.07 below selected Percentile (0.18)
+REALLN__Momentum,REALLN,Credit,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,,not selected: score 0.15 below selected Trend (0.38)
+REALLN__Trend,REALLN,Credit,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,dynamics,selected as dynamics: highest development score (0.38) in its role without redundancy
+REALLN__Drawdown,REALLN,Credit,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: correlation -0.82 with selected Trend
+REALLN__Percentile,REALLN,Credit,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",state,selected as state: highest development score (0.18) in its role
+REALLN__Jump,REALLN,Credit,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.23
+REALLN__StateAvg,REALLN,Credit,StateAvg,state,False,1,M,growth,average of YoY growth over S,,not selected: score 0.05 below selected Percentile (0.18)
+REALLN__Z10,REALLN,Credit,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.16 below selected Percentile (0.18)
+REALLN__Change1,REALLN,Credit,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: score 0.15 below selected Trend (0.38)
+REALLN__Growth3,REALLN,Credit,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: score 0.14 below selected Trend (0.38)
+REALLN__Growth6,REALLN,Credit,Growth6,dynamics,False,1,M,growth,annualized growth over H,,not selected: score 0.11 below selected Trend (0.38)
+REALLN__Accel,REALLN,Credit,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: score 0.17 below selected Trend (0.38)
+REALLN__Slope,REALLN,Credit,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: score 0.30 below selected Trend (0.38)
+DRCCLACBS__State,DRCCLACBS,Credit,State,state,True,-1,Q,level,level,state,default: 20 development months < 60
+DRCCLACBS__Momentum,DRCCLACBS,Credit,Momentum,dynamics,True,-1,Q,level,change over S,dynamics,default: 20 development months < 60
+DRCCLACBS__Trend,DRCCLACBS,Credit,Trend,dynamics,True,-1,Q,level,change over H,,not selected: default: 20 development months < 60
+DRCCLACBS__Drawdown,DRCCLACBS,Credit,Drawdown,stress,True,-1,Q,level,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 20 development months < 60
+DRCCLACBS__Percentile,DRCCLACBS,Credit,Percentile,state,True,-1,Q,level,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 20 development months < 60
+DRCCLACBS__Jump,DRCCLACBS,Credit,Jump,stress,True,-1,Q,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 20 development months < 60
+DRCCLACBS__Z10,DRCCLACBS,Credit,Z10,state,False,-1,Q,level,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 20 development months < 60
+DRCCLACBS__Change1,DRCCLACBS,Credit,Change1,dynamics,False,-1,Q,level,one-period change,,not selected: default: 20 development months < 60
+DRCCLACBS__Change12,DRCCLACBS,Credit,Change12,dynamics,False,-1,Q,level,change over Y,,not selected: default: 20 development months < 60
+DRCCLACBS__Slope,DRCCLACBS,Credit,Slope,dynamics,False,-1,Q,level,OLS-fitted change over H,,not selected: default: 20 development months < 60
+M2SL__State,M2SL,PolicyLiquidity,State,state,True,1,M,growth,YoY % growth,state,selected as state: highest development score (0.31) in its role
+M2SL__Momentum,M2SL,PolicyLiquidity,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,,not selected: score 0.08 below selected Trend (0.24)
+M2SL__Trend,M2SL,PolicyLiquidity,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,dynamics,selected as dynamics: highest development score (0.24) in its role without redundancy
+M2SL__Drawdown,M2SL,PolicyLiquidity,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: score 0.26
+M2SL__Percentile,M2SL,PolicyLiquidity,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.07 below selected State (0.31)
+M2SL__Jump,M2SL,PolicyLiquidity,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.07
+M2SL__StateAvg,M2SL,PolicyLiquidity,StateAvg,state,False,1,M,growth,average of YoY growth over S,,not selected: score 0.31 below selected State (0.31)
+M2SL__Z10,M2SL,PolicyLiquidity,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.05 below selected State (0.31)
+M2SL__Change1,M2SL,PolicyLiquidity,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: score 0.14 below selected Trend (0.24)
+M2SL__Growth3,M2SL,PolicyLiquidity,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: score 0.15 below selected Trend (0.24)
+M2SL__Growth6,M2SL,PolicyLiquidity,Growth6,dynamics,False,1,M,growth,annualized growth over H,,not selected: score 0.19 below selected Trend (0.24)
+M2SL__Accel,M2SL,PolicyLiquidity,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: score 0.14 below selected Trend (0.24)
+M2SL__Slope,M2SL,PolicyLiquidity,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: score 0.22 below selected Trend (0.24)
+DPSACBW027SBOG__State,DPSACBW027SBOG,PolicyLiquidity,State,state,True,1,W,growth,YoY % growth,state,default: 5 development months < 60
+DPSACBW027SBOG__Momentum,DPSACBW027SBOG,PolicyLiquidity,Momentum,dynamics,True,1,W,growth,annualized growth over S minus YoY,dynamics,default: 5 development months < 60
+DPSACBW027SBOG__Trend,DPSACBW027SBOG,PolicyLiquidity,Trend,dynamics,True,1,W,growth,YoY growth minus YoY growth H earlier,,not selected: default: 5 development months < 60
+DPSACBW027SBOG__Drawdown,DPSACBW027SBOG,PolicyLiquidity,Drawdown,stress,True,1,W,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 5 development months < 60
+DPSACBW027SBOG__Percentile,DPSACBW027SBOG,PolicyLiquidity,Percentile,state,True,1,W,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 5 development months < 60
+DPSACBW027SBOG__Jump,DPSACBW027SBOG,PolicyLiquidity,Jump,stress,True,1,W,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 5 development months < 60
+DPSACBW027SBOG__StateAvg,DPSACBW027SBOG,PolicyLiquidity,StateAvg,state,False,1,W,growth,average of YoY growth over S,,not selected: default: 5 development months < 60
+DPSACBW027SBOG__Z10,DPSACBW027SBOG,PolicyLiquidity,Z10,state,False,1,W,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 5 development months < 60
+DPSACBW027SBOG__Growth3,DPSACBW027SBOG,PolicyLiquidity,Growth3,dynamics,False,1,W,growth,annualized growth over S,,not selected: default: 5 development months < 60
+DPSACBW027SBOG__Growth6,DPSACBW027SBOG,PolicyLiquidity,Growth6,dynamics,False,1,W,growth,annualized growth over H,,not selected: default: 5 development months < 60
+DPSACBW027SBOG__Accel,DPSACBW027SBOG,PolicyLiquidity,Accel,dynamics,False,1,W,growth,YoY growth minus YoY growth S earlier,,not selected: default: 5 development months < 60
+DPSACBW027SBOG__Slope,DPSACBW027SBOG,PolicyLiquidity,Slope,dynamics,False,1,W,growth,OLS-fitted change of YoY growth over H,,not selected: default: 5 development months < 60
+WALCL__State,WALCL,PolicyLiquidity,State,state,True,1,W,growth_yoy,YoY % growth (not seasonally adjusted),state,default: 18 development months < 60
+WALCL__Momentum,WALCL,PolicyLiquidity,Momentum,dynamics,True,1,W,growth_yoy,YoY growth minus YoY growth S earlier,dynamics,default: 18 development months < 60
+WALCL__Trend,WALCL,PolicyLiquidity,Trend,dynamics,True,1,W,growth_yoy,YoY growth minus YoY growth H earlier,,not selected: default: 18 development months < 60
+WALCL__Drawdown,WALCL,PolicyLiquidity,Drawdown,stress,True,1,W,growth_yoy,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 18 development months < 60
+WALCL__Percentile,WALCL,PolicyLiquidity,Percentile,state,True,1,W,growth_yoy,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 18 development months < 60
+WALCL__Jump,WALCL,PolicyLiquidity,Jump,stress,True,1,W,growth_yoy,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 18 development months < 60
+WALCL__StateAvg,WALCL,PolicyLiquidity,StateAvg,state,False,1,W,growth_yoy,average of YoY growth over S,,not selected: default: 18 development months < 60
+WALCL__Z10,WALCL,PolicyLiquidity,Z10,state,False,1,W,growth_yoy,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 18 development months < 60
+WALCL__Slope,WALCL,PolicyLiquidity,Slope,dynamics,False,1,W,growth_yoy,OLS-fitted change of YoY growth over H,,not selected: default: 18 development months < 60
+DFF__State,DFF,PolicyLiquidity,State,state,True,-1,D,level,level,,not selected: score 0.14 below selected Z10 (0.20)
+DFF__Momentum,DFF,PolicyLiquidity,Momentum,dynamics,True,-1,D,level,change over S,,not selected: score 0.42 below selected Spread (0.64)
+DFF__Trend,DFF,PolicyLiquidity,Trend,dynamics,True,-1,D,level,change over H,,not selected: score 0.58 below selected Spread (0.64)
+DFF__Drawdown,DFF,PolicyLiquidity,Drawdown,stress,True,-1,D,level,"direction x (strongest State of the past year - State), >= 0",,not selected: score 0.12
+DFF__Percentile,DFF,PolicyLiquidity,Percentile,state,True,-1,D,level,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.13 below selected Z10 (0.20)
+DFF__Jump,DFF,PolicyLiquidity,Jump,stress,True,-1,D,level,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.01
+DFF__StateAvg,DFF,PolicyLiquidity,StateAvg,state,False,-1,D,level,average level over S,,not selected: score 0.14 below selected Z10 (0.20)
+DFF__Z10,DFF,PolicyLiquidity,Z10,state,False,-1,D,level,"State minus its mean over the previous 10 years, in standard deviations",state,selected as state: highest development score (0.20) in its role
+DFF__Change12,DFF,PolicyLiquidity,Change12,dynamics,False,-1,D,level,change over Y,,not selected: score 0.52 below selected Spread (0.64)
+DFF__Spread,DFF,PolicyLiquidity,Spread,dynamics,False,-1,D,level,average over S minus average over Y,dynamics,selected as dynamics: highest development score (0.64) in its role without redundancy
+DFF__Slope,DFF,PolicyLiquidity,Slope,dynamics,False,-1,D,level,OLS-fitted change over H,,not selected: score 0.60 below selected Spread (0.64)
+DFF__DrawdownAvg,DFF,PolicyLiquidity,DrawdownAvg,stress,False,-1,D,level,direction x (strongest S-average of the past Y - current S-average); the Sahm rule for unemployment,,not selected: score 0.36
+WRESBAL__State,WRESBAL,PolicyLiquidity,State,state,True,1,W,growth_yoy,YoY % growth (not seasonally adjusted),,not selected: score 0.24 below selected StateAvg (0.40)
+WRESBAL__Momentum,WRESBAL,PolicyLiquidity,Momentum,dynamics,True,1,W,growth_yoy,YoY growth minus YoY growth S earlier,,not selected: score 0.07 below selected Trend (0.39)
+WRESBAL__Trend,WRESBAL,PolicyLiquidity,Trend,dynamics,True,1,W,growth_yoy,YoY growth minus YoY growth H earlier,dynamics,selected as dynamics: highest development score (0.39) in its role without redundancy
+WRESBAL__Drawdown,WRESBAL,PolicyLiquidity,Drawdown,stress,True,1,W,growth_yoy,"direction x (strongest State of the past year - State), >= 0",,not selected: score 0.37
+WRESBAL__Percentile,WRESBAL,PolicyLiquidity,Percentile,state,True,1,W,growth_yoy,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.20 below selected StateAvg (0.40)
+WRESBAL__Jump,WRESBAL,PolicyLiquidity,Jump,stress,True,1,W,growth_yoy,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.04
+WRESBAL__StateAvg,WRESBAL,PolicyLiquidity,StateAvg,state,False,1,W,growth_yoy,average of YoY growth over S,state,selected as state: highest development score (0.40) in its role
+WRESBAL__Z10,WRESBAL,PolicyLiquidity,Z10,state,False,1,W,growth_yoy,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.22 below selected StateAvg (0.40)
+WRESBAL__Slope,WRESBAL,PolicyLiquidity,Slope,dynamics,False,1,W,growth_yoy,OLS-fitted change of YoY growth over H,,not selected: score 0.31 below selected Trend (0.39)
+IPUTIL__State,IPUTIL,TransportEnergy,State,state,True,1,M,growth,YoY % growth,,not selected: score 0.07 below selected StateAvg (0.08)
+IPUTIL__Momentum,IPUTIL,TransportEnergy,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,,not selected: score 0.04 below selected Trend (0.04)
+IPUTIL__Trend,IPUTIL,TransportEnergy,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,dynamics,selected as dynamics: highest development score (0.04) in its role without redundancy
+IPUTIL__Drawdown,IPUTIL,TransportEnergy,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: score 0.02
+IPUTIL__Percentile,IPUTIL,TransportEnergy,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: score 0.05 below selected StateAvg (0.08)
+IPUTIL__Jump,IPUTIL,TransportEnergy,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: score 0.06
+IPUTIL__StateAvg,IPUTIL,TransportEnergy,StateAvg,state,False,1,M,growth,average of YoY growth over S,state,selected as state: highest development score (0.08) in its role
+IPUTIL__Z10,IPUTIL,TransportEnergy,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: score 0.05 below selected StateAvg (0.08)
+IPUTIL__Change1,IPUTIL,TransportEnergy,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: score 0.03 below selected Trend (0.04)
+IPUTIL__Growth3,IPUTIL,TransportEnergy,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: score 0.03 below selected Trend (0.04)
+IPUTIL__Growth6,IPUTIL,TransportEnergy,Growth6,dynamics,False,1,M,growth,annualized growth over H,,not selected: score 0.01 below selected Trend (0.04)
+IPUTIL__Accel,IPUTIL,TransportEnergy,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: score 0.03 below selected Trend (0.04)
+IPUTIL__Slope,IPUTIL,TransportEnergy,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: score 0.04 below selected Trend (0.04)
+TSIFRGHT__State,TSIFRGHT,TransportEnergy,State,state,True,1,M,growth,YoY % growth,state,default: 0 development months < 60
+TSIFRGHT__Momentum,TSIFRGHT,TransportEnergy,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,dynamics,default: 0 development months < 60
+TSIFRGHT__Trend,TSIFRGHT,TransportEnergy,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: default: 0 development months < 60
+TSIFRGHT__Drawdown,TSIFRGHT,TransportEnergy,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 0 development months < 60
+TSIFRGHT__Percentile,TSIFRGHT,TransportEnergy,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 0 development months < 60
+TSIFRGHT__Jump,TSIFRGHT,TransportEnergy,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 0 development months < 60
+TSIFRGHT__StateAvg,TSIFRGHT,TransportEnergy,StateAvg,state,False,1,M,growth,average of YoY growth over S,,not selected: default: 0 development months < 60
+TSIFRGHT__Z10,TSIFRGHT,TransportEnergy,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 0 development months < 60
+TSIFRGHT__Change1,TSIFRGHT,TransportEnergy,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: default: 0 development months < 60
+TSIFRGHT__Growth3,TSIFRGHT,TransportEnergy,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: default: 0 development months < 60
+TSIFRGHT__Growth6,TSIFRGHT,TransportEnergy,Growth6,dynamics,False,1,M,growth,annualized growth over H,,not selected: default: 0 development months < 60
+TSIFRGHT__Accel,TSIFRGHT,TransportEnergy,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: default: 0 development months < 60
+TSIFRGHT__Slope,TSIFRGHT,TransportEnergy,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: default: 0 development months < 60
+RAILFRTCARLOADSD11__State,RAILFRTCARLOADSD11,TransportEnergy,State,state,True,1,M,growth,YoY % growth,state,default: 0 development months < 60
+RAILFRTCARLOADSD11__Momentum,RAILFRTCARLOADSD11,TransportEnergy,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,dynamics,default: 0 development months < 60
+RAILFRTCARLOADSD11__Trend,RAILFRTCARLOADSD11,TransportEnergy,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: default: 0 development months < 60
+RAILFRTCARLOADSD11__Drawdown,RAILFRTCARLOADSD11,TransportEnergy,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 0 development months < 60
+RAILFRTCARLOADSD11__Percentile,RAILFRTCARLOADSD11,TransportEnergy,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 0 development months < 60
+RAILFRTCARLOADSD11__Jump,RAILFRTCARLOADSD11,TransportEnergy,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 0 development months < 60
+RAILFRTCARLOADSD11__StateAvg,RAILFRTCARLOADSD11,TransportEnergy,StateAvg,state,False,1,M,growth,average of YoY growth over S,,not selected: default: 0 development months < 60
+RAILFRTCARLOADSD11__Z10,RAILFRTCARLOADSD11,TransportEnergy,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 0 development months < 60
+RAILFRTCARLOADSD11__Change1,RAILFRTCARLOADSD11,TransportEnergy,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: default: 0 development months < 60
+RAILFRTCARLOADSD11__Growth3,RAILFRTCARLOADSD11,TransportEnergy,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: default: 0 development months < 60
+RAILFRTCARLOADSD11__Growth6,RAILFRTCARLOADSD11,TransportEnergy,Growth6,dynamics,False,1,M,growth,annualized growth over H,,not selected: default: 0 development months < 60
+RAILFRTCARLOADSD11__Accel,RAILFRTCARLOADSD11,TransportEnergy,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: default: 0 development months < 60
+RAILFRTCARLOADSD11__Slope,RAILFRTCARLOADSD11,TransportEnergy,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: default: 0 development months < 60
+TRFVOLUSM227SFWA__State,TRFVOLUSM227SFWA,TransportEnergy,State,state,True,1,M,growth,YoY % growth,state,default: 0 development months < 60
+TRFVOLUSM227SFWA__Momentum,TRFVOLUSM227SFWA,TransportEnergy,Momentum,dynamics,True,1,M,growth,annualized growth over S minus YoY,dynamics,default: 0 development months < 60
+TRFVOLUSM227SFWA__Trend,TRFVOLUSM227SFWA,TransportEnergy,Trend,dynamics,True,1,M,growth,YoY growth minus YoY growth H earlier,,not selected: default: 0 development months < 60
+TRFVOLUSM227SFWA__Drawdown,TRFVOLUSM227SFWA,TransportEnergy,Drawdown,stress,True,1,M,growth,"direction x (strongest State of the past year - State), >= 0",,not selected: default: 0 development months < 60
+TRFVOLUSM227SFWA__Percentile,TRFVOLUSM227SFWA,TransportEnergy,Percentile,state,True,1,M,growth,"rank of State among the previous 10 years of States, 0-100",,not selected: default: 0 development months < 60
+TRFVOLUSM227SFWA__Jump,TRFVOLUSM227SFWA,TransportEnergy,Jump,stress,True,1,M,growth,change of State at a new period / (1.4826 x median absolute change of the previous 36 releases),,not selected: default: 0 development months < 60
+TRFVOLUSM227SFWA__StateAvg,TRFVOLUSM227SFWA,TransportEnergy,StateAvg,state,False,1,M,growth,average of YoY growth over S,,not selected: default: 0 development months < 60
+TRFVOLUSM227SFWA__Z10,TRFVOLUSM227SFWA,TransportEnergy,Z10,state,False,1,M,growth,"State minus its mean over the previous 10 years, in standard deviations",,not selected: default: 0 development months < 60
+TRFVOLUSM227SFWA__Change1,TRFVOLUSM227SFWA,TransportEnergy,Change1,dynamics,False,1,M,growth,annualized one-period growth,,not selected: default: 0 development months < 60
+TRFVOLUSM227SFWA__Growth3,TRFVOLUSM227SFWA,TransportEnergy,Growth3,dynamics,False,1,M,growth,annualized growth over S,,not selected: default: 0 development months < 60
+TRFVOLUSM227SFWA__Growth6,TRFVOLUSM227SFWA,TransportEnergy,Growth6,dynamics,False,1,M,growth,annualized growth over H,,not selected: default: 0 development months < 60
+TRFVOLUSM227SFWA__Accel,TRFVOLUSM227SFWA,TransportEnergy,Accel,dynamics,False,1,M,growth,YoY growth minus YoY growth S earlier,,not selected: default: 0 development months < 60
+TRFVOLUSM227SFWA__Slope,TRFVOLUSM227SFWA,TransportEnergy,Slope,dynamics,False,1,M,growth,OLS-fitted change of YoY growth over H,,not selected: default: 0 development months < 60
+Activity__Breadth,Activity,Activity,Breadth,stress,True,1,,,% of the block's indicators whose direction-adjusted Trend is positive,,
+Labor__Breadth,Labor,Labor,Breadth,stress,True,1,,,% of the block's indicators whose direction-adjusted Trend is positive,,
+Inflation__Breadth,Inflation,Inflation,Breadth,stress,True,1,,,% of the block's indicators whose direction-adjusted Trend is positive,,
+Housing__Breadth,Housing,Housing,Breadth,stress,True,1,,,% of the block's indicators whose direction-adjusted Trend is positive,,
+Credit__Breadth,Credit,Credit,Breadth,stress,True,1,,,% of the block's indicators whose direction-adjusted Trend is positive,,
+PolicyLiquidity__Breadth,PolicyLiquidity,PolicyLiquidity,Breadth,stress,True,1,,,% of the block's indicators whose direction-adjusted Trend is positive,,
+TransportEnergy__Breadth,TransportEnergy,TransportEnergy,Breadth,stress,True,1,,,% of the block's indicators whose direction-adjusted Trend is positive,,

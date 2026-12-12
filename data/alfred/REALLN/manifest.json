@@ -1,0 +1,15 @@
+{
+  "Series": "REALLN",
+  "Title": "Real Estate Loans, All Commercial Banks (REALLN)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=REALLN",
+  "Source": "Board of Governors of the Federal Reserve System (US)",
+  "Units": "Billions of U.S. Dollars",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 1517,
+  "Files": [
+    "vintages_00.zip",
+    "vintages_01.zip"
+  ]
+}

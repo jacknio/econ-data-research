@@ -1,0 +1,20 @@
+{
+  "Series": "CPIAUCSL",
+  "Title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average (CPIAUCSL)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=CPIAUCSL",
+  "Source": "U.S. Bureau of Labor Statistics",
+  "Units": "Index 1982-1984=100",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "ArchiveFirstObservation": "1947-01-01",
+  "ArchiveLastObservation": "2026-11-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 462,
+  "ArchiveRows": 2091,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "d38401aa83ffcb3fadcbabde67cddff7f6186e42aaf17c448421734dc230359b"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "Series": "JTSJOR",
+  "Title": "Job Openings: Total Nonfarm (JTSJOR)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=JTSJOR",
+  "Source": "U.S. Bureau of Labor Statistics",
+  "Units": "Rate",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "ArchiveFirstObservation": "2000-12-01",
+  "ArchiveLastObservation": "2026-10-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 196,
+  "ArchiveRows": 1115,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "c9edcf0ac4bb44abea18ee56b2da4c0fdff493d19c3f57b8f56a37367ce1c3be"
+    }
+  ]
+}

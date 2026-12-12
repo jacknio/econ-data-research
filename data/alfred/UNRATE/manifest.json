@@ -1,0 +1,20 @@
+{
+  "Series": "UNRATE",
+  "Title": "Unemployment Rate (UNRATE)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=UNRATE",
+  "Source": "U.S. Bureau of Labor Statistics",
+  "Units": "Percent",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "ArchiveFirstObservation": "1948-01-01",
+  "ArchiveLastObservation": "2026-11-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 444,
+  "ArchiveRows": 869,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "dca8edfea291f445d23e4a76af7b4f78016f42f36fe66d59ff654787e299dd11"
+    }
+  ]
+}

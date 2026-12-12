@@ -1,0 +1,14 @@
+{
+  "Series": "IPUTIL",
+  "Title": "Industrial Production: Utilities: Electric and Gas Utilities (NAICS = 2211,2) (IPUTIL)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=IPUTIL",
+  "Source": "Board of Governors of the Federal Reserve System (US)",
+  "Units": "Index 2022=100",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 244,
+  "Files": [
+    "vintages_00.zip"
+  ]
+}

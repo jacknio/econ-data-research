@@ -1,0 +1,14 @@
+{
+  "Series": "CLSACBW027SBOG",
+  "Title": "Consumer Loans, All Commercial Banks (CLSACBW027SBOG)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=CLSACBW027SBOG",
+  "Source": "Board of Governors of the Federal Reserve System (US)",
+  "Units": "Billions of U.S. Dollars",
+  "Frequency": "Weekly, Ending Wednesday",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 746,
+  "Files": [
+    "vintages_00.zip"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "Series": "CFNAI",
+  "Title": "Chicago Fed National Activity Index (CFNAI)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=CFNAI",
+  "Source": "Federal Reserve Bank of Chicago",
+  "Units": "Index",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Not Seasonally Adjusted",
+  "ArchiveFirstObservation": "1967-03-01",
+  "ArchiveLastObservation": "2026-10-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 184,
+  "ArchiveRows": 15746,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "d08017d11451b4d87b390ae8d13179b0093a998c5ff33c03885fe3c0f38e1109"
+    }
+  ]
+}

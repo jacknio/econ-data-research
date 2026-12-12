@@ -1,0 +1,14 @@
+{
+  "Series": "BACTSAMFRBDAL",
+  "Title": "Current General Business Activity; Diffusion Index for Texas (BACTSAMFRBDAL)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=BACTSAMFRBDAL",
+  "Source": "Federal Reserve Bank of Dallas",
+  "Units": "Index",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "Downloaded": "2026-12-11",
+  "VintageDateCount": 130,
+  "Files": [
+    "vintages_00.zip"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "Series": "ECIWAG",
+  "Title": "Employment Cost Index: Wages and Salaries: Private Industry Workers (ECIWAG)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=ECIWAG",
+  "Source": "U.S. Bureau of Labor Statistics",
+  "Units": "Index Jun 1989=100",
+  "Frequency": "Quarterly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "ArchiveFirstObservation": "1980-01-01",
+  "ArchiveLastObservation": "2026-07-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 132,
+  "ArchiveRows": 334,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "2661c4570bd52b9d175e28b85fecdfa879d0a8c004711d648b92aa6c1404228e"
+    }
+  ]
+}

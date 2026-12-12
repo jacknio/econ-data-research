@@ -1,0 +1,20 @@
+{
+  "Series": "AWHMAN",
+  "Title": "Average Weekly Hours of Production and Nonsupervisory Employees, Manufacturing (AWHMAN)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=AWHMAN",
+  "Source": "U.S. Bureau of Labor Statistics",
+  "Units": "Hours",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "ArchiveFirstObservation": "1932-01-01",
+  "ArchiveLastObservation": "2026-11-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 443,
+  "ArchiveRows": 1747,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "8ff7cd04a451aadb186e3a8091932510bb62d0d3b271e20406c624881628ee5b"
+    }
+  ]
+}

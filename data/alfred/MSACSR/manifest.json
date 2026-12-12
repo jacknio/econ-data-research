@@ -1,0 +1,20 @@
+{
+  "Series": "MSACSR",
+  "Title": "Monthly Supply of New Houses in the United States (MSACSR)",
+  "SourceURL": "https://alfred.stlouisfed.org/series/downloaddata?seid=MSACSR",
+  "Source": "U.S. Census Bureau",
+  "Units": "Months' Supply",
+  "Frequency": "Monthly",
+  "SeasonalAdjustment": "Seasonally Adjusted",
+  "ArchiveFirstObservation": "1963-01-01",
+  "ArchiveLastObservation": "2026-10-01",
+  "RequestedAsOf": "2026-12-11",
+  "VintageDateCount": 183,
+  "ArchiveRows": 1274,
+  "Files": [
+    {
+      "file": "vintages_00.zip",
+      "sha256": "3212a0159660e7df71c583232f0db4ff3f87854d1d8dc48b4391c56a99e77dd8"
+    }
+  ]
+}
